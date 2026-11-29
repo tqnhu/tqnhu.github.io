@@ -7,9 +7,9 @@ Last updated: 29 Nov 2026.
 
 | | |
 |---|---|
-| **Live** | Home page (`index.html`): hero, proof numbers, interactive career timeline, full CV, three projects |
-| **Stack** | One HTML file with inline CSS and JS. Fonts from Google Fonts. Deployed from `main` |
-| **Next** | Go-live check, About page, project pages, CV download |
+| **Live** | Home page (`index.html`): hero, proof numbers, interactive career timeline, full CV, three projects. About page (`about.html`): path through four places, languages, what is next |
+| **Stack** | Static HTML, shared `assets/site.css`, small inline script for the timeline. Fonts from Google Fonts. Deployed from `main` |
+| **Next** | Go-live check, project pages, CV download |
 
 ## Now: make the home page work for visitors
 
@@ -23,11 +23,10 @@ Last updated: 29 Nov 2026.
 
 | # | Item | Size | Needs |
 |---|---|---|---|
-| 5 | **About page** (`about.html`). Your story from engineer to product owner, how you work (roadmaps with business stakeholders, working across France and India, translating business needs into technical solutions), what you are looking for, languages. Photo optional | M | A few paragraphs from you, or an interview; photo if wanted |
 | 6 | **Family Finance project page** (`projects/family-finance.html`). Problem and users (parents, kids), roles and the seven phases, product decisions you made, screens, the stack, how it is tested (1,300+ checks on every push), what comes next, link to source | M | Screenshots with example data; decision on the live link (see below) |
 | 7 | **Say It Naturally project page.** What it teaches, how a session works (marked-up script, speak, score, coaching), screenshots | M | Screenshots; a public link if you want one |
 | 8 | **Builder Quest project page.** The mission loop (toy, mission, timer, tests, stars), who it is for, screenshots of the TV screens | M | Screenshots; a public link if you want one |
-| 9 | **Shared layout.** Move the header, footer, styles and timeline data into shared files so every page looks the same and the CV data lives in one place | M | Nothing. Do this with #5, before the third new page |
+| 9 | **Shared header and footer.** The styles are now shared (`assets/site.css`). Still to do: one shared header, footer and CV data file instead of copies in each page. Do this before adding the third project page | S | Nothing |
 
 ## Later
 
@@ -51,3 +50,4 @@ Resolved: contact is LinkedIn, GitHub and email (29 Nov 2026).
 
 - Mock-ups in three rounds; direction chosen: dark bento dashboard with career timeline (29 Nov 2026)
 - Home page built, tested at desktop and phone width, merged to `main` (29 Nov 2026)
+- About page built from the "Across borders" direction, with portrait; shared stylesheet extracted (29 Nov 2026)

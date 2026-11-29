@@ -18,7 +18,6 @@ Last updated: 29 Nov 2026.
 | 1 | **Go-live check.** Confirm Pages builds from `main` and the site loads. Review on a real phone | S | Settings, Pages (you) |
 | 2 | **Share preview and favicon.** Social preview image (1200×630), favicon, `og:image`, so a LinkedIn post shows a proper card | S | Nothing |
 | 3 | **CV download without contact details.** A PDF with phone and email removed, linked from the nav as "Download CV". Today the nav links to LinkedIn because the current PDF shows phone and email | S | Your OK on what to remove |
-| 4 | **Contact decision.** Choose how people reach you: LinkedIn only, or also an email address on the page | S | Decision |
 
 ## Next: the pages you asked for
 
@@ -43,9 +42,10 @@ Last updated: 29 Nov 2026.
 
 ## Decisions that block items above
 
-1. **Family Finance link.** The app's sign-in page offers "Create an account" to anyone, while its README says it is not yet open to others. Decide which is right before the project page links to it.
-2. **Contact details.** LinkedIn only, or an email on the page (#4).
-3. **Client names.** The page names Lufthansa Group, Air France, Emirates and Air Canada, as your CV does. Check this is fine for a public site before adding case studies (#10).
+1. **Client names (open).** The page names Lufthansa Group, Air France, Emirates and Air Canada, as your CV does. A web search found public Amadeus and Lufthansa Group partnership announcements and an Amadeus blog post about Lufthansa's miles-and-cash payments. It found nothing public for Air France, Emirates or Air Canada, and no Amadeus policy on naming customers. Confirm with Amadeus (communications or legal, or your former manager) before adding case studies (#10), or generalise the names on the public page.
+2. **Family Finance link.** Resolved 29 Nov 2026: described as "open for testing only". Before linking to the live app, make sure the app's own sign-in page says so too, since it currently offers "Create an account" to anyone.
+
+Resolved: contact is LinkedIn, GitHub and email (29 Nov 2026).
 
 ## Done
 

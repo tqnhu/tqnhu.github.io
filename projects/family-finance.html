@@ -439,7 +439,7 @@ var NOTE={parent:'You run the household money: budgets, bills, reviews and appro
 
 /* ---------- player ---------- */
 var root=$('#sd'),role='parent',scId='P1',si=0,st={};
-var host=$('#sPhone');host.innerHTML='<div class="ip" style="--w:min(290px,72vw)"><div class="scr"><img alt="" width="585" height="1266"><div class="ov"></div></div></div>';
+var host=$('#sPhone');host.innerHTML='<div class="ip"><div class="scr"><img alt="" width="585" height="1266"><div class="ov"></div></div></div>';
 var img=$('img',host),ov=$('.ov',host),scr=$('.scr',host);
 function find(id){for(var r in SC)for(var i=0;i<SC[r].length;i++)if(SC[r][i].id===id)return [r,SC[r][i]];return null}
 function renderList(){$('#sList').innerHTML=SC[role].map(function(s){return '<button type="button" data-id="'+s.id+'" aria-current="'+(s.id===scId)+'"><span class="wh">'+esc(s.when)+'</span><b>'+esc(s.title)+'</b><em>'+s.scenes.length+(s.scenes.length>1?' screens':' screen')+'</em></button>'}).join('')}

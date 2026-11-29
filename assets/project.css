@@ -154,7 +154,7 @@
 #sd .rseg button{background:none;border:0;color:var(--mut);font:500 .86rem var(--sans);padding:.45rem 1.2rem;border-radius:99px;cursor:pointer}
 #sd .rseg button[aria-pressed="true"]{background:var(--acc);color:var(--ink)}
 #sd .g3{display:grid;grid-template-columns:minmax(210px,265px) auto minmax(0,1fr);gap:1.4rem;align-items:start}
-@media(min-width:981px){#sd .g3 .pw{position:sticky;top:5rem}}
+@media(min-width:981px){#sd .g3 .pw{position:sticky;top:4.5rem}}
 #sd .sl{display:flex;flex-direction:column;gap:.4rem}
 #sd .sl button{text-align:left;background:#0f131c;border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;color:var(--mut);font:400 .82rem var(--sans);cursor:pointer;display:flex;flex-direction:column;gap:.1rem}
 #sd .sl .wh{font:500 .62rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
@@ -163,6 +163,8 @@
 #sd .sl button[aria-current="true"]{border-color:var(--acc);background:#0f1a1c}
 @media(max-width:980px){#sd .g3{grid-template-columns:1fr;justify-items:center}#sd .g3>*{width:100%}#sd .g3 .pw{width:auto}#sd .sl{flex-direction:row;overflow-x:auto;padding-bottom:.4rem}#sd .sl button{flex:none;width:200px}}
 #sd .pw{display:flex;flex-direction:column;align-items:center;gap:.6rem}
+/* the phone scales with the window height, so it always fits on a short laptop screen */
+#sd .pw .ip{--w:clamp(190px,calc((100vh - 12rem) / 2.1),min(290px,72vw))}
 #sd .tip{font-size:.76rem;color:var(--mut);text-align:center;max-width:min(300px,76vw)}
 #sd .tip button{background:none;border:0;color:var(--acc);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
 #sd .side{display:flex;flex-direction:column;gap:.8rem;min-width:0}

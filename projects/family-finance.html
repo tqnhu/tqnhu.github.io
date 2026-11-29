@@ -140,7 +140,6 @@
       <div class="g3">
         <nav class="sl" id="sList" aria-label="Scenarios"></nav>
         <div class="side">
-          <span class="k" id="sWhen"></span>
           <h3 id="sTitle" style="font-size:1.5rem"></h3>
           <div class="quote" id="sQuote"></div>
           <div class="sdsteps" id="sSteps"></div>
@@ -366,7 +365,7 @@ function show(anim){
   var f=find(scId),s=f[1],sc=s.scenes[si];role=f[0];
   img.src=B+sc.k+'.webp';img.alt=NAMES[sc.k];if(anim&&!rm){img.classList.remove('l','r','f');void img.offsetWidth;img.classList.add(anim)}
   ov.innerHTML=sc.hs.map(function(h,i){return '<button type="button" class="hs'+(h.hint?' hint':'')+'" data-i="'+i+'" aria-label="'+esc(h.label)+'" style="left:'+h.x+'%;top:'+h.y+'%;width:'+h.w+'%;height:'+h.h+'%"></button>'}).join('');
-  $('#sWhen').textContent=s.when+' · '+(role==='parent'?'Parent':'Kid');$('#sTitle').textContent=s.title;$('#sQuote').textContent=s.quote;
+  $('#sTitle').textContent=s.title;$('#sQuote').textContent=s.quote;
   $('#sSteps').innerHTML=s.scenes.map(function(x,i){return '<div class="stp'+(i===si?' on':'')+'"><button type="button" class="sh" data-i="'+i+'" aria-current="'+(i===si)+'"><i>'+(i+1)+'</i><span><b>'+esc(NAMES[x.k])+'</b>'+esc(x.cap)+'</span></button></div>'}).join('');
   var tappable=sc.hs.length>0;$('#sTip').textContent=tappable?'Tap the glowing area on the phone.':'Pick another screen or scenario to keep exploring.';$('#sAreas').hidden=!tappable;
   [].forEach.call($('.rseg',root).children,function(b){b.setAttribute('aria-pressed',b.dataset.r===role)});$('#rNote').textContent=NOTE[role];

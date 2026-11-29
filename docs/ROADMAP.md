@@ -1,6 +1,6 @@
 # Roadmap
 
-Personal site for Quynh Nhu Tran, Technical Product Owner. Static HTML on GitHub Pages, no build step.
+Personal site for Quynh Nhu (Jane) Tran, Technical Product Owner. Static HTML on GitHub Pages, no build step.
 Last updated: 29 Nov 2026.
 
 ## Status at a glance

@@ -105,56 +105,99 @@
       <div class="t"><span class="big v">7</span><p>phases shipped</p></div>
     </div>
     <p>All tests run on every push through GitHub Actions. One family uses the app today, and it is open for testing only.</p>
+    <div class="sec">What is next</div>
+    <div class="g">
+      <div class="t s3"><h3>On the roadmap</h3>
+        <ul><li>Reliable sign-up emails, then reminders and a weekly summary</li><li>Help for kids without an email address</li><li>Receipt reading, other languages, offline entry</li></ul>
+        <p><a href="#roadmap" data-tab="roadmap">See the full roadmap</a></p></div>
+      <div class="t s3"><h3>Honest status</h3>
+        <p>One family uses it today and it is open for testing only. The journey scores are hypotheses to check with the first real families, and the targets are provisional.</p></div>
+    </div>
     <!-- Screenshots of Home and Review (example data) can go here once available. -->
   </section>
 
   <!-- Journey -->
   <section role="tabpanel" id="pn-journey" aria-labelledby="tb-journey" class="panel">
     <p>The user journey is built from the product as it exists today, not from user research. Every score and risk is a hypothesis to check with the first real families.</p>
-    <div class="g">
-      <div class="t s3"><h3>Four personas</h3>
-        <ul><li><b>Parent A, the planner:</b> runs the household money and starts the family</li><li><b>Parent B, the partner:</b> adds a purchase in seconds, does not want to be nagged</li><li><b>Kid, 6 to 9:</b> simple, visual money, needs a parent nearby</li><li><b>Kid, 10 to 15:</b> own device, own goals, a bit of independence</li></ul></div>
-      <div class="t s3"><h3>Four moments of truth</h3>
-        <ul><li>First expense logged within 24 hours</li><li>A partner joins within 7 days</li><li>A child's first request is answered</li><li>The first monthly review is opened together</li></ul></div>
+
+    <div class="sec">The family's lifecycle</div>
+    <ol class="life" aria-label="Seven lifecycle stages">
+      <li><span>0</span>Discover and get invited</li>
+      <li><span>1</span>Join and set up</li>
+      <li><span>2</span>First week</li>
+      <li><span>3</span>Make it fit</li>
+      <li><span>4</span>Weekly rhythm</li>
+      <li><span>5</span>Monthly meeting</li>
+      <li><span>6</span>Yearly reset</li>
+    </ol>
+
+    <div class="sec">How it feels today, by persona</div>
+    <div class="pers" id="pers" role="group" aria-label="Choose a persona"></div>
+    <div class="t">
+      <p id="pers-sub"></p>
+      <div class="scroll"><svg id="jc" class="jc" viewBox="0 0 820 270" role="img" aria-label="Journey chart: how the experience feels at each step, from frustrated to delighted"></svg></div>
+      <p class="tl-note">Swipe the chart sideways to see every step.</p>
+      <ol class="jl" id="jl"></ol>
+      <p class="note">Scores from 1 (frustrated) to 5 (delighted), estimated for today. Amber marks friction.</p>
     </div>
-    <div class="steps">
-      <div><b>0 Discover</b>Invited by a parent<span class="fr">No landing page yet</span></div>
-      <div><b>1 Join and set up</b>About five minutes<span class="fr">Email confirmation breaks the flow</span></div>
-      <div><b>2 First week</b>Build the habit<span class="fr">Biggest drop-off risk after day 3</span></div>
-      <div><b>3 Make it fit</b>Budgets, bills, history<span class="fr">Steps are not enforced</span></div>
-      <div><b>4 Weekly rhythm</b>Spend, approve, teach<span class="fr">Kids' requests wait without alerts</span></div>
-      <div><b>5 Monthly meeting</b>Review together<span class="fr">Nothing starts the meeting</span></div>
-      <div><b>6 Yearly reset</b>Growing up<span class="fr">Budgets do not suggest themselves</span></div>
+    <noscript><p>The interactive journey chart needs JavaScript. The full journey is in <a href="https://github.com/tqnhu/FamilyFinance/blob/main/docs/USER_JOURNEY.md" rel="noopener">USER_JOURNEY.md</a>.</p></noscript>
+
+    <div class="sec">Moments of truth and drop-off risk</div>
+    <div class="risk">
+      <div class="rk high"><b>First account created and confirmed</b><span>The confirmation email can be slow or missing</span><em>HIGH</em></div>
+      <div class="rk low"><b>First expense in 24 hours</b><span>Three taps</span><em>LOW</em></div>
+      <div class="rk med"><b>Partner joins in a week</b><span>The code must be sent and received</span><em>MEDIUM</em></div>
+      <div class="rk high"><b>Logging continues after day three</b><span>Manual only, no reminders</span><em>HIGH</em></div>
+      <div class="rk high"><b>First kid request answered</b><span>A parent must open Jars, no notifications</span><em>HIGH</em></div>
+      <div class="rk med"><b>First monthly review opened together</b><span>Nothing triggers it</span><em>MEDIUM</em></div>
+      <div class="rk med"><b>Parent edits a child's entry</b><span>Marked "edited by"; a teen may feel watched</span><em>MEDIUM</em></div>
     </div>
-    <p>Full journey: <a href="https://github.com/tqnhu/FamilyFinance/blob/main/docs/USER_JOURNEY.md" rel="noopener">USER_JOURNEY.md</a> on GitHub.</p>
+    <p class="note">Full journey: <a href="https://github.com/tqnhu/FamilyFinance/blob/main/docs/USER_JOURNEY.md" rel="noopener">USER_JOURNEY.md</a> on GitHub.</p>
   </section>
 
   <!-- Roadmap -->
   <section role="tabpanel" id="pn-roadmap" aria-labelledby="tb-roadmap" class="panel">
-    <p>28 items, each with a status, an impact, a size and its dependencies, kept current as work ships.</p>
-    <div class="tbl">
-      <div class="tr"><span>#2</span><span>First-run "Get started" checklist</span><span class="st ok">DONE</span></div>
-      <div class="tr"><span>#27</span><span>Review redesigned: Month and Year with a pie and budget hints</span><span class="st ok">DONE</span></div>
-      <div class="tr"><span>#13</span><span>Data export as CSV</span><span class="st ok">DONE</span></div>
-      <div class="tr"><span>#15</span><span>Automatic tests on every push</span><span class="st ok">DONE</span></div>
-      <div class="tr"><span>#5</span><span>Email reminders and a weekly summary</span><span class="st pl">PLANNED</span></div>
-      <div class="tr"><span>#6</span><span>Help for kids without an email address</span><span class="st pl">PLANNED</span></div>
-      <div class="tr"><span>#1</span><span>Reliable sign-up emails (needs a domain and an email provider)</span><span class="st own">OWNER</span></div>
+    <p>28 items, each with a status, an impact, a size and its dependencies, kept current as work ships. <b style="color:var(--fg);font-weight:500">11 of 28 are done.</b></p>
+    <div class="t">
+      <div class="pbar" role="img" aria-label="Roadmap status: 11 done, 8 planned, 3 owner action, 3 decision, 3 later"><i class="b-done" style="width:39.29%"></i><i class="b-plan" style="width:28.57%"></i><i class="b-own" style="width:10.71%"></i><i class="b-dec" style="width:10.71%"></i><i class="b-later" style="width:10.71%"></i></div>
+      <div class="legend"><span><i class="b-done"></i>Done <b>11</b></span><span><i class="b-plan"></i>Planned <b>8</b></span><span><i class="b-own"></i>Owner action <b>3</b></span><span><i class="b-dec"></i>Decision <b>3</b></span><span><i class="b-later"></i>Later <b>3</b></span></div>
     </div>
-    <p>Full list: <a href="https://github.com/tqnhu/FamilyFinance/blob/main/docs/ROADMAP.md" rel="noopener">ROADMAP.md</a> on GitHub.</p>
+    <div class="board"><div class="bcol b-done"><h3>Done <span>11</span></h3><p>Built, tested and live</p><ul><li class="rc"><span class="rn">#2</span><span class="rt">Get-started checklist</span><span class="dots" title="Impact: 3 of 4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li><li class="rc"><span class="rn">#3</span><span class="rt">Waiting-item badges</span><span class="dots" title="Impact: 3 of 4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li><li class="rc"><span class="rn">#12</span><span class="rt">Up to 5 tags per expense</span><span class="dots" title="Impact: 1 of 4"><i class="on"></i><i></i><i></i><i></i></span></li><li class="rc"><span class="rn">#13</span><span class="rt">Data export as CSV</span><span class="dots" title="Impact: 2 of 4"><i class="on"></i><i class="on"></i><i></i><i></i></span></li><li class="rc"><span class="rn">#15</span><span class="rt">Automatic tests on every push</span><span class="dots" title="Impact: 3 of 4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li><li class="rc"><span class="rn">#22</span><span class="rt">KPI queries and usage events</span><span class="dots" title="Impact: 3 of 4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li><li class="rc"><span class="rn">#23</span><span class="rt">Where the money goes</span><span class="dots" title="Impact: 3 of 4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li><li class="rc"><span class="rn">#25</span><span class="rt">Annual fees kept out of monthly spending</span><span class="dots" title="Impact: 3 of 4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li><li class="rc"><span class="rn">#26</span><span class="rt">Automatic classification (phases 1 to 3)</span><span class="dots" title="Impact: 3 of 4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li><li class="rc"><span class="rn">#27</span><span class="rt">Review: Month and Year, pie, hints</span><span class="dots" title="Impact: 3 of 4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li><li class="rc"><span class="rn">#28</span><span class="rt">Home: left to spend, category tiles</span><span class="dots" title="Impact: 3 of 4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li></ul></div><div class="bcol b-plan"><h3>Planned <span>8</span></h3><p>Agreed, waiting its turn</p><ul><li class="rc"><span class="rn">#4</span><span class="rt">Live updates</span><span class="dots" title="Impact: 2 of 4"><i class="on"></i><i class="on"></i><i></i><i></i></span></li><li class="rc"><span class="rn">#5</span><span class="rt">Email reminders and weekly summary</span><span class="dots" title="Impact: 4 of 4"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></li><li class="rc"><span class="rn">#6</span><span class="rt">Help for kids without an email</span><span class="dots" title="Impact: 3 of 4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li><li class="rc"><span class="rn">#7</span><span class="rt">Monthly fees recorded automatically</span><span class="dots" title="Impact: 2 of 4"><i class="on"></i><i class="on"></i><i></i><i></i></span></li><li class="rc"><span class="rn">#8</span><span class="rt">Budgets suggested from history</span><span class="dots" title="Impact: 2 of 4"><i class="on"></i><i class="on"></i><i></i><i></i></span></li><li class="rc"><span class="rn">#14</span><span class="rt">Change email, leave family, delete account</span><span class="dots" title="Impact: 3 of 4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li><li class="rc"><span class="rn">#18</span><span class="rt">Error reporting</span><span class="dots" title="Impact: 2 of 4"><i class="on"></i><i class="on"></i><i></i><i></i></span></li><li class="rc"><span class="rn">#24</span><span class="rt">Income tracking</span><span class="dots" title="Impact: 3 of 4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li></ul></div><div class="bcol b-own"><h3>Owner action <span>3</span></h3><p>Needs a step from me</p><ul><li class="rc"><span class="rn">#1</span><span class="rt">Reliable sign-up emails</span><span class="dots" title="Impact: 4 of 4"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></li><li class="rc"><span class="rn">#16</span><span class="rt">Backups</span><span class="dots" title="Impact: 3 of 4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li><li class="rc"><span class="rn">#17</span><span class="rt">Two Supabase dashboard settings</span><span class="dots" title="Impact: 2 of 4"><i class="on"></i><i class="on"></i><i></i><i></i></span></li></ul></div><div class="bcol b-dec"><h3>Decision <span>3</span></h3><p>Needs a choice first</p><ul><li class="rc"><span class="rn">#9</span><span class="rt">Receipt reading</span><span class="dots" title="Impact: 2 of 4"><i class="on"></i><i class="on"></i><i></i><i></i></span></li><li class="rc"><span class="rn">#11</span><span class="rt">Vietnamese and other languages</span><span class="dots" title="Impact: 3 of 4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li><li class="rc"><span class="rn">#19</span><span class="rt">Username lookup exposes an email</span><span class="dots" title="Impact: 1 of 4"><i class="on"></i><i></i><i></i><i></i></span></li></ul></div><div class="bcol b-later"><h3>Later <span>3</span></h3><p>Worth doing, not yet</p><ul><li class="rc"><span class="rn">#10</span><span class="rt">Offline entry</span><span class="dots" title="Impact: 2 of 4"><i class="on"></i><i class="on"></i><i></i><i></i></span></li><li class="rc"><span class="rn">#20</span><span class="rt">Smaller bundle, paging for long lists</span><span class="dots" title="Impact: 1 of 4"><i class="on"></i><i></i><i></i><i></i></span></li><li class="rc"><span class="rn">#21</span><span class="rt">Privacy policy and terms</span><span class="dots" title="Impact: 3 of 4"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li></ul></div></div>
+    <p class="note">Dots show impact, from low (1) to very high (4). Source: <a href="https://github.com/tqnhu/FamilyFinance/blob/main/docs/ROADMAP.md" rel="noopener">ROADMAP.md</a> on GitHub.</p>
   </section>
 
   <!-- Architecture -->
   <section role="tabpanel" id="pn-architecture" aria-labelledby="tb-architecture" class="panel">
-    <div class="t"><div class="flow">
-      <div class="n"><b>Phone or browser</b><span>React 19, installable app</span></div><span class="ar">→</span>
-      <div class="n"><b>Vercel</b><span>static files only</span></div><span class="ar">→</span>
-      <div class="n"><b>Supabase</b><span>login · Postgres with row-level security · private receipts</span></div>
-    </div></div>
+    <p>No custom server. A static app talks directly to a managed database, and the database decides who can see and change what.</p>
+    <div class="arch">
+      <div class="zone dev"><h3>Phone or browser</h3><p class="zs">Installable app (PWA)</p>
+        <div class="part"><b>React 19 and React Router</b>Pages and components</div>
+        <div class="part"><b>Logic in the browser</b>CSV parsing, photo resize, goal estimates, review maths</div>
+        <div class="part"><b>Service worker</b>Caches the app shell only</div>
+        <div class="part"><b>No offline data</b>Every screen loads its data when opened and reloads after a change</div></div>
+      <div class="link l1"><span class="ar">→</span><b>HTTPS GET</b>app files only, no data</div>
+      <div class="zone web"><h3>Vercel</h3><p class="zs">Hosting</p><div class="part"><b>Static files</b>HTML, JS and CSS</div></div>
+      <div class="link l2"><span class="ar">⇄</span><b>HTTPS + login token</b>every request carries who you are</div>
+      <div class="zone sb"><h3>Supabase</h3><p class="zs">Login, database and storage</p>
+        <div class="parts">
+          <div class="part"><b>Auth</b>Email and password, token</div>
+          <div class="part"><b>REST API</b>Tables and 25 functions</div>
+          <div class="part"><b>Storage</b>Private receipts bucket, links expire in 10 minutes</div>
+          <div class="part"><b>Email</b>Sign-up confirmation</div>
+          <div class="part wide"><b>Postgres</b>13 tables, 2 views, row-level security on every table. Money and permission rules live here.</div>
+        </div></div>
+    </div>
+
+    <div class="sec">Who can see what</div>
+    <div class="t">
+      <div class="scroll"><table class="mx"><thead><tr><th scope="col">Data</th><th scope="col">Parent</th><th scope="col">Kid</th></tr></thead><tbody><tr><th scope="row">Expenses</th><td><span class="ac all">All</span></td><td><span class="ac own">Own only</span></td></tr><tr><th scope="row">Receipt photos</th><td><span class="ac all">All</span></td><td><span class="ac own">Own only</span></td></tr><tr><th scope="row">Jars, allowance and purchase requests</th><td><span class="ac all">All</span></td><td><span class="ac own">Own only</span></td></tr><tr><th scope="row">Bills</th><td><span class="ac all">All</span></td><td><span class="ac no">None</span></td></tr><tr><th scope="row">Month, Year and tag reports</th><td><span class="ac all">All</span></td><td><span class="ac no">None</span></td></tr><tr><th scope="row">Family savings goals</th><td><span class="ac all">All</span></td><td><span class="ac all">All</span></td></tr><tr><th scope="row">Categories and tags</th><td><span class="ac all">All</span></td><td><span class="ac all">All</span></td></tr><tr><th scope="row">Invite codes</th><td><span class="ac all">All</span></td><td><span class="ac no">None</span></td></tr></tbody></table></div>
+      <p class="note">Enforced in the database with row-level security, not in the browser. Families share one database and are kept apart the same way.</p>
+    </div>
+
     <div class="g">
-      <div class="t s2"><span class="big">0</span><h3>custom servers</h3><p>The app talks directly to a managed Supabase project.</p></div>
-      <div class="t s2"><span class="big v">25</span><h3>database functions</h3><p>13 tables and 2 views. Rules about money and permissions live in the database, so the browser is never trusted with them.</p></div>
-      <div class="t s2"><span class="big">1</span><h3>shared database</h3><p>Families are kept apart by row-level security, not by separate databases.</p></div>
+      <div class="t s2"><span class="big">0</span><h3>custom servers</h3><p>Nothing of my own to run, patch or pay for.</p></div>
+      <div class="t s2"><span class="big v">25</span><h3>database functions</h3><p>Allowances, purchase approvals, goals and bills run as one safe step each.</p></div>
+      <div class="t s2"><span class="big">432</span><h3>database checks</h3><p>Run on a scratch database on every push.</p></div>
     </div>
     <p>Designed together with Claude. Full detail: <a href="https://github.com/tqnhu/FamilyFinance/blob/main/docs/ARCHITECTURE.md" rel="noopener">ARCHITECTURE.md</a> on GitHub.</p>
   </section>
@@ -188,6 +231,44 @@
   });
   var h=(location.hash||'').slice(1),i=names.indexOf(h);
   show(tabs[i>=0?i:0]);
+})();
+</script>
+
+<script>
+(function(){
+  var P={
+    pa:{n:'Parent A · planner',d:'Runs the household money and starts the family.',s:[['Get started','Hears about it and decides to try',3],['Get started','Signs up and confirms the email',2],['Get started','Creates the family and shares the codes',4],['First week','Logs the first expense',5],['First week','Keeps logging after day three',2],['First week','Imports a bank statement',4],['Make it fit','Sets budgets and adds bills',4],['Make it fit','Sets up the kids\' allowances',4],['Weekly rhythm','Sees budget bars at a glance',5],['Weekly rhythm','Approves a kid purchase request',3],['Monthly meeting','Reviews the month with the family',5],['Monthly meeting','Plans next month and year',4]]},
+    pb:{n:'Parent B · partner',d:'Joins with a parent code. Wants to add a purchase in seconds and not be nagged.',s:[['Get started','Receives the invite code',3],['Get started','Signs up and confirms the email',2],['Get started','Joins with the parent code',4],['First week','Adds a purchase in three taps',5],['First week','Forgets to log for days',2],['Ongoing','Checks how the month is going',4],['Ongoing','Hears about a bill from Parent A, not the app',2],['Ongoing','Joins the monthly review',4]]},
+    k1:{n:'Kid 6 to 9',d:'Needs a parent beside them. Wants simple, visual money.',s:[['Get started','Parent creates the account for them',2],['Get started','Sees three jars for the first time',5],['Everyday','Watches the Save jar grow',5],['Everyday','Asks to buy a toy',4],['Everyday','Waits for a parent to answer',2],['Everyday','Gets a yes and spends from the jar',5],['Learning','Moves money into Save for a bonus',5],['Learning','Earns a first badge',5]]},
+    k2:{n:'Kid 10 to 15',d:'Has their own device. Wants own money, own goals and a bit of independence.',s:[['Get started','Joins with the kid code',3],['Get started','Chooses a username',4],['Everyday','Logs their own spending',4],['Everyday','Tags and photographs a purchase',3],['Everyday','Asks to buy something bigger',3],['Goals','Puts money into a family goal',5],['Goals','Keeps a weekly saving streak',5],['Goals','Feels watched when a parent edits an entry',2]]}
+  };
+  var order=['pa','pb','k1','k2'],svg=document.getElementById('jc'),list=document.getElementById('jl'),sub=document.getElementById('pers-sub'),bar=document.getElementById('pers');
+  if(!svg||!list||!bar)return;
+  function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function draw(k){
+    var d=P[k],n=d.s.length,X=function(i){return 110+i*(690/(n-1))},Y=function(v){return 215-(v-1)*42},h='';
+    sub.textContent=d.d;
+    // section bands
+    var groups=[];d.s.forEach(function(x,i){var g=groups[groups.length-1];if(g&&g.n===x[0])g.e=i;else groups.push({n:x[0],s:i,e:i})});
+    groups.forEach(function(g,gi){
+      var x1=gi===0?30:(X(g.s)+X(groups[gi-1].e))/2,x2=gi===groups.length-1?810:(X(g.e)+X(groups[gi+1].s))/2;
+      h+='<rect class="jb'+(gi%2)+'" x="'+x1+'" y="8" width="'+(x2-x1)+'" height="238"/><text class="jt" x="'+(x1+8)+'" y="24">'+esc(g.n.toUpperCase())+'</text>';
+    });
+    for(var v=1;v<=5;v++)h+='<line class="jg" x1="100" x2="810" y1="'+Y(v)+'" y2="'+Y(v)+'"/>';
+    h+='<text class="ja" x="4" y="'+(Y(5)+4)+'">delighted</text><text class="ja" x="4" y="'+(Y(1)+4)+'">frustrated</text>';
+    var pts=d.s.map(function(x,i){return X(i).toFixed(1)+','+Y(x[2])}).join(' ');
+    h+='<polyline class="jl2" points="'+pts+'"/>';
+    d.s.forEach(function(x,i){var c=x[2]<=2?'bad':x[2]>=4?'good':'mid';
+      h+='<circle class="jp '+c+'" cx="'+X(i).toFixed(1)+'" cy="'+Y(x[2])+'" r="13"/><text class="jn" x="'+X(i).toFixed(1)+'" y="'+(Y(x[2])+4)+'">'+(i+1)+'</text>';});
+    svg.innerHTML=h;
+    list.innerHTML=d.s.map(function(x,i){return '<li class="'+(x[2]<=2?'bad':'')+'"><span class="no">'+(i+1)+'</span><span class="tx">'+esc(x[1])+'</span><span class="sc" title="Score '+x[2]+' of 5">'+x[2]+'/5</span></li>'}).join('');
+    [].forEach.call(bar.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});
+  }
+  bar.innerHTML=order.map(function(k){return '<button type="button" data-k="'+k+'" aria-pressed="false">'+esc(P[k].n)+'</button>'}).join('');
+  bar.addEventListener('click',function(e){var b=e.target.closest('button');if(b)draw(b.dataset.k)});
+  draw('pa');
+  // links that open another tab
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-tab]');if(!a)return;var t=document.getElementById('tb-'+a.dataset.tab);if(t){e.preventDefault();t.click();t.scrollIntoView({block:'center'})}});
 })();
 </script>
 </body>

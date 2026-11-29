@@ -39,17 +39,20 @@
         <h1>Family Finance: a shared money app for <em>parents and kids</em>.</h1>
         <p class="lead">Track spending and save together. Parents manage budgets, bills and monthly reviews. Kids get Spend, Save and Give jars, an allowance and shared goals. One installable phone app, built in 24 days (4 to 28 November 2026) with Claude Code.</p>
         <div class="row">
-          <a class="btn" href="https://family-finance-ziu4.vercel.app/" rel="noopener">Open the app</a>
-          <a class="btn o" href="#demo" data-tab="demo">See the demo</a>
+          <a class="btn" href="#demo" id="tourbtn" data-tour>Take the 2-minute tour</a>
+          <a class="btn o" href="https://family-finance-ziu4.vercel.app/" rel="noopener">Open the app</a>
           <a class="btn o" href="https://github.com/tqnhu/FamilyFinance" rel="noopener">Source on GitHub</a>
           <a class="btn o" href="../index.html#projects">All projects</a>
         </div>
         <p class="note">Open for testing only. You need an account to sign in.</p>
       </div>
       <div class="teaser">
-        <button type="button" class="tph" id="tp" aria-label="Open the demo"><img id="tpimg" alt="" width="300" height="420"></button>
-        <div class="tdots" id="tdots"></div>
-        <p class="note">Sample data. Select the phone to open the demo.</p>
+        <button type="button" class="fan" id="tp" aria-label="Take the 2-minute tour of the app">
+          <span class="ip f1" aria-hidden="true"><span class="scr"><img id="fl" alt="" width="585" height="1266"></span></span>
+          <span class="ip f2" aria-hidden="true"><span class="scr"><img id="fr" alt="" width="585" height="1266"></span></span>
+          <span class="ip f3"><span class="scr"><img id="fc" alt="" width="585" height="1266"></span></span>
+        </button>
+        <p class="note">Sample data. Select the phones to take the tour.</p>
       </div>
       </div></div>
     </div>
@@ -128,29 +131,29 @@
 
   <!-- Demo -->
   <section role="tabpanel" id="pn-demo" aria-labelledby="tb-demo" class="panel">
-    <p>Screens from the running app. They use sample data: a family called the Smiths. Pick a group, or step through all 17.</p>
-    <div class="gf" id="gf" role="group" aria-label="Choose a group of screens"></div>
+    <p>Eight screens from the running app on an iPhone 13. They use sample data: a family called the Smiths.</p>
     <div class="t">
       <div class="viewer" id="viewer">
-        <div class="vf" id="vf"><div class="vscroll" id="vscroll" tabindex="0" aria-label="Screenshot, scroll to see more"><img id="vimg" alt="" width="300" height="640"></div></div>
+        <div class="vwrap">
+          <div class="ip big"><div class="scr"><img id="vimg" alt="" width="585" height="1266"></div></div>
+          <div class="prog" id="prog" aria-hidden="true"><i></i></div>
+        </div>
         <div class="vside">
           <div id="vtext" aria-live="polite"></div>
-          <p class="grp">Screens in this group</p>
-          <div class="thumbs" id="thumbs" role="group" aria-label="Screens in this group"></div>
+          <p class="grp">All screens</p>
+          <div class="thumbs" id="thumbs" role="group" aria-label="All screens"></div>
+          <div class="nav2">
+            <button class="btn o" type="button" id="vprev" aria-label="Previous screen">← Previous</button>
+            <button class="btn o" type="button" id="vnext" aria-label="Next screen">Next →</button>
+            <button class="btn" type="button" id="tour">Start the tour</button>
+            <span class="count" id="vcount"></span>
+          </div>
+          <p class="note" id="tournote">The tour shows each screen for about 15 seconds. Pause it any time.</p>
         </div>
       </div>
-      <div class="nav2">
-        <button class="btn o" type="button" id="vprev" aria-label="Previous screen">← Previous</button>
-        <button class="btn o" type="button" id="vnext" aria-label="Next screen">Next →</button>
-        <span class="count" id="vcount"></span>
-      </div>
     </div>
-
-    <div class="sec">One story in three screens</div>
-    <div class="story" id="story"></div>
-
     <div class="g">
-      <div class="t s3"><h3>Try it yourself</h3><p>Open for testing only. You need an account to sign in. The screenshots above use sample data, not a real family.</p><div class="row" style="margin-top:.4rem"><a class="btn" href="https://family-finance-ziu4.vercel.app/" rel="noopener">Open the app</a></div></div>
+      <div class="t s3"><h3>Try it yourself</h3><p>Open for testing only. You need an account to sign in. The screens above use sample data, not a real family.</p><div class="row" style="margin-top:.4rem"><a class="btn" href="https://family-finance-ziu4.vercel.app/" rel="noopener">Open the app</a></div></div>
       <div class="t s3"><h3>Install it on a phone</h3><p>Family Finance is an installable web app. Add it to your home screen from the browser's menu and it opens like any other app.</p></div>
     </div>
   </section>
@@ -314,71 +317,64 @@
 <script>
 (function(){
   var B='../assets/demo/';
-  var G=[['all','All screens'],['everyday','Everyday money'],['review','Understanding spending'],['plan','Plan and data'],['kids','Kids and jars']];
   var S=[
-    {f:'home',g:'everyday',who:'Parent',t:'Home: left to spend',c:'Left to spend this month, then a tile for each category, tightest first.'},
-    {f:'category-detail',g:'everyday',who:'Parent',t:'Category details',c:'Budget used, last month, and the category\'s expenses with their tags.'},
-    {f:'add-expense',g:'everyday',who:'Parent',t:'Add expense',c:'Amount, note, date, category and tags, in that order, with two tags picked.'},
-    {f:'review-month-pie',g:'review',who:'Parent',t:'Month review: pie',c:'A pie chart with budget hints and the comparison with last month.'},
-    {f:'review-month-bars',g:'review',who:'Parent',t:'Month review: bars',c:'The same month as bars.'},
-    {f:'review-tag-filter',g:'review',who:'Parent',t:'Review by tag',c:'The review filtered by a tag, to see what a trip or a project cost.'},
-    {f:'review-wide-flow',g:'review',who:'Parent',t:'Wide screen flow',c:'On a wide screen (1280 px) the flow diagram opens into a category\'s tags, with the category list beside it.',w:1},
-    {f:'review-year',g:'review',who:'Parent',t:'Year review',c:'Totals for the year, with yearly bills kept apart.'},
-    {f:'import-review-list',g:'plan',who:'Parent',t:'Bank CSV import',c:'Review before importing: suggested categories, "Rule" and "Unsure" labels, and an annual-fee hint.'},
-    {f:'plan-bills',g:'plan',who:'Parent',t:'Yearly bills',c:'A tracker with what is due soon and a Mark paid button.'},
-    {f:'configuration-top',g:'plan',who:'Parent',t:'Settings: configuration',c:'Tags and automatic categories.'},
-    {f:'configuration-rules',g:'plan',who:'Parent',t:'Rules learned from you',c:'Automatic categories learned from your own choices. Nothing applies until you confirm it.'},
-    {f:'export-card',g:'plan',who:'Parent',t:'Export your data',c:'Download expenses, categories with budgets, and bills as CSV files.'},
-    {f:'kid-jars',g:'kids',who:'Kid',t:'A child\'s jars',c:'Spend, Save and Give jars, the weekly allowance and next payday, Ask to buy something, Move money to Save or Give, and badges with a 3-week saving streak.'},
-    {f:'kid-ask-to-buy',g:'kids',who:'Kid',t:'Ask to buy',c:'Choose Spend or Give, say what it is, add the price, then Send to my parents.'},
-    {f:'kid-goals',g:'kids',who:'Kid',t:'Family goals',c:'Progress, who contributed, the pace estimate, and Add from my Save jar.'},
-    {f:'parent-jars',g:'kids',who:'Parent',t:'Parent approves',c:'Waiting for you: Approve or Decline each child\'s request.'}
+    {f:'home',who:'Parent',t:'Home: left to spend',c:'Left to spend this month, then the category tiles, tightest first.'},
+    {f:'add-expense',who:'Parent',t:'Add expense',c:'The new order: amount, note, date, category and tags, with two tags picked.'},
+    {f:'review-month',who:'Parent',t:'Review: Month',c:'The pie chart with the comparison with last month.'},
+    {f:'review-tag-filter',who:'Parent',t:'Review by tag',c:'The review filtered by a tag.'},
+    {f:'import-review',who:'Parent',t:'Bank CSV import',c:'Review before importing, with suggested categories and "Rule" and "Unsure" labels.'},
+    {f:'bills',who:'Parent',t:'Yearly bills',c:'The yearly bills tracker, with the due-soon highlights.'},
+    {f:'kid-jars',who:'Kid',t:'A child\'s jars',c:'The three jars, the weekly allowance, Ask to buy something, and badges.'},
+    {f:'kid-goals',who:'Kid',t:'Family goals',c:'Family goals as a child sees them.'}
   ];
-  var idx={};S.forEach(function(s,i){idx[s.f]=i});
-  var cur=0,grp='all';
+  var N=S.length,cur=0,touring=false,tt=null,TD=15000;
   var $=function(id){return document.getElementById(id)};
   var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
-  function list(){return S.filter(function(s){return grp==='all'||s.g===grp})}
+  function fade(img){if(rm)return;img.classList.remove('sw');void img.offsetWidth;img.classList.add('sw')}
 
   // viewer
   function show(i){
-    cur=i;var s=S[i],L=list(),pos=L.indexOf(s);
-    var img=$('vimg');img.src=B+s.f+'.webp';img.alt=s.t+'. '+s.c;
-    $('vf').classList.toggle('wide',!!s.w);$('vscroll').scrollTop=0;
+    cur=(i+N)%N;var s=S[cur],img=$('vimg');
+    img.src=B+s.f+'.webp';img.alt=s.t+'. '+s.c;fade(img);
     $('vtext').innerHTML='<span class="who">'+esc(s.who)+' view</span><h3>'+esc(s.t)+'</h3><p>'+esc(s.c)+'</p>';
-    $('vcount').textContent=(pos+1)+' of '+L.length;
-    renderThumbs();
+    $('vcount').textContent=(cur+1)+' of '+N;
+    [].forEach.call($('thumbs').children,function(b,j){b.setAttribute('aria-current',j===cur)});
   }
-  function step(d){var L=list(),p=L.indexOf(S[cur]);if(p<0)p=0;show(idx[L[(p+d+L.length)%L.length].f])}
-  function renderGroups(){
-    $('gf').innerHTML=G.map(function(g){var n=g[0]==='all'?S.length:S.filter(function(s){return s.g===g[0]}).length;return '<button type="button" data-g="'+g[0]+'" aria-pressed="'+(g[0]===grp)+'">'+g[1]+' <span>'+n+'</span></button>'}).join('');
-  }
-  function renderThumbs(){
-    $('thumbs').innerHTML=list().map(function(s){var i=idx[s.f];return '<button type="button" data-i="'+i+'" aria-current="'+(i===cur)+'"><img src="'+B+s.f+'-t.webp" alt="" loading="lazy" width="150" height="150"><b>'+esc(s.t)+'</b>'+esc(s.who)+'</button>'}).join('');
-  }
-  $('gf').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;grp=b.dataset.g;renderGroups();var L=list();show(L.indexOf(S[cur])>=0?cur:idx[L[0].f])});
-  $('thumbs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.dataset.i)});
-  $('vprev').addEventListener('click',function(){step(-1)});
-  $('vnext').addEventListener('click',function(){step(1)});
-  $('viewer').addEventListener('keydown',function(e){if(e.target.closest('button'))return;if(e.key==='ArrowRight'){step(1);e.preventDefault()}else if(e.key==='ArrowLeft'){step(-1);e.preventDefault()}});
+  $('thumbs').innerHTML=S.map(function(s,i){return '<button type="button" data-i="'+i+'" aria-label="'+esc(s.t)+'" title="'+esc(s.t)+'" aria-current="false"><img src="'+B+s.f+'-t.webp" alt="" loading="lazy" width="117" height="253"><span>'+(i+1)+'</span></button>'}).join('');
 
-  // story: ask, approve, see
-  var ST=[['kid-ask-to-buy','1 · Kid','Asks to buy','The child says what they want and sends the request.'],['parent-jars','2 · Parent','Approves','The request waits on Jars with a badge. Approving spends from the child\'s jar.'],['kid-jars','3 · Kid','Sees the jars','Spend, Save and Give, with badges and a saving streak.']];
-  $('story').innerHTML=ST.map(function(x){return '<button type="button" data-i="'+idx[x[0]]+'"><img src="'+B+x[0]+'-t.webp" alt="" loading="lazy" width="150" height="150"><span><em>'+x[1]+'</em><b>'+x[2]+'</b>'+x[3]+'</span></button>'}).join('');
-  $('story').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;grp='all';renderGroups();show(+b.dataset.i);$('viewer').scrollIntoView({block:'center',behavior:rm?'auto':'smooth'})});
+  // tour
+  function prog(run){var p=$('prog');p.classList.remove('run');if(run){void p.offsetWidth;p.style.setProperty('--d',TD+'ms');p.classList.add('run')}}
+  function schedule(){clearTimeout(tt);prog(true);tt=setTimeout(function(){if(cur<N-1){show(cur+1);schedule()}else{tourStop(true)}},TD)}
+  function tourStart(){if(rm)return;touring=true;$('tour').textContent='Pause the tour';schedule()}
+  function tourStop(done){touring=false;clearTimeout(tt);prog(false);$('tour').textContent=done?'Replay the tour':'Start the tour'}
+  function go(i){tourStop();show(i)}
+  $('thumbs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(+b.dataset.i)});
+  $('vprev').addEventListener('click',function(){go(cur-1)});
+  $('vnext').addEventListener('click',function(){go(cur+1)});
+  $('tour').addEventListener('click',function(){if(touring){tourStop()}else{if(cur===N-1)show(0);tourStart()}});
+  $('viewer').addEventListener('keydown',function(e){if(e.target.closest('button'))return;if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()}else if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}});
+  if(rm){$('tour').hidden=true;$('tournote').hidden=true;var tb=$('tourbtn');if(tb)tb.textContent='See the demo'}
 
-  // teaser carousel in the title
-  var T=['home','review-month-pie','kid-jars','kid-goals'].map(function(f){return idx[f]}),ti=0,timer=null;
-  function tshow(k){ti=k;var s=S[T[k]];var im=$('tpimg');im.src=B+s.f+'.webp';im.alt=s.t;[].forEach.call($('tdots').children,function(b,j){b.setAttribute('aria-current',j===k)})}
-  $('tdots').innerHTML=T.map(function(i,k){return '<button type="button" data-k="'+k+'" aria-label="Show: '+esc(S[i].t)+'"></button>'}).join('');
-  $('tdots').addEventListener('click',function(e){var b=e.target.closest('button');if(b)tshow(+b.dataset.k)});
-  function tstart(){if(rm||timer)return;timer=setInterval(function(){tshow((ti+1)%T.length)},3500)}
+  // title teaser: three iPhone frames that change like a carousel
+  var ti=0,timer=null;
+  function tshow(k){
+    ti=(k+N)%N;
+    [['fc',0],['fl',-1],['fr',1]].forEach(function(x){var im=$(x[0]),s=S[(ti+x[1]+N)%N];im.src=B+s.f+'.webp';im.alt=x[0]==='fc'?s.t:'';fade(im)});
+  }
+  function tstart(){if(rm||timer)return;timer=setInterval(function(){tshow(ti+1)},3500)}
   function tstop(){clearInterval(timer);timer=null}
   var tz=document.querySelector('.teaser');tz.addEventListener('mouseenter',tstop);tz.addEventListener('mouseleave',tstart);tz.addEventListener('focusin',tstop);tz.addEventListener('focusout',tstart);
-  $('tp').addEventListener('click',function(){grp='all';renderGroups();show(T[ti]);document.getElementById('tb-demo').click();document.getElementById('tb-demo').scrollIntoView({block:'start',behavior:rm?'auto':'smooth'})});
 
-  renderGroups();show(0);tshow(0);tstart();
+  function openDemo(start){
+    var t=$('tb-demo');t.click();
+    show(start?0:cur);if(start)tourStart();
+    $('viewer').scrollIntoView({block:'center',behavior:rm?'auto':'smooth'});
+  }
+  $('tp').addEventListener('click',function(){openDemo(true)});
+  var tb2=$('tourbtn');if(tb2)tb2.addEventListener('click',function(e){e.preventDefault();openDemo(true)});
+
+  show(0);tshow(0);tstart();
 })();
 </script>
 </body>

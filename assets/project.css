@@ -1,0 +1,36 @@
+/* Project page extras: who-did-what labels, columns, flow, tabs, roadmap rows. Uses the tokens from site.css. */
+.pill.amber{background:var(--amber)}
+.w{display:inline-block;align-self:flex-start;font:500 .64rem var(--mono);letter-spacing:.06em;padding:.1rem .5rem;border-radius:5px;border:1px solid}
+.w.c{color:var(--acc);border-color:rgba(94,234,212,.5);background:rgba(94,234,212,.1)}
+.w.j{color:var(--acc2);border-color:rgba(142,162,255,.5);background:rgba(142,162,255,.1)}
+.w.m{color:var(--amber);border-color:rgba(255,184,107,.5);background:rgba(255,184,107,.1)}
+.key{display:flex;gap:.9rem;flex-wrap:wrap;font-size:.78rem;color:var(--mut);align-items:center;margin-bottom:.7rem}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.col{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem}
+.col.c{border-top:3px solid var(--acc)}.col.j{border-top:3px solid var(--acc2)}.col.m{border-top:3px solid var(--amber)}
+.col li{color:var(--fg)}.col li span{color:var(--mut);display:block;font-size:.84rem}
+.flow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.flow .n{border:1px solid var(--line);background:#0f131c;border-radius:10px;padding:.55rem .85rem;font-size:.8rem}
+.flow .n b{display:block;color:var(--fg);font-size:.84rem;font-weight:600}
+.flow .n span{color:var(--mut);font-size:.74rem}
+.flow .ar{color:var(--mut);font-family:var(--mono)}
+.tabs{display:flex;gap:.3rem;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:1.6rem 0 1rem}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mut);font:500 .9rem var(--sans);padding:.6rem .9rem;cursor:pointer}
+.tabs button:hover{color:var(--fg)}
+.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--acc)}
+.tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+[role="tabpanel"][hidden]{display:none}
+.panel{display:flex;flex-direction:column;gap:.8rem}
+.tbl{display:grid;gap:.45rem;font-size:.88rem}
+.tbl .tr{display:grid;grid-template-columns:2.4rem 1fr auto;gap:.8rem;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:.6rem .8rem;color:var(--fg)}
+.tbl .tr span:first-child{font:400 .74rem var(--mono);color:var(--mut)}
+.st{font:500 .64rem var(--mono);padding:.1rem .55rem;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.st.ok{color:var(--acc);border-color:rgba(94,234,212,.5)}.st.own{color:var(--amber);border-color:rgba(255,184,107,.5)}.st.pl{color:var(--acc2);border-color:rgba(142,162,255,.5)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.6rem}
+.steps div{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:.75rem .9rem;font-size:.84rem;color:var(--mut)}
+.steps b{display:block;color:var(--fg);font-size:.88rem}
+.steps .fr{color:var(--amber);margin-top:.25rem;display:block;font-size:.8rem}
+.nav a.l[aria-current="page"]{color:var(--fg);border-bottom:2px solid var(--acc);padding-bottom:2px}
+.crumb{font-size:.82rem;color:var(--mut);margin:.4rem 0 .8rem}
+.crumb a{color:var(--mut)}

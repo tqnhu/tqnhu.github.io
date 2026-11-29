@@ -7,9 +7,9 @@ Last updated: 29 Nov 2026.
 
 | | |
 |---|---|
-| **Live** | Home page (`index.html`): hero, proof numbers, interactive career timeline, full CV, three projects. About page (`about.html`): path through four places, languages, what is next |
+| **Live** | Home page (`index.html`): hero, proof numbers, interactive career timeline, full CV, three projects. About page (`about.html`): path through four places, languages, what is next. Family Finance case study (`projects/family-finance.html`): who did what with Claude, journey, roadmap, architecture |
 | **Stack** | Static HTML, shared `assets/site.css`, small inline script for the timeline. Fonts from Google Fonts. Deployed from `main` |
-| **Next** | Go-live check, project pages, CV download |
+| **Next** | Go-live check, two more project pages, CV download, screenshots |
 
 ## Now: make the home page work for visitors
 
@@ -23,9 +23,8 @@ Last updated: 29 Nov 2026.
 
 | # | Item | Size | Needs |
 |---|---|---|---|
-| 6 | **Family Finance project page** (`projects/family-finance.html`). Problem and users (parents, kids), roles and the seven phases, product decisions you made, screens, the stack, how it is tested (1,300+ checks on every push), what comes next, link to source | M | Screenshots with example data; decision on the live link (see below) |
-| 7 | **Say It Naturally project page.** What it teaches, how a session works (marked-up script, speak, score, coaching), screenshots | M | Screenshots; a public link if you want one |
-| 8 | **Builder Quest project page.** The mission loop (toy, mission, timer, tests, stars), who it is for, screenshots of the TV screens | M | Screenshots; a public link if you want one |
+| 7 | **Say It Naturally project page** (reuse the Family Finance layout). What it teaches, how a session works (marked-up script, speak, score, coaching), screenshots | M | Screenshots; a public link if you want one |
+| 8 | **Builder Quest project page** (reuse the Family Finance layout). The mission loop (toy, mission, timer, tests, stars), who it is for, screenshots of the TV screens | M | Screenshots; a public link if you want one |
 | 9 | **Shared header and footer.** The styles are now shared (`assets/site.css`). Still to do: one shared header, footer and CV data file instead of copies in each page. Do this before adding the third project page | S | Nothing |
 
 ## Later
@@ -50,4 +49,5 @@ Resolved: contact is LinkedIn, GitHub and email (29 Nov 2026).
 
 - Mock-ups in three rounds; direction chosen: dark bento dashboard with career timeline (29 Nov 2026)
 - Home page built, tested at desktop and phone width, merged to `main` (29 Nov 2026)
+- Family Finance case study built (Overview, Journey, Roadmap, Architecture tabs) with inspiration apps and Claude Code credit (29 Nov 2026)
 - About page built from the "Across borders" direction, with portrait; shared stylesheet extracted (29 Nov 2026)

@@ -39,7 +39,7 @@
         <h1>Family Finance: a shared money app for <em>parents and kids</em>.</h1>
         <p class="lead">Track spending and save together. Parents manage budgets, bills and monthly reviews. Kids get Spend, Save and Give jars, an allowance and shared goals. One installable phone app, built in 24 days (4 to 28 November 2026) with Claude Code.</p>
         <div class="row">
-          <a class="btn" href="#demo" id="tourbtn" data-tour>Take the 2-minute tour</a>
+          <a class="btn" href="#demo" id="tourbtn">Try the interactive demo</a>
           <a class="btn o" href="https://family-finance-ziu4.vercel.app/" rel="noopener">Open the app</a>
           <a class="btn o" href="https://github.com/tqnhu/FamilyFinance" rel="noopener">Source on GitHub</a>
           <a class="btn o" href="../index.html#projects">All projects</a>
@@ -47,12 +47,12 @@
         <p class="note">Open for testing only. You need an account to sign in.</p>
       </div>
       <div class="teaser">
-        <button type="button" class="fan" id="tp" aria-label="Take the 2-minute tour of the app">
+        <button type="button" class="fan" id="tp" aria-label="Open the interactive demo">
           <span class="ip f1" aria-hidden="true"><span class="scr"><img id="fl" alt="" width="585" height="1266"></span></span>
           <span class="ip f2" aria-hidden="true"><span class="scr"><img id="fr" alt="" width="585" height="1266"></span></span>
           <span class="ip f3"><span class="scr"><img id="fc" alt="" width="585" height="1266"></span></span>
         </button>
-        <p class="note">Sample data. Select the phones to take the tour.</p>
+        <p class="note">Sample data. Select the phones to try the demo.</p>
       </div>
       </div></div>
     </div>
@@ -131,24 +131,21 @@
 
   <!-- Demo -->
   <section role="tabpanel" id="pn-demo" aria-labelledby="tb-demo" class="panel">
-    <p>Eight screens from the running app on an iPhone 13. They use sample data: a family called the Smiths.</p>
-    <div class="t">
-      <div class="viewer" id="viewer">
-        <div class="vwrap">
-          <div class="ip big"><div class="scr"><img id="vimg" alt="" width="585" height="1266"></div></div>
-          <div class="prog" id="prog" aria-hidden="true"><i></i></div>
-        </div>
-        <div class="vside">
-          <div id="vtext" aria-live="polite"></div>
-          <p class="grp">All screens</p>
-          <div class="thumbs" id="thumbs" role="group" aria-label="All screens"></div>
-          <div class="nav2">
-            <button class="btn o" type="button" id="vprev" aria-label="Previous screen">← Previous</button>
-            <button class="btn o" type="button" id="vnext" aria-label="Next screen">Next →</button>
-            <button class="btn" type="button" id="tour">Start the tour</button>
-            <span class="count" id="vcount"></span>
-          </div>
-          <p class="note" id="tournote">The tour shows each screen for about 15 seconds. Pause it any time.</p>
+    <p>Pick a role, then an everyday scenario. Tap the glowing areas on the phone to move around, and watch the numbers and charts animate. Seventeen screens from the running app on an iPhone 13, with sample data: a family called the Smiths. The scenarios are illustrations.</p>
+    <div class="t" id="sd">
+      <div class="roles">
+        <div class="rseg" role="group" aria-label="Choose a role"><button type="button" data-r="parent" aria-pressed="true">Parent</button><button type="button" data-r="kid" aria-pressed="false">Kid</button></div>
+        <span class="k" id="rNote"></span>
+      </div>
+      <div class="g3">
+        <nav class="sl" id="sList" aria-label="Scenarios"></nav>
+        <div class="pw"><div id="sPhone"></div><p class="tip"><span id="sTip"></span> <button type="button" id="sAreas" aria-pressed="false">Show tappable areas</button></p></div>
+        <div class="side">
+          <span class="k" id="sWhen"></span>
+          <h3 id="sTitle" style="font-size:1.5rem"></h3>
+          <div class="quote" id="sQuote"></div>
+          <div class="sdsteps" id="sSteps"></div>
+          <div class="next" id="sNext"></div>
         </div>
       </div>
     </div>
@@ -316,65 +313,182 @@
 
 <script>
 (function(){
-  var B='../assets/demo/';
-  var S=[
-    {f:'home',who:'Parent',t:'Home: left to spend',c:'Left to spend this month, then the category tiles, tightest first.'},
-    {f:'add-expense',who:'Parent',t:'Add expense',c:'The new order: amount, note, date, category and tags, with two tags picked.'},
-    {f:'review-month',who:'Parent',t:'Review: Month',c:'The pie chart with the comparison with last month.'},
-    {f:'review-tag-filter',who:'Parent',t:'Review by tag',c:'The review filtered by a tag.'},
-    {f:'import-review',who:'Parent',t:'Bank CSV import',c:'Review before importing, with suggested categories and "Rule" and "Unsure" labels.'},
-    {f:'bills',who:'Parent',t:'Yearly bills',c:'The yearly bills tracker, with the due-soon highlights.'},
-    {f:'kid-jars',who:'Kid',t:'A child\'s jars',c:'The three jars, the weekly allowance, Ask to buy something, and badges.'},
-    {f:'kid-goals',who:'Kid',t:'Family goals',c:'Family goals as a child sees them.'}
-  ];
-  var N=S.length,cur=0,touring=false,tt=null,TD=15000;
-  var $=function(id){return document.getElementById(id)};
-  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
-  function fade(img){if(rm)return;img.classList.remove('sw');void img.offsetWidth;img.classList.add('sw')}
+var B='../assets/demo/';
+var $=function(s,r){return (r||document).querySelector(s)};
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+var NAMES={home:'Home: left to spend and the category tiles',cat:'Category details (Groceries)',add:'Add expense with two tags',pie:'Review, Month: pie',bars:'Review, Month: bars',tag:'Review filtered by a tag',cats:'Review, Month: by-category list',year:'Review, Year',imp:'Bank CSV import review',bills:'Yearly bills',cfg:'Settings: tags and automatic categories',rules:'Settings: your rules',exp:'Settings: Your data',jars:'A child\'s jars and badges',ask:'A child\'s ask-to-buy sheet',goals:'A child\'s family goals',appr:'The parent\'s approval view'};
+var SHORT={home:'Home',cat:'Groceries',add:'Add expense',pie:'Pie',bars:'Bars',tag:'By tag',cats:'By category',year:'Year',imp:'Import',bills:'Bills',cfg:'Tags',rules:'Rules',exp:'Your data',jars:'Jars',ask:'Ask to buy',goals:'Goals',appr:'Approvals'};
 
-  // viewer
-  function show(i){
-    cur=(i+N)%N;var s=S[cur],img=$('vimg');
-    img.src=B+s.f+'.webp';img.alt=s.t+'. '+s.c;fade(img);
-    $('vtext').innerHTML='<span class="who">'+esc(s.who)+' view</span><h3>'+esc(s.t)+'</h3><p>'+esc(s.c)+'</p>';
-    $('vcount').textContent=(cur+1)+' of '+N;
-    [].forEach.call($('thumbs').children,function(b,j){b.setAttribute('aria-current',j===cur)});
-  }
-  $('thumbs').innerHTML=S.map(function(s,i){return '<button type="button" data-i="'+i+'" aria-label="'+esc(s.t)+'" title="'+esc(s.t)+'" aria-current="false"><img src="'+B+s.f+'-t.webp" alt="" loading="lazy" width="117" height="253"><span>'+(i+1)+'</span></button>'}).join('');
+/* ---------- helpers ---------- */
+var tmr=[];function clear(){tmr.forEach(clearTimeout);tmr=[]}
+function later(f,ms){tmr.push(setTimeout(f,rm?0:ms))}
+function count(el,to,o){o=o||{};var dec=o.dec||0,pre=o.pre||'',suf=o.suf||'',ms=rm?0:(o.ms||1000),t0=null;function f(t){if(!t0)t0=t;var k=ms?Math.min(1,(t-t0)/ms):1,v=to*(1-Math.pow(1-k,3));el.textContent=pre+v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+function typeInto(el,txt,start,speed){for(var k=0;k<=txt.length;k++)(function(k){later(function(){el.textContent=txt.slice(0,k);el.classList.toggle('caret',k<txt.length)},start+k*(speed||65))})(k)}
+var eur=function(n,d){return '€'+n.toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d===undefined?2:d})};
+function pieSvg(parts){var off=0,c='';parts.forEach(function(x){c+='<circle data-v="'+x[1]+'" cx="21" cy="21" r="15.9155" stroke="'+x[2]+'" stroke-dasharray="0 100" stroke-dashoffset="'+(-off)+'"/>';off+=x[1]});return '<svg class="pie" viewBox="0 0 42 42" role="img" aria-label="Pie chart of spending by category">'+c+'</svg>'}
+function growPie(r){[].forEach.call(r.querySelectorAll('.pie circle'),function(c,k){later(function(){c.setAttribute('stroke-dasharray',c.dataset.v+' '+(100-c.dataset.v))},150+k*170)})}
+function leg(parts){return '<div class="leg">'+parts.map(function(x){return '<span><i style="background:'+x[2]+'"></i>'+x[0]+' '+x[1].toFixed(1)+'%</span>'}).join('')+'</div>'}
+var CAT=[['Groceries',31.6,'#14b8a6'],['Transport',21.0,'#4f7cf0'],['Kids',18.0,'#c2670b'],['Eating out',15.8,'#d6428a'],['Leisure',13.6,'#8b6ad8']];
+function toast(r,txt,no){var t=$('.toast',r);if(!t)return;t.textContent=txt;t.classList.toggle('no',!!no);t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},3200)}
 
-  // tour
-  function prog(run){var p=$('prog');p.classList.remove('run');if(run){void p.offsetWidth;p.style.setProperty('--d',TD+'ms');p.classList.add('run')}}
-  function schedule(){clearTimeout(tt);prog(true);tt=setTimeout(function(){if(cur<N-1){show(cur+1);schedule()}else{tourStop(true)}},TD)}
-  function tourStart(){if(rm)return;touring=true;$('tour').textContent='Pause the tour';schedule()}
-  function tourStop(done){touring=false;clearTimeout(tt);prog(false);$('tour').textContent=done?'Replay the tour':'Start the tour'}
-  function go(i){tourStop();show(i)}
-  $('thumbs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(+b.dataset.i)});
-  $('vprev').addEventListener('click',function(){go(cur-1)});
-  $('vnext').addEventListener('click',function(){go(cur+1)});
-  $('tour').addEventListener('click',function(){if(touring){tourStop()}else{if(cur===N-1)show(0);tourStart()}});
-  $('viewer').addEventListener('keydown',function(e){if(e.target.closest('button'))return;if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()}else if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}});
-  if(rm){$('tour').hidden=true;$('tournote').hidden=true;var tb=$('tourbtn');if(tb)tb.textContent='See the demo'}
+/* ---------- companions: each returns {html, run(root), act(fn,root)} ---------- */
+var W={
+ home:{html:'<div><span class="k">Left to spend this month</span><div class="bigno"><span id="n1">0</span></div></div><div><div class="bar2"><i id="b1"></i></div><div class="rowc" style="margin-top:.4rem"><span><b>€1,681</b> spent of €2,800</span><span><b>2</b> days left · about <b>€559</b> a day</span></div></div><div id="cl"></div>',
+   run:function(r){count($('#n1',r),1119,{pre:'€'});later(function(){$('#b1',r).style.width='60%'},200);
+     var C=[['Groceries','65.30',1000,'am'],['Eating out','157',300,''],['Kids','346',600,''],['Fun','218',300,''],['Transport','453',600,'']];
+     $('#cl',r).innerHTML='<span class="k">By category, tightest first</span>'+C.map(function(c){return '<div style="margin-top:.5rem"><div class="rowc"><b>'+c[0]+'</b><span>€'+c[1]+' left</span></div><div class="bar2" style="height:8px;margin-top:.2rem"><i class="'+c[3]+'" data-w="'+((c[2]-parseFloat(c[1]))/c[2]*100)+'"></i></div></div>'}).join('');
+     [].forEach.call(r.querySelectorAll('#cl .bar2 i'),function(i,k){later(function(){i.style.width=i.dataset.w+'%'},500+k*130)})}},
+ cat:{html:'<div><span class="k">Groceries · November 2026</span><div class="bigno"><span id="n1">0</span></div></div><div><div class="bar2"><i class="am" id="b1"></i></div><div class="rowc" style="margin-top:.4rem"><span>of <b>€1,000.00</b> budget</span><span class="up">€34.70 more than last month (€900.00)</span></div></div><p>5 expenses · 56% of the family\'s spending this month.</p>',
+   run:function(r){count($('#n1',r),934.7,{pre:'€',dec:2});later(function(){$('#b1',r).style.width='93.5%'},200)}},
+ add:{html:'<div class="form"><div class="fld"><small>Amount (€)</small><span id="f1"></span></div><div class="fld"><small>Note</small><span id="f2"></span></div><div class="fld"><small>Category and tags</small><span id="f3"></span></div></div><div class="toast" id="ts"></div>',
+   run:function(r){typeInto($('#f1',r),'48.50',150);typeInto($('#f2',r),'Flight to Hanoi',700,55);typeInto($('#f3',r),'🎮 Fun   ✓ #Vietnam trip   ✓ #Kitchen',1700,50)},
+   act:function(f,r){if(f==='save')toast(r,'Saved ✓ It now shows on Home and in the review.');if(f==='fun')toast(r,'Category: Fun');if(f==='tag1')toast(r,'Tag: #Vietnam trip (up to 5 tags are allowed)');if(f==='tag2')toast(r,'Tag: #Kitchen')}},
+ pie:{html:'<div style="display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap">'+pieSvg(CAT)+leg(CAT)+'</div><div><div class="bigno"><span id="n1">0</span><small>spent 1 to 29 November</small></div><p style="margin-top:.3rem;color:var(--amber)">▲ €150 more than October so far</p></div>',
+   run:function(r){growPie(r);count($('#n1',r),2280,{pre:'€'})}},
+ bars:{html:'<div><div class="bigno"><span id="n1">0</span><small>by category</small></div></div><div class="stack" id="st">'+CAT.map(function(c){return '<i data-w="'+c[1]+'" style="background:'+c[2]+'"></i>'}).join('')+'</div>'+leg(CAT)+'<p>Yearly bills and annual fees this month (€1,180) are kept apart.</p>',
+   run:function(r){count($('#n1',r),2280,{pre:'€'});[].forEach.call(r.querySelectorAll('#st i'),function(i,k){later(function(){i.style.width=i.dataset.w+'%'},150+k*160)})}},
+ cats:{html:'<span class="k">By category · share of €2,280</span><div id="cl"></div>',
+   run:function(r){var R=[['Groceries','€720','31.6%',31.6,'up','▲ €60 vs Oct','€280 left of €1,000',''],['Transport','€480','21.0%',21.0,'dn','▼ €35 vs Oct','€120 left of €600, nearly used',''],['Kids','€410','18.0%',18.0,'up','▲ €40 vs Oct','€190 left of €600',''],['Eating out','€360','15.8%',15.8,'up','▲ €85 vs Oct','€60 over its €300 budget','over'],['Leisure','€310','13.6%',13.6,'','= same vs Oct','','']];
+     $('#cl',r).innerHTML=R.map(function(x){return '<div style="margin-top:.5rem"><div class="rowc"><b>'+x[0]+' '+x[1]+'</b><span>'+x[2]+'</span></div><div class="bar2" style="height:8px;margin:.2rem 0"><i class="'+(x[7]?'rd':'')+'" data-w="'+x[3]*2.2+'"></i></div><div class="rowc"><span class="'+x[4]+'">'+x[5]+'</span><span class="'+x[7]+'">'+x[6]+'</span></div></div>'}).join('')+'<div style="margin-top:.8rem;padding-top:.6rem;border-top:1px solid var(--line)"><span class="k">Inside Groceries, by tag</span><div id="tg"></div></div>';
+     [].forEach.call(r.querySelectorAll('#cl>div .bar2 i'),function(i,k){later(function(){i.style.width=Math.min(100,i.dataset.w)+'%'},200+k*120)});
+     var T=[['Weekly shop','€540',75],['Party','€100',14],['No tag','€80',11]];$('#tg',r).innerHTML=T.map(function(t){return '<div style="margin-top:.4rem"><div class="rowc"><b>'+t[0]+' '+t[1]+'</b><span>'+t[2]+'%</span></div><div class="bar2" style="height:7px;margin-top:.2rem"><i class="bl" data-w="'+t[2]+'"></i></div></div>'}).join('');
+     [].forEach.call(r.querySelectorAll('#tg .bar2 i'),function(i,k){later(function(){i.style.width=i.dataset.w+'%'},900+k*150)})}},
+ tag:{html:'<div style="display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap">'+pieSvg([['Groceries',83.3,'#14b8a6'],['Leisure',16.7,'#4f7cf0']])+leg([['Groceries',83.3,'#14b8a6'],['Leisure',16.7,'#4f7cf0']])+'</div><div><div class="bigno"><span id="n1">0</span><small>tagged #Party</small></div><p style="margin-top:.3rem">All time: <b style="color:var(--fg);font-weight:500">€2,490</b> in 38 expenses, yearly bills included.</p></div>',
+   run:function(r){growPie(r);count($('#n1',r),120,{pre:'€'})}},
+ year:{html:'<div><span class="k">Spent in 2026</span><div class="bigno"><span id="n1">0</span></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem"><div class="fld"><small>Everyday</small><span id="n2">0</span></div><div class="fld"><small>Yearly bills</small><span id="n3">0</span></div><div class="fld"><small>Everyday per month</small><span id="n4">0</span></div><div class="fld"><small>Busiest month</small><span>Mar · €3,339</span></div></div><p>Yearly bills are kept apart, so one big payment does not distort a month.</p>',
+   run:function(r){count($('#n1',r),25328,{pre:'€'});count($('#n2',r),24148,{pre:'€'});count($('#n3',r),1180,{pre:'€'});count($('#n4',r),2195,{pre:'€'})}},
+ imp:{html:'<div><div class="bigno"><span id="n1">0</span><small>of 8 sorted automatically</small></div></div><div class="cells" id="cl">'+'<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>'+'</div><div class="rowc"><span><b style="color:var(--acc)">3</b> sorted by a rule</span><span><b style="color:var(--amber)">5</b> need you</span></div><div class="toast" id="ts"></div>',
+   run:function(r){count($('#n1',r),3,{ms:700});[].forEach.call(r.querySelectorAll('.cells i'),function(c,k){later(function(){c.style.background=k<3?'#14b8a6':'#ffb86b';c.classList.add('on')},200+k*130)})},
+   act:function(f,r){if(f==='needs')toast(r,'Needs you: 5 lines with no confident match. Fix them, or leave them in Other.');if(f==='dd')toast(r,'Change a suggested category from the drop-down.')}},
+ bills:{html:'<div class="btl" id="tl"></div><div style="display:flex;gap:1.6rem;flex-wrap:wrap"><div><span class="k">Paid so far</span><div class="bigno"><span id="n5">€0</span></div></div><div><span class="k">Still to pay</span><div class="bigno"><span id="n6">0</span></div></div></div><div class="toast" id="ts"></div><p>Tap Mark paid on the phone and watch the totals move.</p>',
+   run:function(r,st){st.paid=[0,0,0];draw(r,st,true)},
+   act:function(f,r,st){var i={pay1:0,pay2:1,pay3:2}[f];if(i===undefined)return;st.paid[i]=1;draw(r,st,false);toast(r,'Marked paid ✓ '+['Car insurance','Home insurance','Road tax'][i])}},
+ cfg:{html:'<div><span class="k">Automatic categories</span><div class="bigno"><span id="n1">0</span><small>of the last 30 days sit in Other</small></div></div><div><div class="bar2"><i class="am" id="b1"></i></div><div class="rowc" style="margin-top:.4rem"><span>2 of 5 expenses</span><span>The fewer, the clearer Review.</span></div></div><div class="toast" id="ts"></div><p>Suggestions follow your rules first, then your own past choices, then a list of common shops.</p>',
+   run:function(r){count($('#n1',r),40,{suf:'%'});later(function(){$('#b1',r).style.width='40%'},200)},
+   act:function(f,r){if(f==='tidy')toast(r,'Tidy up Other…: re-checks expenses in Other against your rules. You can undo it.')}},
+ rules:{html:'<span class="k">Your rules · checked first</span><div id="rl" style="display:flex;flex-direction:column;gap:.5rem"></div><div class="toast" id="ts"></div><p>Learned from you: "zeta shop" goes to Transport. Chosen 3 times, so the app offers to make it a rule.</p>',
+   run:function(r,st){st.on=[1,1,1];var R=[['"sportclub"','Fun, with a tag, as an annual fee'],['"shell" and €60 or more','Groceries'],['"pharmacy"','Eating out']];st.R=R;
+     $('#rl',r).innerHTML=R.map(function(x,i){return '<button type="button" class="tgl" data-i="'+i+'" aria-pressed="true"><span>Description contains '+esc(x[0])+'<small>then '+esc(x[1])+'</small></span><i></i></button>'}).join('');
+     $('#rl',r).onclick=function(e){var b=e.target.closest('.tgl');if(!b)return;var i=+b.dataset.i;st.on[i]=st.on[i]?0:1;b.setAttribute('aria-pressed',!!st.on[i]);toast(r,'Rule '+(st.on[i]?'on':'off'),!st.on[i])}},
+   act:function(f,r,st){var m={t1:0,t2:1,t3:2}[f];if(m!==undefined){var b=$('.tgl[data-i="'+m+'"]',r);if(b)b.click()}if(f==='make')toast(r,'Rule created from your choices. Nothing applies until you confirm.');if(f==='not')toast(r,'Dismissed. It will not be suggested again.',true)}},
+ exp:{html:'<span class="k">Your data · CSV for Excel, Numbers or Google Sheets</span><div id="dl" style="display:flex;flex-direction:column;gap:.5rem"></div><p>The files stay on your device. Receipt photos are not included.</p>',
+   run:function(r,st){var D=['Download expenses','Download categories and budgets','Download bills'];$('#dl',r).innerHTML=D.map(function(d,i){return '<button type="button" class="dl" data-i="'+i+'">'+d+'<span>CSV</span></button>'}).join('');
+     $('#dl',r).onclick=function(e){var b=e.target.closest('.dl');if(b)mark(b)};function mark(b){b.classList.add('done');b.lastChild.textContent='Downloaded ✓'}st.mark=mark},
+   act:function(f,r,st){var i={d1:0,d2:1,d3:2}[f];if(i!==undefined)st.mark($$('#dl .dl',r)[i])}},
+ jars:{html:'<div class="jars" id="jr"></div><p>Weekly allowance €7.00 · next payday 2026-12-02 · 🔥 3-week saving streak</p><div class="toast" id="ts"></div>',
+   run:function(r){var J=[['Spend',12.5,'#ffb86b'],['Save',48,'#14b8a6'],['Give',6,'#ff8fb1']];$('#jr',r).innerHTML=J.map(function(j,k){return '<div id="j'+k+'"><span style="color:var(--fg);font-weight:600" class="v">€0.00</span><div class="jg"><i style="background:'+j[2]+'" data-h="'+(j[1]/48*100)+'"></i></div>'+j[0]+'</div>'}).join('');
+     J.forEach(function(j,k){count($('.v',$('#j'+k,r)),j[1],{pre:'€',dec:2})});[].forEach.call(r.querySelectorAll('.jars i'),function(i,k){later(function(){i.style.height=i.dataset.h+'%'},200+k*150)})},
+   act:function(f,r){var m={hs:0,hv:1,hg:2}[f];if(m!==undefined){[].forEach.call(r.querySelectorAll('.jars>div'),function(d,i){d.classList.toggle('hi',i===m)});toast(r,['Spend: money for things you want now','Save: money you are keeping','Give: money for others'][m])}if(f==='move')toast(r,'A child can move money from Spend into Save or Give.')}},
+ ask:{html:'<div class="form"><div style="display:flex;gap:.4rem" id="ch"><span class="btn" data-c="spend">🛍️ Spend (€12.50)</span><span class="btn o" data-c="give">🎁 Give (€6.00)</span></div><div class="fld"><small>What is it?</small><span id="f1"></span></div></div><div class="toast" id="ts"></div><div id="go"></div>',
+   run:function(r){typeInto($('#f1',r),'Football cards',250,70)},
+   act:function(f,r){if(f==='spend'||f==='give'){var s=f==='spend';[].forEach.call(r.querySelectorAll('#ch .btn'),function(b){b.classList.toggle('o',b.dataset.c!==f)});toast(r,s?'Paying from the Spend jar (€12.50)':'Giving from the Give jar (€6.00)')}
+     if(f==='send'){toast(r,'Sent to your parents ✓');$('#go',r).innerHTML='<button class="btn" type="button" data-go="P9">See what a parent sees →</button>'}}},
+ goals:{html:'<div><div class="rowc"><b>Summer holiday</b><span id="g1">0%</span></div><div class="bar2" style="margin:.4rem 0"><i id="gb1"></i></div><div class="rowc"><span>€1,525 saved of €3,000</span><span id="w1">about 14 weeks</span></div></div><div><div class="rowc"><b>New family bikes</b><span id="g2">0%</span></div><div class="bar2" style="margin:.4rem 0"><i class="bl" id="gb2"></i></div><div class="rowc"><span>€315 saved of €800</span><span id="w2">about 5 weeks</span></div></div><div><div class="rngl"><span>What if we add a bit more each week?</span><b style="color:var(--fg)" id="rv">+€0</b></div><input class="rng" id="rg" type="range" min="0" max="50" step="5" value="0" aria-label="Extra amount per week"><p style="margin-top:.2rem">An illustration of the what-if slider. The app calculates this itself.</p></div><div class="toast" id="ts"></div>',
+   run:function(r){count($('#g1',r),51,{suf:'%'});count($('#g2',r),39,{suf:'%'});later(function(){$('#gb1',r).style.width='51%';$('#gb2',r).style.width='39%'},200);
+     var p1=1475/14,p2=485/5;$('#rg',r).oninput=function(){var x=+this.value;$('#rv',r).textContent='+€'+x;$('#w1',r).textContent='about '+Math.ceil(1475/(p1+x))+' weeks';$('#w2',r).textContent='about '+Math.ceil(485/(p2+x))+' weeks'}},
+   act:function(f,r){if(f==='slider'){$('#rg',r).focus();toast(r,'Try the slider on the right.')}if(f==='add')toast(r,'A child adds to a goal from their own Save jar.')}},
+ appr:{html:'<div class="rowc"><b>Mia wants Football cards · €8.00</b><span>from Spend jar</span></div><div class="jars" style="gap:1.4rem"><div id="a1"><span class="v" style="color:var(--fg);font-weight:600">€12.50</span><div class="jg"><i style="background:#ffb86b" data-h="26"></i></div>Mia\'s Spend jar</div><div id="a2"><span class="v" style="color:var(--fg);font-weight:600">€3.00</span><div class="jg"><i style="background:#ff8fb1" data-h="6"></i></div>Leo\'s Give jar</div></div><div class="toast" id="ts"></div><p>Tap Approve or Decline on the phone. Approving spends from the child\'s jar.</p>',
+   run:function(r,st){st.s=[12.5,3];setTimeout(function(){[].forEach.call(r.querySelectorAll('.jars i'),function(i,k){i.style.height=(k?'25':'100')+'%';i.dataset.h=k?25:100})},0)},
+   act:function(f,r,st){var m={ap1:[0,'a1',8],ap2:[1,'a2',3]}[f];if(m){st.s[m[0]]=Math.max(0,st.s[m[0]]-m[2]);var d=$('#'+m[1],r);count($('.v',d),st.s[m[0]],{pre:'€',dec:2,ms:700});$('i',d).style.height=(st.s[m[0]]/12.5*100)+'%';toast(r,m[0]?'Approved ✓ Leo gives €3.00 to Animal shelter':'Approved ✓ Mia is told yes, and €8.00 leaves her Spend jar')}
+     if(f==='de1'||f==='de2')toast(r,'Declined. No money moves, and the child sees the answer.',true)}}
+};
+function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+function draw(r,st,first){var D=[[3,'Car insurance',620],[18,'Home insurance',410],[29,'Road tax',310]],tl=$('#tl',r),paid=0,left=0;
+  tl.innerHTML=D.map(function(d,i){return '<div class="'+(st.paid[i]?'paid ':'')+(first?'':'on')+'" style="left:'+(d[0]/31*100)+'%"><b>'+d[0]+' Dec</b>'+d[1]+'<br>€'+d[2]+'</div>'}).join('');
+  D.forEach(function(d,i){if(st.paid[i])paid+=d[2];else left+=d[2]});
+  if(first){$$('#tl div',r).forEach(function(d,k){later(function(){d.classList.add('on')},250+k*400)});count($('#n5',r),0,{pre:'€'});count($('#n6',r),left,{pre:'€'})}else{count($('#n5',r),paid,{pre:'€',ms:600});count($('#n6',r),left,{pre:'€',ms:600})}
+}
+
+/* ---------- scenarios ---------- */
+var HS=function(x,y,w,h,o){o=o||{};o.x=x;o.y=y;o.w=w;o.h=h;return o};
+function tabs5(cur){var T=[['home','Home'],['jars','Jars'],['goals','Goals'],['pie','Review'],['bills','Plan']];return []}
+var SC={parent:[
+ {id:'P1',when:'Morning',title:'Can we spend today?',quote:'"Before the school run, I want to know what is left this month."',scenes:[
+   {k:'home',cap:'Left to spend this month, then a tile for each category, tightest first. Tap Groceries.',comp:'home',hs:[HS(3,47,45,14.5,{label:'Groceries tile',to:1,hint:1})]},
+   {k:'cat',cap:'Budget used, last month, and the category\'s expenses with their tags.',comp:'cat',hs:[HS(4,6.8,34,3.6,{label:'Back to Home',to:0,hint:1}),HS(70,6.8,26,3.6,{label:'Month review',sc:'P3'})]}]},
+ {id:'P2',when:'Lunchtime',title:'Log an expense in three taps',quote:'"A flight for the Hanoi trip. Amount, category, tags, save."',scenes:[
+   {k:'add',cap:'Two tags picked. The fields follow the order people think: amount, note, date, category, tags.',comp:'add',hs:[HS(61.7,52.4,20.5,5.4,{label:'Fun',fn:'fun'}),HS(4,62,36,4,{label:'#Vietnam trip',fn:'tag1'}),HS(42.7,62,24.3,4,{label:'#Kitchen',fn:'tag2'}),HS(4,89,92,6,{label:'Save',fn:'save',hint:1})]}]},
+ {id:'P3',when:'Sunday evening',title:'Where did the money go?',quote:'"Spending is up a little on last month. Which categories moved?"',scenes:[
+   {k:'pie',cap:'The month as a pie chart, with the comparison with last month.',comp:'pie',hs:[HS(9,52.7,14,4.6,{label:'Bars',to:1,hint:1}),HS(73,22.8,17,5.2,{label:'#Party tag',sc:'P4'}),HS(50,7.4,46,5.4,{label:'Year',sc:'P5'})]},
+   {k:'bars',cap:'The same month as bars. Yearly bills and annual fees are kept apart.',comp:'bars',hs:[HS(28,52.7,10,4.6,{label:'Pie',to:0}),HS(84,83,10,5,{label:'Open Groceries',to:2,hint:1})]},
+   {k:'cats',cap:'Each category with its change since October, and the tags inside Groceries.',comp:'cats',hs:[HS(12,40.2,52,3.4,{label:'See all expenses in Groceries',sc:'P1',scene:1,hint:1})]}]},
+ {id:'P4',when:'After the party',title:'What did it cost?',quote:'"Pick a tag and the total is right there, with the all-time figure."',scenes:[
+   {k:'tag',cap:'The review, filtered by a tag.',comp:'tag',hs:[HS(4,22.8,33,5.2,{label:'All spending',sc:'P3',hint:1})]}]},
+ {id:'P5',when:'End of the year',title:'The year at a glance',quote:'"Which month was the busiest, and how much do bills add up to?"',scenes:[
+   {k:'year',cap:'Totals for the year, with the yearly bills kept apart.',comp:'year',hs:[HS(5,7.4,43,5.4,{label:'Month',sc:'P3',hint:1})]}]},
+ {id:'P6',when:'Once a month',title:'Import the bank file',quote:'"Most lines sort themselves. I only fix the ones marked Unsure."',scenes:[
+   {k:'imp',cap:'Suggested categories, with "Rule" and "Unsure" labels.',comp:'imp',hs:[HS(27,10.3,25,4.7,{label:'Needs you 5',fn:'needs',hint:1}),HS(61,29,30,3.6,{label:'Category',fn:'dd'})]}]},
+ {id:'P7',when:'Before the holidays',title:'What is due soon?',quote:'"Car insurance is due in four days. Good thing I looked."',scenes:[
+   {k:'bills',cap:'With the due-soon highlights. Tap Mark paid.',comp:'bills',hs:[HS(63,24.3,28,5.7,{label:'Mark paid: Car insurance',fn:'pay1',hint:1}),HS(63,35.3,28,5.2,{label:'Mark paid: Home insurance',fn:'pay2'}),HS(63,46.2,28,5.2,{label:'Mark paid: Road tax',fn:'pay3'})]}]},
+ {id:'P8',when:'Setting it up',title:'Tags, rules and your data',quote:'"I teach the app my shops once, and I can always take my data with me."',scenes:[
+   {k:'cfg',cap:'Configuration: your tags, and how the app suggests categories.',comp:'cfg',hs:[HS(8.7,76,38,4.2,{label:'Tidy up Other',fn:'tidy',hint:1})]},
+   {k:'rules',cap:'Rules learned from your own choices, checked first.',comp:'rules',hs:[HS(8,11.5,41,4.5,{label:'Make a rule',fn:'make',hint:1}),HS(51,11.5,40,4.5,{label:'Not this one',fn:'not'}),HS(80,34.6,14,4.5,{label:'Rule 1',fn:'t1'}),HS(80,46,14,4.5,{label:'Rule 2',fn:'t2'}),HS(80,58,14,4.5,{label:'Rule 3',fn:'t3'})]},
+   {k:'exp',cap:'Download expenses, categories with budgets, and bills as CSV files.',comp:'exp',hs:[HS(4,32,32,14,{label:'Download expenses',fn:'d1',hint:1}),HS(39,32,29,14,{label:'Download categories and budgets',fn:'d2'}),HS(71,32,28,14,{label:'Download bills',fn:'d3'})]}]},
+ {id:'P9',when:'Evening',title:'The kids\' requests',quote:'"Two requests are waiting. I answer them in a minute."',scenes:[
+   {k:'appr',cap:'Waiting for you, with Approve and Decline for each request.',comp:'appr',hs:[HS(9,22,39,6.5,{label:'Approve Mia\'s request',fn:'ap1',hint:1}),HS(52,22,39,6.5,{label:'Decline Mia\'s request',fn:'de1'}),HS(9,38.5,39,5.5,{label:'Approve Leo\'s request',fn:'ap2'}),HS(52,38.5,39,5.5,{label:'Decline Leo\'s request',fn:'de2'})]}]}
+ ],kid:[
+ {id:'K1',when:'After school',title:'How are my jars?',quote:'"Spend, Save and Give. My Save jar is growing, and I have a 3-week streak!"',scenes:[
+   {k:'jars',cap:'Spend, Save and Give, the weekly allowance and next payday, and the badges.',comp:'jars',hs:[HS(4,8.5,29,16,{label:'Spend jar',fn:'hs'}),HS(36,8.5,28,16,{label:'Save jar',fn:'hv'}),HS(67,8.5,29,16,{label:'Give jar',fn:'hg'}),HS(4,31,92,7,{label:'Ask to buy something',sc:'K2',hint:1}),HS(4,39.6,92,6,{label:'Move money to Save or Give',fn:'move'})]}]},
+ {id:'K2',when:'Saturday',title:'I want to buy something',quote:'"I want some football cards. I choose Spend, type what it is and ask my parents."',scenes:[
+   {k:'ask',cap:'Choose Spend or Give, say what it is, add the price, then Send to my parents.',comp:'ask',hs:[HS(4,61.5,43,5.5,{label:'Spend',fn:'spend'}),HS(50,61.5,37,5.5,{label:'Give',fn:'give'}),HS(4,88,92,6,{label:'Send to my parents',fn:'send',hint:1})]}]},
+ {id:'K3',when:'Weekend',title:'Saving for something big',quote:'"At this pace, the holiday fund is 14 weeks away. What if I add a bit more?"',scenes:[
+   {k:'goals',cap:'Progress, who contributed, the pace estimate, and Add from my Save jar.',comp:'goals',hs:[HS(8,37,84,4,{label:'What-if slider',fn:'slider',hint:1}),HS(8,44.5,84,5.5,{label:'Add from my Save jar',fn:'add'})]}]}
+ ]};
+var NOTE={parent:'You run the household money: budgets, bills, reviews and approvals.',kid:'A child\'s own jars, requests and family goals.'};
+
+/* ---------- player ---------- */
+var root=$('#sd'),role='parent',scId='P1',si=0,st={};
+var host=$('#sPhone');host.innerHTML='<div class="ip" style="--w:min(290px,72vw)"><div class="scr"><img alt="" width="585" height="1266"><div class="ov"></div></div></div>';
+var img=$('img',host),ov=$('.ov',host),scr=$('.scr',host);
+function find(id){for(var r in SC)for(var i=0;i<SC[r].length;i++)if(SC[r][i].id===id)return [r,SC[r][i]];return null}
+function renderList(){$('#sList').innerHTML=SC[role].map(function(s){return '<button type="button" data-id="'+s.id+'" aria-current="'+(s.id===scId)+'"><span class="wh">'+esc(s.when)+'</span><b>'+esc(s.title)+'</b><em>'+s.scenes.length+(s.scenes.length>1?' screens':' screen')+'</em></button>'}).join('')}
+function show(anim){
+  var f=find(scId),s=f[1],sc=s.scenes[si];role=f[0];
+  img.src=B+sc.k+'.webp';img.alt=NAMES[sc.k];if(anim&&!rm){img.classList.remove('l','r','f');void img.offsetWidth;img.classList.add(anim)}
+  ov.innerHTML=sc.hs.map(function(h,i){return '<button type="button" class="hs'+(h.hint?' hint':'')+'" data-i="'+i+'" aria-label="'+esc(h.label)+'" style="left:'+h.x+'%;top:'+h.y+'%;width:'+h.w+'%;height:'+h.h+'%"></button>'}).join('');
+  $('#sWhen').textContent=s.when+' · '+(role==='parent'?'Parent':'Kid')+' · illustrative scenario';$('#sTitle').textContent=s.title;$('#sQuote').textContent=s.quote;
+  $('#sSteps').innerHTML=s.scenes.map(function(x,i){return '<div class="stp'+(i===si?' on':'')+'"><button type="button" class="sh" data-i="'+i+'" aria-expanded="'+(i===si)+'"><i>'+(i+1)+'</i><span><b>'+esc(NAMES[x.k])+'</b>'+esc(x.cap)+'</span></button>'+(i===si?'<div class="comp" id="sComp"></div>':'')+'</div>'}).join('');
+  $('#sTip').textContent=s.scenes.length>1?'Tap the glowing area, or pick a screen on the right.':'Tap the glowing area on the phone.';
+  var seg=$('.rseg',root);[].forEach.call(seg.children,function(b){b.setAttribute('aria-pressed',b.dataset.r===role)});$('#rNote').textContent=NOTE[role];
+  renderList();
+  // companion
+  clear();st={};var w=W[sc.comp],c=$('#sComp');c.innerHTML=w.html;w.run&&w.run(c,st);
+  // next scenario button
+  var L=SC[role],ix=L.indexOf(s),n=L[ix+1];
+  $('#sNext').innerHTML=(si<s.scenes.length-1?'<button class="btn" type="button" data-n="scene">Next screen →</button>':'')+(n?'<button class="btn o" type="button" data-n="sc">Next scenario: '+esc(n.title)+' →</button>':'');
+}
+function openSc(id,scene,anim){scId=id;si=scene||0;show(anim||'f')}
+$('#sList').addEventListener('click',function(e){var b=e.target.closest('button');if(b){openSc(b.dataset.id,0,'f')}});
+$('#sSteps').addEventListener('click',function(e){
+  var h=e.target.closest('.sh');if(h){var i=+h.dataset.i;if(i!==si){var a=i>si?'l':'r';si=i;show(a)}return}
+  var g=e.target.closest('[data-go]');if(g){openSc(g.dataset.go,0,'f');return}
+  var c=e.target.closest('#ch .btn');if(c){W.ask.act(c.dataset.c,$('#sComp'),st)}});
+ov.addEventListener('click',function(e){
+  var b=e.target.closest('.hs');if(!b)return;
+  if(!rm){var rc=scr.getBoundingClientRect(),d=document.createElement('span');d.className='rp';d.style.left=(e.clientX-rc.left)+'px';d.style.top=(e.clientY-rc.top)+'px';scr.appendChild(d);setTimeout(function(){d.remove()},650)}
+  var f=find(scId),s=f[1],h=s.scenes[si].hs[+b.dataset.i];
+  if(h.to!==undefined){var a=h.to>si?'l':'r';si=h.to;show(a)}
+  else if(h.sc){openSc(h.sc,h.scene||0,'l')}
+  else if(h.fn){var w=W[s.scenes[si].comp];w.act&&w.act(h.fn,$('#sComp'),st)}
+});
+$('#sNext').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var f=find(scId),s=f[1],L=SC[f[0]],k=b.dataset.n;
+  if(k==='scene'){si++;show('l')}else if(k==='sc'){openSc(L[L.indexOf(s)+1].id,0,'l')}});
+
+$('.rseg',root).addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.dataset.r===role)return;openSc(b.dataset.r==='parent'?'P1':'K1',0,'f')});
+$('#sAreas').addEventListener('click',function(e){var on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Hide tappable areas':'Show tappable areas';root.classList.toggle('sa',on)});
 
   // title teaser: three iPhone frames that change like a carousel
-  var ti=0,timer=null;
-  function tshow(k){
-    ti=(k+N)%N;
-    [['fc',0],['fl',-1],['fr',1]].forEach(function(x){var im=$(x[0]),s=S[(ti+x[1]+N)%N];im.src=B+s.f+'.webp';im.alt=x[0]==='fc'?s.t:'';fade(im)});
-  }
-  function tstart(){if(rm||timer)return;timer=setInterval(function(){tshow(ti+1)},3500)}
-  function tstop(){clearInterval(timer);timer=null}
-  var tz=document.querySelector('.teaser');tz.addEventListener('mouseenter',tstop);tz.addEventListener('mouseleave',tstart);tz.addEventListener('focusin',tstop);tz.addEventListener('focusout',tstart);
-
-  function openDemo(start){
-    var t=$('tb-demo');t.click();
-    show(start?0:cur);if(start)tourStart();
-    $('viewer').scrollIntoView({block:'center',behavior:rm?'auto':'smooth'});
-  }
-  $('tp').addEventListener('click',function(){openDemo(true)});
-  var tb2=$('tourbtn');if(tb2)tb2.addEventListener('click',function(e){e.preventDefault();openDemo(true)});
-
-  show(0);tshow(0);tstart();
+  var FK=['home','add','pie','tag','imp','bills','jars','goals'],fi=0,ft=null;
+  function fshow(k){fi=(k+FK.length)%FK.length;[['fc',0],['fl',-1],['fr',1]].forEach(function(x){var im=$('#'+x[0]),key=FK[(fi+x[1]+FK.length)%FK.length];im.src=B+key+'.webp';im.alt=x[0]==='fc'?NAMES[key]:'';if(!rm){im.classList.remove('sw');void im.offsetWidth;im.classList.add('sw')}})}
+  function fstart(){if(rm||ft)return;ft=setInterval(function(){fshow(fi+1)},3500)}
+  function fstop(){clearInterval(ft);ft=null}
+  var tz=document.querySelector('.teaser');if(tz){tz.addEventListener('mouseenter',fstop);tz.addEventListener('mouseleave',fstart);tz.addEventListener('focusin',fstop);tz.addEventListener('focusout',fstart)}
+  function openDemo(){document.getElementById('tb-demo').click();root.scrollIntoView({block:'start',behavior:rm?'auto':'smooth'})}
+  var tp=$('#tp');if(tp)tp.addEventListener('click',openDemo);
+  var tb=$('#tourbtn');if(tb)tb.addEventListener('click',function(e){e.preventDefault();openDemo()});
+  fshow(0);fstart();
+show('f');
 })();
 </script>
 </body>

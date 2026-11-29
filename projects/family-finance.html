@@ -33,23 +33,31 @@
 
   <section aria-label="Summary">
     <div class="g">
-      <div class="t s6">
+      <div class="t s6"><div class="heroT"><div class="htxt">
         <span class="pill amber">OPEN FOR TESTING ONLY</span>
         <span class="k">Project · built with Claude Code</span>
         <h1>Family Finance: a shared money app for <em>parents and kids</em>.</h1>
         <p class="lead">Track spending and save together. Parents manage budgets, bills and monthly reviews. Kids get Spend, Save and Give jars, an allowance and shared goals. One installable phone app, built in 24 days (4 to 28 November 2026) with Claude Code.</p>
         <div class="row">
           <a class="btn" href="https://family-finance-ziu4.vercel.app/" rel="noopener">Open the app</a>
+          <a class="btn o" href="#demo" data-tab="demo">See the demo</a>
           <a class="btn o" href="https://github.com/tqnhu/FamilyFinance" rel="noopener">Source on GitHub</a>
           <a class="btn o" href="../index.html#projects">All projects</a>
         </div>
         <p class="note">Open for testing only. You need an account to sign in.</p>
       </div>
+      <div class="teaser">
+        <button type="button" class="tph" id="tp" aria-label="Open the demo"><img id="tpimg" alt="" width="300" height="420"></button>
+        <div class="tdots" id="tdots"></div>
+        <p class="note">Sample data. Select the phone to open the demo.</p>
+      </div>
+      </div></div>
     </div>
   </section>
 
   <div class="tabs" role="tablist" aria-label="Project sections">
     <button role="tab" id="tb-overview" aria-selected="true" aria-controls="pn-overview">Overview</button>
+    <button role="tab" id="tb-demo" aria-selected="false" aria-controls="pn-demo">Demo</button>
     <button role="tab" id="tb-journey" aria-selected="false" aria-controls="pn-journey">Journey</button>
     <button role="tab" id="tb-roadmap" aria-selected="false" aria-controls="pn-roadmap">Roadmap</button>
     <button role="tab" id="tb-architecture" aria-selected="false" aria-controls="pn-architecture">Architecture</button>
@@ -116,6 +124,35 @@
         <p>One family uses it today and it is open for testing only. The journey scores are hypotheses to check with the first real families, and the targets are provisional.</p></div>
     </div>
     <!-- Screenshots of Home and Review (example data) can go here once available. -->
+  </section>
+
+  <!-- Demo -->
+  <section role="tabpanel" id="pn-demo" aria-labelledby="tb-demo" class="panel">
+    <p>Screens from the running app. They use sample data: a family called the Smiths. Pick a group, or step through all 17.</p>
+    <div class="gf" id="gf" role="group" aria-label="Choose a group of screens"></div>
+    <div class="t">
+      <div class="viewer" id="viewer">
+        <div class="vf" id="vf"><div class="vscroll" id="vscroll" tabindex="0" aria-label="Screenshot, scroll to see more"><img id="vimg" alt="" width="300" height="640"></div></div>
+        <div class="vside">
+          <div id="vtext" aria-live="polite"></div>
+          <p class="grp">Screens in this group</p>
+          <div class="thumbs" id="thumbs" role="group" aria-label="Screens in this group"></div>
+        </div>
+      </div>
+      <div class="nav2">
+        <button class="btn o" type="button" id="vprev" aria-label="Previous screen">← Previous</button>
+        <button class="btn o" type="button" id="vnext" aria-label="Next screen">Next →</button>
+        <span class="count" id="vcount"></span>
+      </div>
+    </div>
+
+    <div class="sec">One story in three screens</div>
+    <div class="story" id="story"></div>
+
+    <div class="g">
+      <div class="t s3"><h3>Try it yourself</h3><p>Open for testing only. You need an account to sign in. The screenshots above use sample data, not a real family.</p><div class="row" style="margin-top:.4rem"><a class="btn" href="https://family-finance-ziu4.vercel.app/" rel="noopener">Open the app</a></div></div>
+      <div class="t s3"><h3>Install it on a phone</h3><p>Family Finance is an installable web app. Add it to your home screen from the browser's menu and it opens like any other app.</p></div>
+    </div>
   </section>
 
   <!-- Journey -->
@@ -214,7 +251,7 @@
 <script>
 (function(){
   var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
-  var names=['overview','journey','roadmap','architecture'];
+  var names=['overview','demo','journey','roadmap','architecture'];
   function show(t,focus){
     tabs.forEach(function(b){
       var on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;
@@ -271,6 +308,77 @@
   draw('pa');
   // links that open another tab
   document.addEventListener('click',function(e){var a=e.target.closest('[data-tab]');if(!a)return;var t=document.getElementById('tb-'+a.dataset.tab);if(t){e.preventDefault();t.click();t.scrollIntoView({block:'center'})}});
+})();
+</script>
+
+<script>
+(function(){
+  var B='../assets/demo/';
+  var G=[['all','All screens'],['everyday','Everyday money'],['review','Understanding spending'],['plan','Plan and data'],['kids','Kids and jars']];
+  var S=[
+    {f:'home',g:'everyday',who:'Parent',t:'Home: left to spend',c:'Left to spend this month, then a tile for each category, tightest first.'},
+    {f:'category-detail',g:'everyday',who:'Parent',t:'Category details',c:'Budget used, last month, and the category\'s expenses with their tags.'},
+    {f:'add-expense',g:'everyday',who:'Parent',t:'Add expense',c:'Amount, note, date, category and tags, in that order, with two tags picked.'},
+    {f:'review-month-pie',g:'review',who:'Parent',t:'Month review: pie',c:'A pie chart with budget hints and the comparison with last month.'},
+    {f:'review-month-bars',g:'review',who:'Parent',t:'Month review: bars',c:'The same month as bars.'},
+    {f:'review-tag-filter',g:'review',who:'Parent',t:'Review by tag',c:'The review filtered by a tag, to see what a trip or a project cost.'},
+    {f:'review-wide-flow',g:'review',who:'Parent',t:'Wide screen flow',c:'On a wide screen (1280 px) the flow diagram opens into a category\'s tags, with the category list beside it.',w:1},
+    {f:'review-year',g:'review',who:'Parent',t:'Year review',c:'Totals for the year, with yearly bills kept apart.'},
+    {f:'import-review-list',g:'plan',who:'Parent',t:'Bank CSV import',c:'Review before importing: suggested categories, "Rule" and "Unsure" labels, and an annual-fee hint.'},
+    {f:'plan-bills',g:'plan',who:'Parent',t:'Yearly bills',c:'A tracker with what is due soon and a Mark paid button.'},
+    {f:'configuration-top',g:'plan',who:'Parent',t:'Settings: configuration',c:'Tags and automatic categories.'},
+    {f:'configuration-rules',g:'plan',who:'Parent',t:'Rules learned from you',c:'Automatic categories learned from your own choices. Nothing applies until you confirm it.'},
+    {f:'export-card',g:'plan',who:'Parent',t:'Export your data',c:'Download expenses, categories with budgets, and bills as CSV files.'},
+    {f:'kid-jars',g:'kids',who:'Kid',t:'A child\'s jars',c:'Spend, Save and Give jars, the weekly allowance and next payday, Ask to buy something, Move money to Save or Give, and badges with a 3-week saving streak.'},
+    {f:'kid-ask-to-buy',g:'kids',who:'Kid',t:'Ask to buy',c:'Choose Spend or Give, say what it is, add the price, then Send to my parents.'},
+    {f:'kid-goals',g:'kids',who:'Kid',t:'Family goals',c:'Progress, who contributed, the pace estimate, and Add from my Save jar.'},
+    {f:'parent-jars',g:'kids',who:'Parent',t:'Parent approves',c:'Waiting for you: Approve or Decline each child\'s request.'}
+  ];
+  var idx={};S.forEach(function(s,i){idx[s.f]=i});
+  var cur=0,grp='all';
+  var $=function(id){return document.getElementById(id)};
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+  function list(){return S.filter(function(s){return grp==='all'||s.g===grp})}
+
+  // viewer
+  function show(i){
+    cur=i;var s=S[i],L=list(),pos=L.indexOf(s);
+    var img=$('vimg');img.src=B+s.f+'.webp';img.alt=s.t+'. '+s.c;
+    $('vf').classList.toggle('wide',!!s.w);$('vscroll').scrollTop=0;
+    $('vtext').innerHTML='<span class="who">'+esc(s.who)+' view</span><h3>'+esc(s.t)+'</h3><p>'+esc(s.c)+'</p>';
+    $('vcount').textContent=(pos+1)+' of '+L.length;
+    renderThumbs();
+  }
+  function step(d){var L=list(),p=L.indexOf(S[cur]);if(p<0)p=0;show(idx[L[(p+d+L.length)%L.length].f])}
+  function renderGroups(){
+    $('gf').innerHTML=G.map(function(g){var n=g[0]==='all'?S.length:S.filter(function(s){return s.g===g[0]}).length;return '<button type="button" data-g="'+g[0]+'" aria-pressed="'+(g[0]===grp)+'">'+g[1]+' <span>'+n+'</span></button>'}).join('');
+  }
+  function renderThumbs(){
+    $('thumbs').innerHTML=list().map(function(s){var i=idx[s.f];return '<button type="button" data-i="'+i+'" aria-current="'+(i===cur)+'"><img src="'+B+s.f+'-t.webp" alt="" loading="lazy" width="150" height="150"><b>'+esc(s.t)+'</b>'+esc(s.who)+'</button>'}).join('');
+  }
+  $('gf').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;grp=b.dataset.g;renderGroups();var L=list();show(L.indexOf(S[cur])>=0?cur:idx[L[0].f])});
+  $('thumbs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(+b.dataset.i)});
+  $('vprev').addEventListener('click',function(){step(-1)});
+  $('vnext').addEventListener('click',function(){step(1)});
+  $('viewer').addEventListener('keydown',function(e){if(e.target.closest('button'))return;if(e.key==='ArrowRight'){step(1);e.preventDefault()}else if(e.key==='ArrowLeft'){step(-1);e.preventDefault()}});
+
+  // story: ask, approve, see
+  var ST=[['kid-ask-to-buy','1 · Kid','Asks to buy','The child says what they want and sends the request.'],['parent-jars','2 · Parent','Approves','The request waits on Jars with a badge. Approving spends from the child\'s jar.'],['kid-jars','3 · Kid','Sees the jars','Spend, Save and Give, with badges and a saving streak.']];
+  $('story').innerHTML=ST.map(function(x){return '<button type="button" data-i="'+idx[x[0]]+'"><img src="'+B+x[0]+'-t.webp" alt="" loading="lazy" width="150" height="150"><span><em>'+x[1]+'</em><b>'+x[2]+'</b>'+x[3]+'</span></button>'}).join('');
+  $('story').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;grp='all';renderGroups();show(+b.dataset.i);$('viewer').scrollIntoView({block:'center',behavior:rm?'auto':'smooth'})});
+
+  // teaser carousel in the title
+  var T=['home','review-month-pie','kid-jars','kid-goals'].map(function(f){return idx[f]}),ti=0,timer=null;
+  function tshow(k){ti=k;var s=S[T[k]];var im=$('tpimg');im.src=B+s.f+'.webp';im.alt=s.t;[].forEach.call($('tdots').children,function(b,j){b.setAttribute('aria-current',j===k)})}
+  $('tdots').innerHTML=T.map(function(i,k){return '<button type="button" data-k="'+k+'" aria-label="Show: '+esc(S[i].t)+'"></button>'}).join('');
+  $('tdots').addEventListener('click',function(e){var b=e.target.closest('button');if(b)tshow(+b.dataset.k)});
+  function tstart(){if(rm||timer)return;timer=setInterval(function(){tshow((ti+1)%T.length)},3500)}
+  function tstop(){clearInterval(timer);timer=null}
+  var tz=document.querySelector('.teaser');tz.addEventListener('mouseenter',tstop);tz.addEventListener('mouseleave',tstart);tz.addEventListener('focusin',tstop);tz.addEventListener('focusout',tstart);
+  $('tp').addEventListener('click',function(){grp='all';renderGroups();show(T[ti]);document.getElementById('tb-demo').click();document.getElementById('tb-demo').scrollIntoView({block:'start',behavior:rm?'auto':'smooth'})});
+
+  renderGroups();show(0);tshow(0);tstart();
 })();
 </script>
 </body>

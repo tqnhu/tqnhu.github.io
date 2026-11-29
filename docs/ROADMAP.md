@@ -7,9 +7,9 @@ Last updated: 29 Nov 2026.
 
 | | |
 |---|---|
-| **Live** | Home page (`index.html`): hero, proof numbers, interactive career timeline, full CV, three projects. About page (`about.html`): path through four places, languages, what is next. Family Finance case study (`projects/family-finance.html`): who did what with Claude, journey, roadmap, architecture |
+| **Live** | Home page (`index.html`): hero, proof numbers, interactive career timeline, full CV, three projects. About page (`about.html`): path through four places, languages, what is next. Family Finance case study (`projects/family-finance.html`): who did what with Claude, demo of 17 screens, journey, roadmap, architecture |
 | **Stack** | Static HTML, shared `assets/site.css`, small inline script for the timeline. Fonts from Google Fonts. Deployed from `main` |
-| **Next** | Go-live check, two more project pages, CV download, screenshots |
+| **Next** | Go-live check, two more project pages, CV download |
 
 ## Now: make the home page work for visitors
 
@@ -50,4 +50,5 @@ Resolved: contact is LinkedIn, GitHub and email (29 Nov 2026).
 - Mock-ups in three rounds; direction chosen: dark bento dashboard with career timeline (29 Nov 2026)
 - Home page built, tested at desktop and phone width, merged to `main` (29 Nov 2026)
 - Family Finance case study built (Overview, Journey, Roadmap, Architecture tabs) with inspiration apps and Claude Code credit; journey chart, roadmap board and architecture diagram added (29 Nov 2026)
+- Family Finance Demo tab (17 screenshots, sample data) and a carousel teaser in the title (29 Nov 2026)
 - About page built from the "Across borders" direction, with portrait; shared stylesheet extracted (29 Nov 2026)

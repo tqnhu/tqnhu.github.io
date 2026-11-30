@@ -322,8 +322,8 @@ var HS=function(x,y,w,h,o){o=o||{};o.x=x;o.y=y;o.w=w;o.h=h;return o};
 /* ---------- scenarios: reading first, then the phone. Taps only move between screens. ---------- */
 var SC={parent:[
  {id:'P1',when:'Morning',title:'Can we spend today?',quote:'"Before the school run, I want to know what is left this month."',scenes:[
-   {k:'home',cap:'Left to spend this month, then a tile for each category, tightest first. Tap Groceries.',hs:[HS(3,47,45,14.5,{label:'Groceries tile',to:1,hint:1})]},
-   {k:'cat',cap:'Budget used, last month, and the category\'s expenses with their tags.',hs:[HS(4,6.8,34,3.6,{label:'Back to Home',to:0,hint:1}),HS(70,6.8,26,3.6,{label:'Month review',sc:'P3'})]}]},
+   {k:'home',cap:'Left to spend this month, then a tile for each category, tightest first. Tap Groceries, or tap + to add an expense.',hs:[HS(3,47,45,14.5,{label:'Groceries tile',to:1,hint:1}),HS(78.5,81.8,17.5,9.5,{label:'Add expense (+)',sc:'P2',hint:1})]},
+   {k:'cat',cap:'Budget used, last month, and the category\'s expenses with their tags.',hs:[HS(4,6.8,34,3.6,{label:'Back to Home',to:0,hint:1}),HS(70,6.8,26,3.6,{label:'Month review',sc:'P3'}),HS(78.5,81.8,17.5,9.5,{label:'Add expense (+)',sc:'P2'})]}]},
  {id:'P2',when:'Lunchtime',title:'Log an expense in three taps',quote:'"A flight for the Hanoi trip. Amount, category, tags, save."',scenes:[
    {k:'add',cap:'Two tags picked. The fields follow the order people think: amount, note, date, category, tags.',hs:[HS(4,89,92,6,{label:'Save',sc:'P1',hint:1}),HS(4,95.3,26,3.6,{label:'Cancel',sc:'P1'})]}]},
  {id:'P3',when:'Sunday evening',title:'Where did the money go?',quote:'"Spending is up a little on last month. Which categories moved?"',scenes:[

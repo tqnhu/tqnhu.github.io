@@ -7,7 +7,7 @@ Last updated: 29 Nov 2026.
 
 | | |
 |---|---|
-| **Live** | Home page (`index.html`): About me with portrait, proof numbers, path through four places, interactive career timeline, full CV, three projects. `about.html` now redirects to the home page. Family Finance case study (`projects/family-finance.html`): who did what with Claude, interactive demo of 17 iPhone 13 screens, journey, roadmap, architecture |
+| **Live** | Home page (`index.html`): hero, proof numbers, interactive career timeline, full CV, three projects. About page (`about.html`): path through four places, languages, what is next. Family Finance case study (`projects/family-finance.html`): who did what with Claude, interactive demo of 17 iPhone 13 screens, journey, roadmap, architecture |
 | **Stack** | Static HTML, shared `assets/site.css`, small inline script for the timeline. Fonts from Google Fonts. Deployed from `main` |
 | **Next** | Go-live check, two more project pages, CV download |
 

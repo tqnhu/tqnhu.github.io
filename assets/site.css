@@ -90,7 +90,7 @@ footer a{color:var(--fg)}
 @media(max-width:820px){.abt{grid-template-columns:1fr}}
 .abt .side{position:sticky;top:5rem;display:flex;flex-direction:column;gap:.8rem}
 @media(max-width:820px){.abt .side{position:static;align-items:center;text-align:center}}
-.org{width:100%;max-width:300px;height:auto;aspect-ratio:1;border-radius:46% 54% 50% 50% / 56% 48% 52% 44%;object-fit:cover;object-position:center 22%;box-shadow:0 10px 30px rgba(60,90,70,.22);display:block}
+.leafphoto{width:100%;max-width:300px;height:auto;aspect-ratio:1;border-radius:46% 54% 50% 50% / 56% 48% 52% 44%;object-fit:cover;object-position:center 22%;box-shadow:0 10px 30px rgba(60,90,70,.22);display:block}
 .abt h1{font-size:clamp(1.6rem,2.8vw,2.2rem)}
 .abt .row{margin-top:.2rem}
 @media(max-width:820px){.abt .row{justify-content:center}}

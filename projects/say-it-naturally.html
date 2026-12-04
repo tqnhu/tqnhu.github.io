@@ -70,9 +70,9 @@
   <section role="tabpanel" id="pn-overview" aria-labelledby="tb-overview" class="panel">
     <div class="g">
       <div class="t s3"><span class="k">Learn</span>
-        <ul><li>A personalised home with a daily goal ring and a "Next small step"</li><li>Four finished situations: disagree politely in a meeting, give a stand-up update, open a presentation, ask a question in a lecture</li><li>Lines marked up for stress, links and tone, then "Say it" with a words-understood score</li><li>Five four-minute lessons: linking, the key word, one breath per idea, lists and questions</li></ul></div>
+        <ul><li>A personalised home with a daily goal ring and a "Next small step"</li><li>Ten finished situations: for work (disagree in a meeting, stand-up update, open a presentation, explain a delay), for study (introduce yourself, ask in a lecture, group work) and for everyday life (order food, small talk, ask for help)</li><li>Lines marked up for stress, links and tone, then "Say it" with a words-understood score</li><li>Seven four-minute lessons: linking, the key word, one breath per idea, lists, questions, the tapped T and small words</li><li>A Progress tab: this week against your daily goal, skill trends over six weeks, words that got easier, and then and now for a phrase</li></ul></div>
       <div class="t s3"><span class="k">Free practice and profile</span>
-        <ul><li>Record or upload your own reading and see rhythm and pitch meters against native ranges</li><li>Ready-made marked-up practice texts, or your own text marked up by AI</li><li>Coaching from Google's Gemini, with built-in tips when AI is busy or off</li><li>Profile: change any answer, pick a voice, export or delete all your data</li></ul></div>
+        <ul><li>Record or upload your own reading and see rhythm and pitch meters against native ranges</li><li>Ready-made marked-up practice texts, or your own text marked up by AI</li><li>Coaching from Google's Gemini, with built-in tips when AI is busy or off</li><li>Profile, opened from your avatar: change any answer, pick a voice, export or delete all your data</li></ul></div>
     </div>
 
     <div class="sec">How it was built</div>
@@ -80,7 +80,7 @@
       <div class="col c"><span class="w c">CLAUDE HELPED WITH</span>
         <ul>
           <li>A first analysis and a marked-up script <span>stress, breath, linking and intonation, from a chat on 24 November</span></li>
-          <li>The app <span>first a single-file claude.ai artifact, then a hosted Next.js app; 20 of 20 commits co-authored with Claude</span></li>
+          <li>The app <span>first a single-file claude.ai artifact, then a hosted Next.js app; 26 of 26 commits co-authored with Claude</span></li>
           <li>The user journey and the roadmap <span>2 personas, 6 stages, and a gate before each phase</span></li>
           <li>The calm "Quiet Neutral" design <span>tokens for light and dark, with contrast calculated</span></li>
         </ul></div>
@@ -102,28 +102,28 @@
 
     <div class="sec">Coming next</div>
     <div class="g">
-      <div class="t s2 tzc"><span class="st own">NEXT · PHASE A</span><h3>Trusted content</h3><p>A teacher reviews every stress mark, tone and lesson, and the student and everyday situations are finished.</p><p class="gt"><b>Gate:</b> a named reviewer signs it off</p></div>
-      <div class="t s2 tzc"><span class="st pl">THEN · PHASE B</span><h3>Proof and habit</h3><p>A progress chart, best scores, reminders and a level question, so learners can see they improve and come back.</p><p class="gt"><b>Gate:</b> learners return, against a target set in advance</p></div>
+      <div class="t s2 tzc"><span class="st own">NEXT · PHASE A</span><h3>Trusted content</h3><p>A teacher reviews every stress mark, tone and lesson. All ten situations are already built, so the content is ready to be checked.</p><p class="gt"><b>Gate:</b> a named reviewer signs it off</p></div>
+      <div class="t s2 tzc"><span class="st pl">THEN · PHASE B</span><h3>Proof and habit</h3><p>Progress and best scores are built. Still to do: counts that show whether learners return, reminders, a level question and a guided start.</p><p class="gt"><b>Gate:</b> learners return, against a target set in advance</p></div>
       <div class="t s2 tzc"><span class="st">LATER · PHASES C AND D</span><h3>Better scoring, then reach</h3><p>Sound-by-sound scoring and drills by first language, then accounts, sync and teacher views.</p><p class="gt"><b>Gate:</b> scores agree with a human listener</p></div>
     </div>
     <p><a href="#roadmap" data-tab="roadmap">See the full roadmap</a></p>
 
     <div class="stats">
       <div class="t"><span class="big">11</span><p>days, 24 Nov to 4 Dec</p></div>
-      <div class="t"><span class="big v">20/20</span><p>commits co-authored with Claude</p></div>
-      <div class="t"><span class="big">102</span><p>automated checks, all passing</p></div>
-      <div class="t"><span class="big v">4</span><p>finished situations, 6 coming</p></div>
+      <div class="t"><span class="big v">26/26</span><p>commits co-authored with Claude</p></div>
+      <div class="t"><span class="big">130+</span><p>automated checks</p></div>
+      <div class="t"><span class="big v">10</span><p>finished situations, 7 lessons</p></div>
     </div>
-    <p>The checks cover mark-up, scoring, voices, profile, tips, tone, rate limits, own-key handling and the audio analysis.</p>
+    <p>The checks cover mark-up, scoring, voices, profile, tips, tone, rate limits, own-key handling, progress and the audio analysis.</p>
 
     <div class="sec">Honest status</div>
-    <div class="t"><p>An early version. Everything was tested in a headless browser with simulated speech recognition, so how it feels on a real phone is still unknown. The personas and the journey are hypotheses to test with 5 to 10 interviews each.</p></div>
+    <div class="t"><p><b style="color:var(--fg);font-weight:500">Status on 4 December 2026:</b> all ten planned situations and seven lessons are built, and a Progress tab shows improvement over time. The next step is a teacher's review of the content. An early version. Everything was tested in a headless browser with simulated speech recognition, so how it feels on a real phone is still unknown. The personas and the journey are hypotheses to test with 5 to 10 interviews each.</p></div>
   </section>
 
   <!-- Demo -->
   <section role="tabpanel" id="pn-demo" aria-labelledby="tb-demo" class="panel" hidden>
     <p>Pick a stage, then read what happens on each screen and see it on the phone. Sixteen screens from the hosted app, on an emulated iPhone 13.</p>
-    <p class="note">Everything here is sample data: a profile called Alex, scripted speech recognition with one misheard word, a synthetic tone for the Free practice meters, and built-in coaching tips because no Gemini key was set. These are emulated screens, not captures from a real iPhone.</p>
+    <p class="note">These sixteen screens were captured earlier on 4 December, before the Progress tab was added. The bottom bar then read Learn, Free practice and Profile; it now reads Learn, Practice and Progress, and Profile opens from the avatar. Everything here is sample data: a profile called Alex, scripted speech recognition with one misheard word, a synthetic tone for the Free practice meters, and built-in coaching tips because no Gemini key was set. These are emulated screens, not captures from a real iPhone.</p>
     <div class="t" id="sd">
       <div class="g3">
         <nav class="sl" id="sList" aria-label="Stages"></nav>
@@ -159,52 +159,52 @@
     <ol class="jmap" aria-label="Six journey stages">
       <li class="jst"><span class="jim"><img src="../assets/demo-sin/w.webp" alt="" width="585" height="996" loading="lazy"></span><b><i>1</i>Arrive</b><span>A welcome says answers stay on the device</span><em class="st ok">BUILT</em><span class="gp">Missing: an example before committing</span></li>
       <li class="jst"><span class="jim"><img src="../assets/demo-sin/q2.webp" alt="" width="585" height="996" loading="lazy"></span><b><i>2</i>Set up</b><span>Five short questions, about a minute</span><em class="st ok">BUILT</em><span class="gp">Missing: a level question</span></li>
-      <li class="jst"><span class="jim"><img src="../assets/demo-sin/home.webp" alt="" width="585" height="996" loading="lazy"></span><b><i>3</i>First session</b><span>Learn home with a goal ring and ranked situations</span><em class="st pl">PARTLY</em><span class="gp">Only one student situation is finished</span></li>
+      <li class="jst"><span class="jim"><img src="../assets/demo-sin/home.webp" alt="" width="585" height="996" loading="lazy"></span><b><i>3</i>First session</b><span>Learn home with a goal ring and ten ranked situations</span><em class="st pl">PARTLY</em><span class="gp">Missing: a guided start for the first visit</span></li>
       <li class="jst"><span class="jim"><img src="../assets/demo-sin/say.webp" alt="" width="585" height="996" loading="lazy"></span><b><i>4</i>Get feedback</b><span>Hear it, say it, get a score and gentle coaching</span><em class="st ok">BUILT</em><span class="gp">The score is clarity, not sound by sound</span></li>
-      <li class="jst"><span class="jim"><img src="../assets/demo-sin/ls1.webp" alt="" width="585" height="996" loading="lazy"></span><b><i>5</i>Improve</b><span>A four-minute lesson, or Free practice</span><em class="st pl">PARTLY</em><span class="gp">Missing: minimal pairs and best scores</span></li>
-      <li class="jst"><span class="jim"><img src="../assets/demo-sin/prof.webp" alt="" width="585" height="996" loading="lazy"></span><b><i>6</i>Keep going</b><span>A daily goal ring and recent attempts</span><em class="st pl">PARTLY</em><span class="gp">Missing: progress chart and reminders</span></li>
+      <li class="jst"><span class="jim"><img src="../assets/demo-sin/ls1.webp" alt="" width="585" height="996" loading="lazy"></span><b><i>5</i>Improve</b><span>Seven four-minute lessons, or Free practice</span><em class="st pl">PARTLY</em><span class="gp">Missing: minimal pairs and best scores</span></li>
+      <li class="jst"><span class="jim"><img src="../assets/demo-sin/prof.webp" alt="" width="585" height="996" loading="lazy"></span><b><i>6</i>Keep going</b><span>A goal ring, a Progress tab and best scores</span><em class="st pl">MOSTLY</em><span class="gp">Missing: situation map and reminders</span></li>
     </ol>
 
     <div class="sec">Moments that decide whether they come back</div>
     <div class="risk">
       <div class="rk low"><b>The first feedback screen</b><span>It leads with what went well and uses amber, never red</span><em>HANDLED</em></div>
-      <div class="rk high"><b>The first visible improvement</b><span>Needs a best score per line or a progress chart, which do not exist yet</span><em>GAP</em></div>
+      <div class="rk med"><b>The first visible improvement</b><span>The Progress tab and best scores now show it, but trends need more than a week of attempts</span><em>UNPROVEN</em></div>
       <div class="rk high"><b>The second visit</b><span>Needs a reason to return, such as a reminder, and a way to measure it</span><em>GAP</em></div>
     </div>
 
     <div class="sec">Pain points and where they stand</div>
     <div class="t">
-      <div class="pbar" role="img" aria-label="Pain points: 2 addressed, 6 partly, 2 open"><i class="b-done" style="width:20%"></i><i class="b-plan" style="width:60%"></i><i class="b-own" style="width:20%"></i></div>
-      <div class="legend"><span><i class="b-done"></i>Addressed <b>2</b></span><span><i class="b-plan"></i>Partly <b>6</b></span><span><i class="b-own"></i>Open <b>2</b></span></div>
+      <div class="pbar" role="img" aria-label="Pain points: 4 addressed, 5 partly, 1 open"><i class="b-done" style="width:40%"></i><i class="b-plan" style="width:50%"></i><i class="b-own" style="width:10%"></i></div>
+      <div class="legend"><span><i class="b-done"></i>Addressed <b>4</b></span><span><i class="b-plan"></i>Partly <b>5</b></span><span><i class="b-own"></i>Open <b>1</b></span></div>
     </div>
     <div class="board">
-      <div class="bcol b-done"><h3>Addressed <span>2</span></h3><p>Handled in the app today</p><ul><li class="rc"><span class="rn">#1</span><span class="rt">Fear of being judged</span><span class="pd">Private practice, data stays on the device</span></li><li class="rc"><span class="rn">#2</span><span class="rt">Scores without a reason</span><span class="pd">Stress, links and tone shown on every line</span></li></ul></div>
-      <div class="bcol b-plan"><h3>Partly <span>6</span></h3><p>Started, with a known gap</p><ul><li class="rc"><span class="rn">#3</span><span class="rt">"I don't know what I'm doing wrong"</span><span class="pd">Marked-up lines and coaching, but no sound-by-sound check</span></li><li class="rc"><span class="rn">#4</span><span class="rt">Few chances to speak</span><span class="pd">Four situations and any text of your own</span></li><li class="rc"><span class="rn">#5</span><span class="rt">Practice that does not fit the job</span><span class="pd">Three work situations</span></li><li class="rc"><span class="rn">#6</span><span class="rt">No time</span><span class="pd">Four-minute lessons and a daily goal, but no reminders</span></li><li class="rc"><span class="rn">#7</span><span class="rt">Sounds right but not natural</span><span class="pd">Rhythm and pitch meters, in Free practice only</span></li><li class="rc"><span class="rn">#8</span><span class="rt">Losing motivation</span><span class="pd">Gentle wording and a goal ring with no penalty</span></li></ul></div>
-      <div class="bcol b-own"><h3>Open <span>2</span></h3><p>Not solved yet</p><ul><li class="rc"><span class="rn">#9</span><span class="rt">Cannot tell if improving</span><span class="pd">No chart over time yet</span></li><li class="rc"><span class="rn">#10</span><span class="rt">Price and trust</span><span class="pd">Free, data on the device, but the shared AI depends on a free-tier key</span></li></ul></div>
+      <div class="bcol b-done"><h3>Addressed <span>4</span></h3><p>Handled in the app today</p><ul><li class="rc"><span class="rn">#1</span><span class="rt">Fear of being judged</span><span class="pd">Private practice, data stays on the device</span></li><li class="rc"><span class="rn">#2</span><span class="rt">Scores without a reason</span><span class="pd">Stress, links and tone on every line, and seven lessons</span></li><li class="rc"><span class="rn">#4</span><span class="rt">Few chances to speak</span><span class="pd">Ten situations, practice texts and any text of your own</span></li><li class="rc"><span class="rn">#5</span><span class="rt">Practice that does not fit the job</span><span class="pd">Four work situations, plus study and everyday ones</span></li></ul></div>
+      <div class="bcol b-plan"><h3>Partly <span>5</span></h3><p>Started, with a known gap</p><ul><li class="rc"><span class="rn">#3</span><span class="rt">"I don't know what I'm doing wrong"</span><span class="pd">Marked-up lines and coaching, but no sound-by-sound check</span></li><li class="rc"><span class="rn">#6</span><span class="rt">No time</span><span class="pd">Four-minute lessons and a daily goal, but no reminders</span></li><li class="rc"><span class="rn">#7</span><span class="rt">Sounds right but not natural</span><span class="pd">Rhythm and pitch meters, in Free practice only</span></li><li class="rc"><span class="rn">#8</span><span class="rt">Losing motivation</span><span class="pd">Gentle wording and a goal ring with no penalty; streaks postponed</span></li><li class="rc"><span class="rn">#9</span><span class="rt">Cannot tell if improving</span><span class="pd">A Progress tab with trends and best scores, not yet proven with real learners</span></li></ul></div>
+      <div class="bcol b-own"><h3>Open <span>1</span></h3><p>Not solved yet</p><ul><li class="rc"><span class="rn">#10</span><span class="rt">Price and trust</span><span class="pd">Free, data on the device, but the shared AI depends on a free-tier key</span></li></ul></div>
     </div>
-    <p class="note">Full journey: <a href="https://github.com/tqnhu/sayitnaturally/blob/master/docs/USER-JOURNEY.md" rel="noopener">USER-JOURNEY.md</a> on GitHub.</p>
+<p class="note">Full journey: <a href="https://github.com/tqnhu/sayitnaturally/blob/master/docs/USER-JOURNEY.md" rel="noopener">USER-JOURNEY.md</a> on GitHub.</p>
   </section>
 
   <!-- Roadmap -->
   <section role="tabpanel" id="pn-roadmap" aria-labelledby="tb-roadmap" class="panel" hidden>
     <p>There are no dates, because none were agreed. Each phase waits for a gate, and each gate is evidence, not a deadline.</p>
     <div class="t">
-      <div class="pbar" role="img" aria-label="24 items: 8 shipped, 3 in phase A, 5 in phase B, 5 in phase C, 3 in phase D"><i class="b-done" style="width:33.33%"></i><i class="b-own" style="width:12.5%"></i><i class="b-plan" style="width:20.83%"></i><i class="b-dec" style="width:20.83%"></i><i class="b-later" style="width:12.5%"></i></div>
-      <div class="legend"><span><i class="b-done"></i>Shipped <b>8</b></span><span><i class="b-own"></i>A · Trusted content <b>3</b></span><span><i class="b-plan"></i>B · Proof and habit <b>5</b></span><span><i class="b-dec"></i>C · Better scoring <b>5</b></span><span><i class="b-later"></i>D · Reach <b>3</b></span></div>
+      <div class="pbar" role="img" aria-label="23 items: 9 shipped, 1 in phase A, 5 in phase B, 5 in phase C, 3 in phase D"><i class="b-done" style="width:39.13%"></i><i class="b-own" style="width:4.35%"></i><i class="b-plan" style="width:21.74%"></i><i class="b-dec" style="width:21.74%"></i><i class="b-later" style="width:13.04%"></i></div>
+      <div class="legend"><span><i class="b-done"></i>Shipped <b>9</b></span><span><i class="b-own"></i>A · Trusted content <b>1</b></span><span><i class="b-plan"></i>B · Proof and habit <b>5</b></span><span><i class="b-dec"></i>C · Better scoring <b>5</b></span><span><i class="b-later"></i>D · Reach <b>3</b></span></div>
     </div>
     <div class="sec">Phases and gates</div>
     <div class="board">
-      <div class="bcol b-done"><h3>Shipped <span>8</span></h3><p>Built and live</p><ul><li class="rc nn"><span class="rt">Hosted web app, phone first, light and dark</span></li><li class="rc nn"><span class="rt">A profile from five questions, kept on the device</span></li><li class="rc nn"><span class="rt">Learn: four situations and five lessons</span></li><li class="rc nn"><span class="rt">Free practice meters and marked-up texts</span></li><li class="rc nn"><span class="rt">Word scoring with gentle wording</span></li><li class="rc nn"><span class="rt">AI coaching, rate limits and built-in tips</span></li><li class="rc nn"><span class="rt">Better built-in voices</span></li><li class="rc nn"><span class="rt">Export or delete all your data</span></li></ul><p class="gt"><b>Gate:</b> tested on real phones with a real Gemini key</p></div>
-      <div class="bcol b-own"><h3>A · Trusted content <span>3</span></h3><p>Next</p><ul><li class="rc nn"><span class="rt">A teacher reviews every stress mark, tone and lesson</span></li><li class="rc nn"><span class="rt">Student situations: introduce yourself, agree and disagree</span></li><li class="rc nn"><span class="rt">Work and everyday situations</span></li></ul><p class="gt"><b>Gate:</b> a named reviewer has signed off the content</p></div>
-      <div class="bcol b-plan"><h3>B · Proof and habit <span>5</span></h3><p>Then</p><ul><li class="rc nn"><span class="rt">Usage counts that do not track people</span></li><li class="rc nn"><span class="rt">Progress chart and best score per situation</span></li><li class="rc nn"><span class="rt">Reminders through an installable app</span></li><li class="rc nn"><span class="rt">A level question, beginner and advanced</span></li><li class="rc nn"><span class="rt">A guided "start here"</span></li></ul><p class="gt"><b>Gate:</b> learners return, against a target set in advance</p></div>
+      <div class="bcol b-done"><h3>Shipped <span>9</span></h3><p>Built and live</p><ul><li class="rc nn"><span class="rt">Hosted web app, phone first, light and dark</span></li><li class="rc nn"><span class="rt">A profile from five questions, kept on the device</span></li><li class="rc nn"><span class="rt">Learn: ten situations and seven lessons</span></li><li class="rc nn"><span class="rt">Progress tab: week, skill trends, words, then and now</span></li><li class="rc nn"><span class="rt">Free practice meters and marked-up texts</span></li><li class="rc nn"><span class="rt">Word scoring with gentle wording</span></li><li class="rc nn"><span class="rt">AI coaching on several Gemini models, with rate limits and built-in tips</span></li><li class="rc nn"><span class="rt">Better built-in voices</span></li><li class="rc nn"><span class="rt">Export or delete all your data</span></li></ul><p class="gt"><b>Gate:</b> tested on real phones with a real Gemini key</p></div>
+      <div class="bcol b-own"><h3>A · Trusted content <span>1</span></h3><p>Next</p><ul><li class="rc nn"><span class="rt">A teacher reviews every stress mark, tone and lesson</span></li></ul><p class="gt"><b>Gate:</b> a named reviewer has signed off the content</p></div>
+      <div class="bcol b-plan"><h3>B · Proof and habit <span>5</span></h3><p>Then</p><ul><li class="rc nn"><span class="rt">Usage counts that do not track people</span></li><li class="rc nn"><span class="rt">A situation map and a "confident" level</span></li><li class="rc nn"><span class="rt">Reminders through an installable app</span></li><li class="rc nn"><span class="rt">A level question, beginner and advanced</span></li><li class="rc nn"><span class="rt">A guided "start here"</span></li></ul><p class="gt"><b>Gate:</b> learners return, against a target set in advance</p></div>
       <div class="bcol b-dec"><h3>C · Better scoring <span>5</span></h3><p>Later</p><ul><li class="rc nn"><span class="rt">Rhythm and words together in Learn</span></li><li class="rc nn"><span class="rt">Speech-to-text on the server</span></li><li class="rc nn"><span class="rt">Minimal-pair drills by first language</span></li><li class="rc nn"><span class="rt">Sound-by-sound scoring</span></li><li class="rc nn"><span class="rt">Stress detection and pitch comparison</span></li></ul><p class="gt"><b>Gate:</b> scores agree with a human listener on a test set</p></div>
       <div class="bcol b-later"><h3>D · Reach <span>3</span></h3><p>After that</p><ul><li class="rc nn"><span class="rt">Accounts and sync (changes the on-device promise, so a deliberate decision)</span></li><li class="rc nn"><span class="rt">Richer illustrations and cloud voices</span></li><li class="rc nn"><span class="rt">Teacher or employer views</span></li></ul></div>
     </div>
 
     <div class="sec">The backlog, by priority</div>
     <div class="board">
-      <div class="bcol b-done"><h3>P1 <span>3</span></h3><p>Do first</p><ul><li class="rc"><span class="rn">S</span><span class="rt">Teacher review of all content</span><span class="pd">Learners will trust it</span></li><li class="rc"><span class="rn">M</span><span class="rt">Finish the student situations</span><span class="pd">Students have one playable situation</span></li><li class="rc"><span class="rn">S–M</span><span class="rt">Usage counts without tracking people</span><span class="pd">No evidence yet that anyone comes back</span></li></ul></div>
-      <div class="bcol b-plan"><h3>P2 <span>4</span></h3><p>Next</p><ul><li class="rc"><span class="rn">M</span><span class="rt">Progress chart and best scores</span><span class="pd">"Can't tell if I'm improving" is unanswered</span></li><li class="rc"><span class="rn">M</span><span class="rt">Reminders via an installable app</span></li><li class="rc"><span class="rn">M</span><span class="rt">A level question and two levels</span><span class="pd">One level fits nobody well</span></li><li class="rc"><span class="rn">M</span><span class="rt">The remaining work and everyday situations</span></li></ul></div>
+      <div class="bcol b-done"><h3>P1 <span>2</span></h3><p>Do first</p><ul><li class="rc"><span class="rn">S</span><span class="rt">Teacher review of all content</span><span class="pd">Learners will trust it</span></li><li class="rc"><span class="rn">S–M</span><span class="rt">Usage counts without tracking people</span><span class="pd">No evidence yet that anyone comes back</span></li></ul></div>
+      <div class="bcol b-plan"><h3>P2 <span>3</span></h3><p>Next</p><ul><li class="rc"><span class="rn">S</span><span class="rt">Situation map and a "confident" level</span><span class="pd">Progress shows skills and words, not coverage</span></li><li class="rc"><span class="rn">M</span><span class="rt">Reminders via an installable app</span></li><li class="rc"><span class="rn">M</span><span class="rt">A level question and two levels</span><span class="pd">One level fits nobody well</span></li></ul></div>
       <div class="bcol b-later"><h3>P3 <span>3</span></h3><p>After that</p><ul><li class="rc"><span class="rn">M</span><span class="rt">Rhythm and words together in Learn</span></li><li class="rc"><span class="rn">M</span><span class="rt">Minimal-pair drills by first language</span></li><li class="rc"><span class="rn">L</span><span class="rt">Speech-to-text on the server</span><span class="pd">A cost and privacy choice</span></li></ul></div>
       <div class="bcol b-dec"><h3>P4 <span>3</span></h3><p>Large bets</p><ul><li class="rc"><span class="rn">L</span><span class="rt">Sound-by-sound scoring</span><span class="pd">The biggest quality gap against pronunciation apps</span></li><li class="rc"><span class="rn">L</span><span class="rt">Accounts and sync</span></li><li class="rc"><span class="rn">M</span><span class="rt">Richer illustrations and cloud voices</span></li></ul></div>
     </div>
@@ -246,7 +246,7 @@
     <div class="g">
       <div class="t s2"><span class="big">0</span><h3>accounts</h3><p>Nothing to sign up for. The trade-off: your history does not follow you to a new phone.</p></div>
       <div class="t s2"><span class="big v">2</span><h3>server routes</h3><p>Coaching and mark-up. Everything else runs in the browser.</p></div>
-      <div class="t s2"><span class="big">102</span><h3>automated checks</h3><p>Nine test files for mark-up, scoring, voices, profile, tips, tone, rate limits, keys and analysis.</p></div>
+      <div class="t s2"><span class="big">130+</span><h3>automated checks</h3><p>Eleven test files for mark-up, scoring, voices, profile, tips, tone, rate limits, keys, situations, progress and analysis.</p></div>
     </div>
     <p>Designed and built with Claude. Source: <a href="https://github.com/tqnhu/sayitnaturally" rel="noopener">github.com/tqnhu/sayitnaturally</a>.</p>
   </section>
@@ -301,7 +301,7 @@ var G=[
    ['plan','A checklist of what was set up from your answers: language, situations, skills and a daily goal.']]},
  {id:'s2',t:'Start learning',q:'A home that is built from your answers, with one small next step.',s:[
    ['home','A daily goal ring, a "Start prep" card for what is coming up, and a "Next small step".'],
-   ['sit','Situation tiles ranked for you, with the skills each one trains. Tiles marked "Coming soon" are not built yet.']]},
+   ['sit','Situation tiles ranked for you, with the skills each one trains. Tiles marked "Coming soon" were not built when this screen was captured; all ten are built now.']]},
  {id:'s3',t:'Practise a real situation',q:'Hear the conversation, say your lines, and get a gentle score.',s:[
    ['conv','A situation as a chat. Your lines are marked up for stress, links and tone, with a pitch line for each phrase.'],
    ['say','Say your line and see how many words were understood. A word to revisit is highlighted in amber, never red.'],

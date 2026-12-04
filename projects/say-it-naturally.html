@@ -122,8 +122,8 @@
 
   <!-- Demo -->
   <section role="tabpanel" id="pn-demo" aria-labelledby="tb-demo" class="panel" hidden>
-    <p>Pick a stage, then read what happens on each screen and see it on the phone. Sixteen screens from the hosted app, on an emulated iPhone 13.</p>
-    <p class="note">These sixteen screens were captured earlier on 4 December, before the Progress tab was added. The bottom bar then read Learn, Free practice and Profile; it now reads Learn, Practice and Progress, and Profile opens from the avatar. Everything here is sample data: a profile called Alex, scripted speech recognition with one misheard word, a synthetic tone for the Free practice meters, and built-in coaching tips because no Gemini key was set. These are emulated screens, not captures from a real iPhone.</p>
+    <p>Pick a stage, then read what happens on each screen and see it on the phone. Twenty screens from the hosted app, on an emulated iPhone 13.</p>
+    <p class="note">Everything here is sample data: a profile called Alex with about 40 days of example attempts so Progress has something to show, scripted speech recognition with one misheard word, a synthetic tone for the Practice meters, and built-in coaching tips because no Gemini key was set. These are emulated screens, not captures from a real iPhone.</p>
     <div class="t" id="sd">
       <div class="g3">
         <nav class="sl" id="sList" aria-label="Stages"></nav>
@@ -162,7 +162,7 @@
       <li class="jst"><span class="jim"><img src="../assets/demo-sin/home.webp" alt="" width="585" height="996" loading="lazy"></span><b><i>3</i>First session</b><span>Learn home with a goal ring and ten ranked situations</span><em class="st pl">PARTLY</em><span class="gp">Missing: a guided start for the first visit</span></li>
       <li class="jst"><span class="jim"><img src="../assets/demo-sin/say.webp" alt="" width="585" height="996" loading="lazy"></span><b><i>4</i>Get feedback</b><span>Hear it, say it, get a score and gentle coaching</span><em class="st ok">BUILT</em><span class="gp">The score is clarity, not sound by sound</span></li>
       <li class="jst"><span class="jim"><img src="../assets/demo-sin/ls1.webp" alt="" width="585" height="996" loading="lazy"></span><b><i>5</i>Improve</b><span>Seven four-minute lessons, or Free practice</span><em class="st pl">PARTLY</em><span class="gp">Missing: minimal pairs and best scores</span></li>
-      <li class="jst"><span class="jim"><img src="../assets/demo-sin/prof.webp" alt="" width="585" height="996" loading="lazy"></span><b><i>6</i>Keep going</b><span>A goal ring, a Progress tab and best scores</span><em class="st pl">MOSTLY</em><span class="gp">Missing: situation map and reminders</span></li>
+      <li class="jst"><span class="jim"><img src="../assets/demo-sin/pwk.webp" alt="" width="585" height="996" loading="lazy"></span><b><i>6</i>Keep going</b><span>A goal ring, a Progress tab and best scores</span><em class="st pl">MOSTLY</em><span class="gp">Missing: situation map and reminders</span></li>
     </ol>
 
     <div class="sec">Moments that decide whether they come back</div>
@@ -291,8 +291,8 @@ var $=function(s,r){return (r||document).querySelector(s)};
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 
-/* the sixteen screens, in the order a learner meets them */
-var NAME={w:'Welcome',q1:'Question: the language you are learning',q2:'Question: where you use English',plan:'Your plan',home:'Learn home',sit:'Situations for you',conv:'A situation as a chat',say:'Say it, and the score',tips:'Coaching tips',ls1:'A lesson: See it',ls2:'A lesson: Try it',meters:'Free practice meters',texts:'Practice texts',prof:'Profile',dhome:'Learn home in dark mode',dsit:'A situation in dark mode'};
+/* the twenty screens, in the order a learner meets them */
+var NAME={w:'Welcome',q1:'Question: the language you are learning',q2:'Question: where you use English',plan:'Your plan',home:'Learn home',sit:'Situations for you',conv:'A situation as a chat',say:'Say it, and the score',tips:'Coaching tips',ls1:'A lesson: See it',ls2:'A lesson: Try it',pwk:'Progress: this week',psk:'Progress: your skills',pwd:'Progress: words',drill:'Practise tricky words',meters:'Practice meters',texts:'Practice texts',prof:'Profile',dhome:'Learn home in dark mode',dprog:'Progress in dark mode'};
 var G=[
  {id:'s1',t:'Set up in about a minute',q:'A welcome and five short questions build a profile. It is saved only on your device, and there is no account.',s:[
    ['w','Practise real situations, hear how natural speech works and get clear fixes. Your answers stay on this device.'],
@@ -300,25 +300,30 @@ var G=[
    ['q2','Study, Work, Everyday life. Choose all that apply: this picks your situations.'],
    ['plan','A checklist of what was set up from your answers: language, situations, skills and a daily goal.']]},
  {id:'s2',t:'Start learning',q:'A home that is built from your answers, with one small next step.',s:[
-   ['home','A daily goal ring, a "Start prep" card for what is coming up, and a "Next small step".'],
-   ['sit','Situation tiles ranked for you, with the skills each one trains. Tiles marked "Coming soon" were not built when this screen was captured; all ten are built now.']]},
+   ['home','A daily goal ring, a "This week" strip, a "Start prep" card for what is coming up, and a "Next small step".'],
+   ['sit','All ten situations, ranked for you, with the skills each one trains and your best score on the ones you have tried.']]},
  {id:'s3',t:'Practise a real situation',q:'Hear the conversation, say your lines, and get a gentle score.',s:[
-   ['conv','A situation as a chat. Your lines are marked up for stress, links and tone, with a pitch line for each phrase.'],
+   ['conv','Here, ordering food. A situation is a chat, and your lines are marked up for stress, links and tone, with a pitch line for each phrase.'],
    ['say','Say your line and see how many words were understood. A word to revisit is highlighted in amber, never red.'],
    ['tips','Coaching explains what was heard as something else. Here AI coaching was unavailable, so the built-in tips are shown.']]},
  {id:'s4',t:'A four-minute lesson',q:'Four steps: See it, Why, Try it and Use it.',s:[
-   ['ls1','"Lift the key word of each phrase". The pitch line shows the voice rising on the word that matters.'],
+   ['ls1','"Tap the T between vowels": in water, the T becomes a quick tap, so it sounds like "wader".'],
    ['ls2','Try it: say each phrase, or listen to it again, one phrase at a time.']]},
- {id:'s5',t:'Free practice',q:'Practise outside a situation: your own reading, or a ready-made text.',s:[
+ {id:'s5',t:'See your progress',q:'Three views of how practice is going, and a drill for the words that are still tricky.',s:[
+   ['pwk','This week against your daily goal, with phrases said, the share of words understood and the change from last week.'],
+   ['psk','Skill trends over six weeks. A skill that is slipping is marked "Worth revisiting" in amber, never red.'],
+   ['pwd','Words that got easier, words that are still tricky, and then and now for a phrase you practised earlier.'],
+   ['drill','Practise the tricky words one at a time: listen, say each one, and see if it was understood.']]},
+ {id:'s6',t:'Free practice',q:'Practise outside a situation: your own reading, or a ready-made text.',s:[
    ['meters','Record or upload a reading and see speaking rate, speed while talking, words per breath group and pitch range against native ranges. In this capture the audio is a synthetic tone, not a voice.'],
    ['texts','Ready-made marked-up texts, or your own text marked up by AI.']]},
- {id:'s6',t:'Make it yours',q:'Change anything later, in light or dark.',s:[
-   ['prof','Change any answer, pick a voice, add your own Gemini key, and export or delete your data.'],
+ {id:'s7',t:'Make it yours',q:'Change anything later, in light or dark.',s:[
+   ['prof','Profile opens from the avatar: change any answer, pick a voice, add your own Gemini key, and export or delete your data.'],
    ['dhome','The same Learn home in dark mode, which follows the system setting.'],
-   ['dsit','A situation in dark mode.']]}
+   ['dprog','The week chart and skill trends in dark mode.']]}
 ];
 var SB='<span class="ipsb"><b>9:41</b><span class="ipsi"><i class="ipsg"></i><i class="ipbt"></i></span></span>',BB='<span class="ipbb"><span class="ipub"><i>AA</i><b>sayitnaturally-ziu4.vercel.app</b><i>&#8635;</i></span><span class="iphi"></span></span>';
-var DK={dhome:1,dsit:1};
+var DK={dhome:1,dprog:1};
 function dress(scr){scr.insertAdjacentHTML('afterbegin',SB);scr.insertAdjacentHTML('beforeend',BB)}
 function dark(im,key){var ip=im.closest('.ip');if(ip)ip.classList.toggle('dk',!!DK[key])}
 var gi=0,si=0;
@@ -341,7 +346,7 @@ $('#sSteps').addEventListener('click',function(e){var h=e.target.closest('.sh');
 $('#sNext').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.n==='scene'){si++;show(true);toPhone()}else{gi++;si=0;show(true)}});
 
 /* title teaser: three iPhone frames that change like a carousel */
-var FK=['home','conv','say','ls1','meters','texts','prof','dhome'],fi=0,ft=null;
+var FK=['home','conv','say','pwk','psk','ls1','meters','dhome'],fi=0,ft=null;
 function fshow(k){fi=(k+FK.length)%FK.length;[['fc',0],['fl',-1],['fr',1]].forEach(function(x){var im=$('#'+x[0]),key=FK[(fi+x[1]+FK.length)%FK.length];dark(im,key);im.src=B+key+'.webp';im.alt=x[0]==='fc'?NAME[key]:'';fade(im)})}
 function fstart(){if(rm||ft)return;ft=setInterval(function(){fshow(fi+1)},3500)}
 function fstop(){clearInterval(ft);ft=null}

@@ -210,8 +210,21 @@
 #sd .sl .wh,#sd .sh i{font-family:var(--sans)}
 
 /* --- Say It Naturally: screens are 1170 x 1992, so the frame follows their exact ratio --- */
-.ip.short .scr{aspect-ratio:1170 / 1992}
-#sd .pw .ip.short{--w:clamp(190px,calc((100vh - 12rem) / 1.75),min(290px,72vw))}
+/* the app screens are 1170 x 1992, so a status bar above and a Safari bar below make up the full 1170 x 2532 iPhone 13 screen */
+.ip.full{--sbg:#faf9f6;--sfg:#1e1e1e;--bbg:#f2f1ed;--pill:#e3e2dc;--pfg:#3a3a3a}
+.ip.full.dk{--sbg:#17181a;--sfg:#f1f1f1;--bbg:#1f2124;--pill:#33363a;--pfg:#d6d6d6}
+.ip.full .scr{display:flex;flex-direction:column;background:var(--sbg)}
+.ip.full .scr img{flex:none;height:78.67%}
+.ipsb{flex:none;height:6.16%;display:flex;align-items:flex-end;justify-content:space-between;padding:0 7em 1.1em;color:var(--sfg)}
+.ipsb b{font:700 4em/1 var(--sans)}
+.ipsi{display:flex;gap:1.3em;align-items:center}
+.ipsg{width:5.4em;height:3.2em;background:linear-gradient(var(--sfg),var(--sfg)) 0 100%/.9em 32% no-repeat,linear-gradient(var(--sfg),var(--sfg)) 1.5em 100%/.9em 55% no-repeat,linear-gradient(var(--sfg),var(--sfg)) 3em 100%/.9em 78% no-repeat,linear-gradient(var(--sfg),var(--sfg)) 4.5em 100%/.9em 100% no-repeat}
+.ipbt{position:relative;width:6.8em;height:3.3em;border:.28em solid var(--sfg);border-radius:1em;opacity:.9}
+.ipbt::after{content:"";position:absolute;inset:.3em;background:var(--sfg);border-radius:.45em}
+.ipbb{flex:1;background:var(--bbg);border-top:.25em solid rgba(128,128,128,.22);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:3.4em 0 2.2em}
+.ipub{width:86%;height:11.5em;background:var(--pill);border-radius:4em;display:flex;align-items:center;justify-content:space-between;padding:0 3.6em;color:var(--pfg)}
+.ipub b{font:600 3.3em/1 var(--sans)}.ipub i{font:600 3.4em/1 var(--sans);font-style:normal}
+.iphi{width:36em;height:1.4em;border-radius:1em;background:var(--sfg)}
 .life.six{grid-template-columns:repeat(6,1fr)}
 @media(max-width:900px){.life.six{grid-template-columns:repeat(2,1fr)}}
 .life li .st{display:table;margin-top:.45rem}
@@ -227,4 +240,25 @@
 .gate{align-self:center;max-width:100%;border:1.5px dashed #b9c9bc;border-radius:99px;padding:.35rem 1.1rem;font-size:.82rem;color:var(--mut);background:rgba(255,255,255,.6);text-align:center}
 .gate b{color:var(--fg);font-weight:700}
 .gate::before{content:"◆ ";color:var(--amber);font-size:.7rem}
-.fan .ip.short{transition:transform .35s ease}
+
+/* journey map: one card per stage, with the real screen */
+.jmap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.7rem}
+@media(max-width:1100px){.jmap{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.jmap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.jst{position:relative;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:.7rem .7rem .9rem;display:flex;flex-direction:column;gap:.4rem;align-items:flex-start;font-size:.82rem;color:var(--mut)}
+.jst .jim{width:100%;aspect-ratio:585 / 996;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#faf9f6}
+.jst .jim img{display:block;width:100%;height:100%}
+.jst b{display:block;color:var(--fg);font-size:.92rem;line-height:1.3}
+.jst b i{display:inline-grid;place-items:center;width:1.45rem;height:1.45rem;border-radius:50%;background:var(--acc);color:var(--ink);font:700 .75rem var(--sans);font-style:normal;margin-right:.4rem;vertical-align:1px}
+.jst .gp{color:var(--amber);font-size:.78rem}
+.jst .st{display:table}
+.rc .pd{grid-column:2;color:var(--mut);font-size:.72rem;line-height:1.4}
+.rc.nn{grid-template-columns:1fr}
+.bcol .gt{margin:.6rem 0 0;font-size:.74rem;color:var(--mut);border-top:1.5px dashed #b9c9bc;padding-top:.5rem}
+.bcol .gt::before{content:"◆ ";color:var(--amber);font-size:.66rem}
+.bcol .gt b{color:var(--fg);font-weight:700}
+.tzc{display:flex;flex-direction:column;gap:.4rem;align-items:flex-start}
+.tzc .st{display:table}
+.tzc p{margin:0}
+.tzc .gt{margin-top:auto;padding-top:.5rem;border-top:1.5px dashed #b9c9bc;font-size:.78rem;color:var(--mut);width:100%}
+.tzc .gt b{color:var(--fg)}

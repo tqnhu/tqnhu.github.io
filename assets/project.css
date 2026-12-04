@@ -208,3 +208,23 @@
 #sd .stp.on,#sd .sl button[aria-current="true"]{background:#f4f8f3;border-color:var(--acc)}
 #sd .rseg{border:1px solid var(--line);box-shadow:none;background:var(--card)}
 #sd .sl .wh,#sd .sh i{font-family:var(--sans)}
+
+/* --- Say It Naturally: screens are 1170 x 1992, so the frame follows their exact ratio --- */
+.ip.short .scr{aspect-ratio:1170 / 1992}
+#sd .pw .ip.short{--w:clamp(190px,calc((100vh - 12rem) / 1.75),min(290px,72vw))}
+.life.six{grid-template-columns:repeat(6,1fr)}
+@media(max-width:900px){.life.six{grid-template-columns:repeat(2,1fr)}}
+.life li .st{display:table;margin-top:.45rem}
+.kv{display:grid;grid-template-columns:5.2rem 1fr;gap:.4rem .8rem;margin:.3rem 0 0;font-size:.88rem}
+.kv dt{color:var(--mut);font-weight:700;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding-top:.2rem}
+.kv dd{margin:0;color:var(--fg)}
+.pstack{display:flex;flex-direction:column;gap:.5rem}
+.pcard{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:1rem 1.2rem;border-left:5px solid var(--acc)}
+.pcard.next{border-left-color:var(--amber)}.pcard.later{border-left-color:#9aa6a0}
+.pcard h3{display:flex;justify-content:space-between;gap:.6rem;align-items:baseline;flex-wrap:wrap}
+.pcard h3 span{font:700 .64rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.pcard ul{margin-top:.4rem}
+.gate{align-self:center;max-width:100%;border:1.5px dashed #b9c9bc;border-radius:99px;padding:.35rem 1.1rem;font-size:.82rem;color:var(--mut);background:rgba(255,255,255,.6);text-align:center}
+.gate b{color:var(--fg);font-weight:700}
+.gate::before{content:"◆ ";color:var(--amber);font-size:.7rem}
+.fan .ip.short{transition:transform .35s ease}

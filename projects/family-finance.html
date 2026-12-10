@@ -206,25 +206,57 @@
 
   <!-- Architecture -->
   <section role="tabpanel" id="pn-architecture" aria-labelledby="tb-architecture" class="panel">
-    <p>No custom server. A static app talks directly to a managed database, and the database decides who can see and change what.</p>
-    <div class="arch">
+    <p>No server of my own. A static app talks directly to a managed database, and the database decides who can see and change what. Since the first version it also reports errors, offers optional AI help and measures itself every week, still without a server to run.</p>
+    <div class="arch a2">
       <div class="zone dev"><h3>Phone or browser</h3><p class="zs">Installable app (PWA)</p>
         <div class="part"><b>React 19 and React Router</b>Pages and components</div>
         <div class="part"><b>Logic in the browser</b>CSV parsing, photo resize, goal estimates, review maths</div>
         <div class="part"><b>Service worker</b>Caches the app shell only</div>
-        <div class="part"><b>No offline data</b>Every screen loads its data when opened and reloads after a change</div></div>
+        <div class="part"><b>No offline data</b>Every screen loads its data when opened and reloads after a change</div>
+        <div class="part nw"><b>Calm error screens <em class="st own">NEW</em></b>A screen that breaks shows a fallback with a reference code. Names, notes, amounts and emails are removed before anything is sent</div></div>
       <div class="link l1"><span class="ar">→</span><b>HTTPS GET</b>app files only, no data</div>
-      <div class="zone web"><h3>Vercel</h3><p class="zs">Hosting</p><div class="part"><b>Static files</b>HTML, JS and CSS</div></div>
+      <div class="zone web"><h3>Vercel</h3><p class="zs">Hosting</p>
+        <div class="parts">
+          <div class="part"><b>Static files</b>HTML, JS and CSS, with security headers on every page <em class="st own">NEW</em></div>
+          <div class="part nw"><b>Sentry integration <em class="st own">NEW</em></b>Hands the error-report address to the build. Vercel is not in the path of a report</div>
+        </div></div>
       <div class="link l2"><span class="ar">⇄</span><b>HTTPS + login token</b>every request carries who you are</div>
-      <div class="zone sb"><h3>Supabase</h3><p class="zs">Login, database and storage</p>
+      <div class="zone sb"><h3>Supabase</h3><p class="zs">Login, database, storage and two small functions</p>
         <div class="parts">
           <div class="part"><b>Auth</b>Email and password, token</div>
           <div class="part"><b>REST API</b>Tables and 25 functions</div>
           <div class="part"><b>Storage</b>Private receipts bucket, links expire in 10 minutes</div>
           <div class="part"><b>Email</b>Sign-up confirmation</div>
-          <div class="part wide"><b>Postgres</b>13 tables, 2 views, row-level security on every table. Money and permission rules live here.</div>
+          <div class="part wide"><b>Postgres</b>18 tables and 2 views, row-level security on every table. Money and permission rules live here.</div>
+          <div class="part nw"><b>Edge functions <em class="st own">NEW</em></b><i>suggest-categories</i>: optional AI help, parents only<br><i>sentry-errors</i>: weekly error counts</div>
+          <div class="part nw"><b>Weekly jobs <em class="st own">NEW</em></b>pg_cron on Mondays. The secrets and the function address sit in Vault</div>
+          <div class="part wide priv"><b>Private ops schema <em class="st own">NEW</em></b>Weekly KPI snapshots and error counts. The API does not expose it, and nobody signed in can read it</div>
+        </div></div>
+      <div class="link l3"><span class="ar">→</span><b>HTTPS</b>scrubbed error reports, and AI help from the edge function</div>
+      <div class="zone out"><h3>Other services</h3><p class="zs">Both optional</p>
+        <div class="parts">
+          <div class="part"><b>Sentry</b>Receives error reports. Its counts are read back each week with a read-only token</div>
+          <div class="part"><b>Google Gemini</b>Suggests categories for unsure bank rows. Parents only, with limits kept in the database</div>
         </div></div>
     </div>
+
+    <div class="sec">Every Monday the app measures itself</div>
+    <div class="t"><div class="flow wk">
+      <div class="n"><b>04:30 UTC · Sync</b><span>A database job asks sentry-errors for last week's error counts</span></div><span class="ar">→</span>
+      <div class="n"><b>05:00 UTC · Snapshot</b><span>The database counts 19 measures into one private row</span></div><span class="ar">→</span>
+      <div class="n"><b>06:00 UTC · Report</b><span>A scheduled Claude task reads the snapshots and adds a section to the KPI log</span></div>
+    </div>
+    <p class="note">No third-party analytics. Only counts are kept, never error text, names or addresses.</p></div>
+
+    <div class="sec">Locked down</div>
+    <div class="t"><div class="chips">
+      <span class="ac all">Row-level security on every table</span>
+      <span class="ac all">Content-Security-Policy and no framing</span>
+      <span class="ac all">Private ops schema</span>
+      <span class="ac all">Secrets in Supabase and Vault, none in the repository</span>
+      <span class="ac all">Error reports scrubbed of anything personal</span>
+      <span class="ac all">Weekly sync checks a shared secret</span>
+    </div></div>
 
     <div class="sec">Who can see what</div>
     <div class="t">
@@ -233,9 +265,9 @@
     </div>
 
     <div class="g">
-      <div class="t s2"><span class="big">0</span><h3>custom servers</h3><p>Nothing of my own to run, patch or pay for.</p></div>
+      <div class="t s2"><span class="big">0</span><h3>servers of my own</h3><p>Nothing to run, patch or pay for. The two edge functions run on Supabase.</p></div>
       <div class="t s2"><span class="big v">25</span><h3>database functions</h3><p>Allowances, purchase approvals, goals and bills run as one safe step each.</p></div>
-      <div class="t s2"><span class="big">432</span><h3>database checks</h3><p>Run on a scratch database on every push.</p></div>
+      <div class="t s2"><span class="big">2,000+</span><h3>automated checks</h3><p>562 database, 360 unit and about 1,115 browser checks, on every push, with lint.</p></div>
     </div>
     <p>Designed together with Claude. Full detail: <a href="https://github.com/tqnhu/FamilyFinance/blob/main/docs/ARCHITECTURE.md" rel="noopener">ARCHITECTURE.md</a> on GitHub.</p>
   </section>

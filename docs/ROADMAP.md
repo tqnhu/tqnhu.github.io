@@ -50,6 +50,7 @@ Resolved: contact is LinkedIn, GitHub and email (29 Nov 2026).
 - Home page built, tested at desktop and phone width, merged to `main` (29 Nov 2026)
 - Family Finance case study built (Overview, Journey, Roadmap, Architecture tabs) with inspiration apps and Claude Code credit; journey chart, roadmap board and architecture diagram added (29 Nov 2026)
 - Calm and natural redesign (Morning Mist look, growing branch for the path on About) on all pages (1 Dec 2026)
+- Family Finance architecture updated to the 10 Dec 2026 state: edge functions, Sentry, private ops schema, weekly KPI jobs, security headers (10 Dec 2026)
 - Say It Naturally case study: 20 iPhone 13 screens in full-height frames, seven-stage demo, journey map and roadmap boards, architecture (4 Dec 2026)
 - Family Finance interactive demo: Parent and Kid scenarios on 17 iPhone 13 screens, read first, then tap the phone, and a fanned-phone teaser in the title (29 Nov 2026)
 - About page built from the "Across borders" direction, with portrait; shared stylesheet extracted (29 Nov 2026)

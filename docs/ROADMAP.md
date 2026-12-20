@@ -1,7 +1,7 @@
 # Roadmap
 
 Personal site for Quynh Nhu (Jane) Tran, Technical Product Owner. Static HTML on GitHub Pages, no build step.
-Last updated: 4 Dec 2026.
+Last updated: 20 Dec 2026.
 
 ## Status at a glance
 
@@ -9,7 +9,7 @@ Last updated: 4 Dec 2026.
 |---|---|
 | **Live** | Home page (`index.html`): hero, proof numbers, interactive career timeline, full CV, three projects. About page (`about.html`): path through four places, languages, what is next. Family Finance case study (`projects/family-finance.html`): who did what with Claude, interactive demo of 17 iPhone 13 screens, journey, roadmap, architecture |
 | **Stack** | Static HTML, shared `assets/site.css`, small inline script for the timeline. Fonts from Google Fonts. Deployed from `main` |
-| **Next** | Builder Quest project page, CV download, share preview |
+| **Next** | CV download, share preview |
 
 ## Now: make the home page work for visitors
 
@@ -23,7 +23,7 @@ Last updated: 4 Dec 2026.
 
 | # | Item | Size | Needs |
 |---|---|---|---|
-| 8 | **Builder Quest project page** (reuse the Family Finance layout). The mission loop (toy, mission, timer, tests, stars), who it is for, screenshots of the TV screens | M | Screenshots; a public link if you want one |
+| 8 | **Refresh the Family Finance Overview, Journey and Roadmap tabs.** Only its Architecture tab is current; 69 commits have landed since the others were written | M | Nothing |
 | 9 | **Shared header and footer.** The styles are now shared (`assets/site.css`). Still to do: one shared header, footer and CV data file instead of copies in each page. Do this before adding the third project page | S | Nothing |
 
 ## Later
@@ -46,6 +46,7 @@ Resolved: contact is LinkedIn, GitHub and email (29 Nov 2026).
 
 ## Done
 
+- PM Tutor case study replaces Builder Quest as the third project: Overview, Demo (12 iPhone 13 screens, 2 from the live app), Journey with persona chart, Roadmap by function and by technical area, Architecture with the agent loop and the Google Cloud services (20 Dec 2026)
 - Mock-ups in three rounds; direction chosen: dark bento dashboard with career timeline (29 Nov 2026)
 - Home page built, tested at desktop and phone width, merged to `main` (29 Nov 2026)
 - Family Finance case study built (Overview, Journey, Roadmap, Architecture tabs) with inspiration apps and Claude Code credit; journey chart, roadmap board and architecture diagram added (29 Nov 2026)

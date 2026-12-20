@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PM Tutor · Quynh Nhu (Jane) Tran</title>
+<meta name="description" content="An adaptive tutor for product management: practise cases, customer interviews and mock job interviews, and get scored against a rubric with your own words as evidence. Built with Claude Code.">
+<meta name="theme-color" content="#f3f6f1">
+<meta property="og:title" content="PM Tutor · Quynh Nhu (Jane) Tran">
+<meta property="og:description" content="Practise product management on real cases and get scored on your own words. Built with Claude Code.">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Raleway:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/project.css">
+</head>
+<body>
+<div class="page">
+
+<header class="nav">
+  <a class="brand" href="../index.html">quynh.nhu</a>
+  <a class="l" href="../about.html">About me</a>
+  <a class="l" href="../index.html#timeline">Timeline</a>
+  <a class="l" href="../index.html#experience">Experience</a>
+  <a class="l" href="../index.html#education">Education</a>
+  <a class="l" href="../index.html#projects" aria-current="page">Projects</a>
+  <a class="btn" href="mailto:quynh.nhu246@gmail.com">Get in touch</a>
+</header>
+
+<main>
+  <p class="crumb"><a href="../index.html#projects">Projects</a> / PM Tutor</p>
+
+  <section aria-label="Summary">
+    <div class="g">
+      <div class="t s6"><div class="heroT"><div class="htxt">
+        <span class="pill amber">EARLY VERSION</span>
+        <span class="k">Project · built with Claude Code · runs on Google Cloud</span>
+        <h1>PM Tutor: practise product management on <em>real cases</em>, scored on your own words.</h1>
+        <p class="lead">An adaptive tutor for adults who want to get better at product management. Work a prioritisation case, interview a simulated customer or sit a mock job interview, then get scored against a rubric that quotes what you wrote. A small agent loop on Gemini or Claude, hosted on Google Cloud, runs the tutor. Built with Claude Code over two days, 19 and 20 December 2026.</p>
+        <div class="row">
+          <a class="btn" href="https://pm-tutor-71030894987.europe-west1.run.app/" rel="noopener">Open the live app</a>
+          <a class="btn o" href="#demo" id="tourbtn">Walk through the screens</a>
+          <a class="btn o" href="https://github.com/tqnhu/pm-tutor" rel="noopener">Source on GitHub</a>
+          <a class="btn o" href="../index.html#projects">All projects</a>
+        </div>
+        <p class="note">Early version. The tests use a scripted stand-in for the model, so the quality of the cases and the grading has not been measured yet.</p>
+      </div>
+      <div class="teaser">
+        <button type="button" class="fan" id="tp" aria-label="Open the screen walkthrough">
+          <span class="ip f1" aria-hidden="true"><span class="scr"><img id="fl" alt="" width="585" height="1266"></span></span>
+          <span class="ip f2" aria-hidden="true"><span class="scr"><img id="fr" alt="" width="585" height="1266"></span></span>
+          <span class="ip f3"><span class="scr"><img id="fc" alt="" width="585" height="1266"></span></span>
+        </button>
+        <p class="note">Select the phones to walk through the screens.</p>
+      </div>
+      </div></div>
+    </div>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Project sections">
+    <button role="tab" id="tb-overview" aria-selected="true" aria-controls="pn-overview">Overview</button>
+    <button role="tab" id="tb-demo" aria-selected="false" aria-controls="pn-demo">Demo</button>
+    <button role="tab" id="tb-journey" aria-selected="false" aria-controls="pn-journey">Journey</button>
+    <button role="tab" id="tb-roadmap" aria-selected="false" aria-controls="pn-roadmap">Roadmap</button>
+    <button role="tab" id="tb-architecture" aria-selected="false" aria-controls="pn-architecture">Architecture</button>
+  </div>
+
+  <!-- Overview -->
+  <section role="tabpanel" id="pn-overview" aria-labelledby="tb-overview" class="panel">
+    <div class="sec" style="margin-top:0">What it runs on</div>
+    <div class="g">
+      <div class="t s3"><h3>Google Cloud services</h3>
+        <p>Two Google AI services run the tutor, and five more host, store and sign in. Blue tiles are used today.</p>
+        <div class="gcg"><div class="gct ai"><b>Vertex AI</b>Calls Gemini or Claude from the Cloud Run service, with no API key<em>AI</em></div><div class="gct ai"><b>Gemini API</b>The default model, gemini-3.5-flash, with a free-tier key<em>AI</em></div><div class="gct "><b>Cloud Run</b>One container runs the web app and the API. Live now<em>LIVE</em></div><div class="gct "><b>Firestore</b>Learner state, sessions, grades and scenarios</div><div class="gct "><b>Firebase Authentication</b>Google sign-in. The API serves only the learner in the token</div><div class="gct "><b>BigQuery</b>A copy of tutor events, with learner ids hashed</div><div class="gct "><b>Cloud Logging and Trace</b>Automatic on Cloud Run</div></div>
+        <p class="note"><a href="#architecture" data-tab="architecture">See where each one sits and what is planned next</a></p></div>
+      <div class="t s3"><h3>The agent loop</h3>
+        <p>About 100 lines of Python. The model picks a tool, the code runs it and feeds the result back, and rules decide when the turn can end.</p>
+        <svg class="lp" viewBox="0 0 400 310" role="img" aria-label="The agent loop: ask the model, run a tool, read the result, check the rules, then repeat up to 12 steps a turn">
+<defs><marker id="lpa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker></defs>
+<path class="ar" d="M276 32 Q338 32 338 124"/><path class="ar" d="M338 186 Q338 280 278 280"/><path class="ar" d="M122 280 Q62 280 62 186"/><path class="ar" d="M62 124 Q62 32 124 32"/>
+<rect class="nd nm" x="124" y="6" width="152" height="56" rx="12"/><text class="gl" x="200" y="20">GOOGLE CLOUD AI</text><text class="tt" x="200" y="37">1 · Ask the model</text><text class="ts" x="200" y="53">Gemini or Claude on Vertex AI</text>
+<rect class="nd nt" x="280" y="126" width="116" height="58" rx="12"/><text class="tt" x="338" y="148">2 · Run a tool</text><text class="ts" x="338" y="163">9 tools: 5 code,</text><text class="ts" x="338" y="176">4 ask a model</text>
+<rect class="nd nr" x="124" y="252" width="152" height="56" rx="12"/><text class="tt" x="200" y="274">3 · Read the result</text><text class="ts" x="200" y="291">Added to the next model call</text>
+<rect class="nd ng" x="4" y="126" width="116" height="58" rx="12"/><text class="tt" x="62" y="148">4 · Check rules</text><text class="ts" x="62" y="163">Verify guard,</text><text class="ts" x="62" y="176">12-step cap</text>
+<circle class="cc" cx="200" cy="155" r="50"/><text class="ct" x="200" y="150">Agent loop</text><text class="cs" x="200" y="167">max 12 steps</text><text class="cs" x="200" y="180">per turn</text>
+</svg>
+        <div class="key"><span><i class="kg"></i>Google Cloud AI</span><span><i class="kc"></i>Our code</span><span><i class="ka"></i>Guards</span></div>
+        <p class="note"><a href="#architecture" data-tab="architecture">See the loop step by step and the nine tools</a></p></div>
+    </div>
+
+    <div class="sec">What you can do</div>
+    <div class="g">
+      <div class="t s3"><span class="k">Practise</span>
+        <ul><li>Prioritisation cases: rank the top three of six requests with conflicting evidence, and say who you will disappoint</li><li>Customer interviews: up to ten questions to a simulated customer, then a two-sentence summary of the real problem</li><li>Interview prep: set a role and a date, follow a countdown plan, and sit five-question mock interviews (behavioral, product sense, metrics, strategy)</li><li>A timer that you can pause, hide or resume</li></ul></div>
+      <div class="t s3"><span class="k">Know where you stand</span>
+        <ul><li>Every criterion is scored 1 to 5 and backed by an exact quote from your answer</li><li>A skill map with a mastery estimate and a review date for each skill</li><li>"Today's 10 minutes": the weakest or most overdue skill, one short case</li><li>Progress and History: every graded case, newest first, with the answer key</li></ul></div>
+    </div>
+
+    <div class="sec">How it was built</div>
+    <div class="cols">
+      <div class="col c"><span class="w" style="color:var(--acc);border-color:rgba(63,107,76,.5);background:#e8f0e7">CLAUDE HELPED WITH</span>
+        <ul>
+          <li>The design doc and the rubrics <span>skill map, scoring criteria and the mastery rule</span></li>
+          <li>The agent loop and the API <span>nine tools; 20 of 21 commits made by Claude Code</span></li>
+          <li>The web app <span>phone-width screens in the Butter Hatch style</span></li>
+          <li>The deploy scripts <span>Cloud Run, Firestore and BigQuery, fixed after a real deploy</span></li>
+        </ul></div>
+      <div class="col m"><span class="w" style="color:var(--amber);border-color:rgba(168,105,31,.5);background:#faf0dd">I DECIDED</span>
+        <ul>
+          <li>The model never writes mastery <span>it submits scores, and a fixed rule in code computes the number</span></li>
+          <li>Every score must quote the learner <span>a score without a quote is rejected and graded again</span></li>
+          <li>Interview prep only with an interview goal <span>so it never crowds out the other skills</span></li>
+          <li>Quality on a real model comes before more features</li>
+        </ul></div>
+      <div class="col j"><span class="w" style="color:var(--acc2);border-color:rgba(76,122,140,.5);background:#e6eff2">STILL OPEN</span>
+        <ul>
+          <li>Real-model quality <span>cases, interviewer follow-ups and grading fairness are unmeasured</span></li>
+          <li>The success test <span>feedback judged useful after 20 sessions, grader within 1 point of my scores on 20 answers</span></li>
+          <li>Shared model cost <span>free-tier Gemini inputs may be used by Google to improve its products</span></li>
+          <li>Desktop layout <span>mock-ups only</span></li>
+        </ul></div>
+    </div>
+
+    <div class="sec">Coming next</div>
+    <div class="g">
+      <div class="t s2 tzc"><span class="st own">NEXT · FIRST</span><h3>Judge the real model</h3><p>Run a set of cases on a real model, read the cases, replies and scores, and tune the prompts and rubrics.</p><p class="gt"><b>Gate:</b> the grader lands within 1 point of my scores on 20 answers</p></div>
+      <div class="t s2 tzc"><span class="st pl">THEN</span><h3>Desktop and motivation</h3><p>A desktop layout with a sidebar, then a stored streak, level and points.</p><p class="gt"><b>Gate:</b> the tutor's feedback is judged useful on real work</p></div>
+      <div class="t s2 tzc"><span class="st">LATER</span><h3>Notes, hints and courses</h3><p>A private-notes box, hints that cost points, and course uploads so the tutor can teach from your own material.</p><p class="gt"><b>Gate:</b> the core loop is trusted</p></div>
+    </div>
+    <p><a href="#roadmap" data-tab="roadmap">See the full roadmap</a></p>
+
+    <div class="stats">
+      <div class="t"><span class="big">2</span><p>days, 19 and 20 Dec</p></div>
+      <div class="t"><span class="big v">20/21</span><p>commits made by Claude Code</p></div>
+      <div class="t"><span class="big">58</span><p>automated tests, all passing</p></div>
+      <div class="t"><span class="big v">7</span><p>Google Cloud services in use</p></div>
+    </div>
+    <p>The tests use a scripted stand-in for the model. They cover the API, the stores, the agent loop, the mastery rule, quote checking, the verifier guard and the interview flows.</p>
+
+    <div class="sec">Honest status</div>
+    <div class="t"><p><b style="color:var(--fg);font-weight:500">Status on 20 December 2026:</b> built end to end and live on Google Cloud Run: practice cases, customer interviews, mock interviews, progress, history and Google sign-in. Nothing has been judged on a real model yet, so how good the cases and the grading are is the open question. The personas and the journey are hypotheses to test with learners.</p></div>
+  </section>
+
+  <!-- Demo -->
+  <section role="tabpanel" id="pn-demo" aria-labelledby="tb-demo" class="panel" hidden>
+    <p>Pick a stage, then read what happens on each screen and see it on the phone. Twelve screens from the app, running on an emulated iPhone 13.</p>
+    <p class="note">The first stage is captured from the live app, which shows the landing page and one sample case without signing in. The other screens need a Google sign-in, which a script cannot do, so they come from the same code on 20 December 2026 (commit 5bc452b), run locally with a scripted stand-in for the model. Their cases and feedback were written by hand for this demo, not generated by a model. These are emulated screens, not captures from a real iPhone.</p>
+    <div class="row" style="margin-bottom:.8rem"><a class="btn" href="https://pm-tutor-71030894987.europe-west1.run.app/" rel="noopener">Open the live app</a></div>
+    <div class="t" id="sd">
+      <div class="g3">
+        <nav class="sl" id="sList" aria-label="Stages"></nav>
+        <div class="side">
+          <h3 id="sTitle" style="font-size:1.5rem"></h3>
+          <div class="quote" id="sQuote"></div>
+          <div class="sdsteps" id="sSteps"></div>
+          <div class="next" id="sNext"></div>
+        </div>
+        <div class="pw" id="sPw"><div id="sPhone"></div></div>
+      </div>
+    </div>
+    <div class="g">
+      <div class="t s3"><h3>Run it yourself</h3><p>The app runs locally with a free Gemini key, or with Vertex AI or Anthropic credentials. The README has the steps, and the skill map works without a model.</p><div class="row" style="margin-top:.4rem"><a class="btn" href="https://github.com/tqnhu/pm-tutor" rel="noopener">Source on GitHub</a></div></div>
+      <div class="t s3"><h3>Your words as evidence</h3><p>Each score on the feedback screen quotes the words you wrote, and the code rejects any score whose quote is not in your answer.</p></div>
+    </div>
+  </section>
+
+  <!-- Journey -->
+  <section role="tabpanel" id="pn-journey" aria-labelledby="tb-journey" class="panel" hidden>
+    <p>The journey is written from the product and its design doc, not from interviews with learners. Treat the personas, the scores and the pain points as hypotheses to test.</p>
+    <div class="sec">Two kinds of learner</div>
+    <div class="g">
+      <div class="t s3"><h3>Learner on the job</h3>
+        <dl class="kv"><dt>Context</dt><dd>A product manager, or someone becoming one, practising between meetings</dd><dt>Goal</dt><dd>Sharper prioritisation and better customer questions</dd><dt>Time</dt><dd>Ten minutes a day</dd><dt>Fear</dt><dd>Feedback that cannot be trusted</dd></dl></div>
+      <div class="t s3"><h3>Learner with an interview</h3>
+        <dl class="kv"><dt>Context</dt><dd>A target role and a date, a few weeks away</dd><dt>Goal</dt><dd>Structured, specific answers that hold up under follow-ups</dd><dt>Time</dt><dd>A countdown plan, one session a day</dd><dt>Fear</dt><dd>Freezing when the interviewer pushes back</dd></dl></div>
+    </div>
+
+    <div class="sec">How it feels today, by persona</div>
+    <div class="pers" id="pers" role="group" aria-label="Choose a persona"></div>
+    <div class="t">
+      <p id="pers-sub"></p>
+      <div class="scroll"><svg id="jc" class="jc" viewBox="0 0 820 270" role="img" aria-label="Journey chart: how the experience feels at each step, from frustrated to delighted"></svg></div>
+      <p class="tl-note">Swipe the chart sideways to see every step.</p>
+      <ol class="jl" id="jl"></ol>
+      <p class="note">Scores from 1 (frustrated) to 5 (delighted) are my estimates, not measurements. Amber marks friction.</p>
+    </div>
+    <noscript><p>The interactive journey chart needs JavaScript. The stages are listed below.</p></noscript>
+
+    <div class="sec">Six stages, and the moment that decides each one</div>
+    <div class="cr-key"><span>Risk that the learner does not come back:</span><em class="cr high">HIGH</em><em class="cr med">MEDIUM</em><em class="cr low">LOW</em></div>
+    <ol class="jrows"><li class="jr"><span class="jrim"><img src="../assets/demo-pmt/lvland.webp" alt="" width="585" height="1266" loading="lazy" style="aspect-ratio:585/1266"></span><div class="jrb"><h3><i>1</i>Find it and sign in</h3><dl><dt class="pn">They worry</dt><dd>Is this better than a PM course?</dd><dt class="tt2">The tutor</dt><dd>Read a sample case before you sign in</dd><dt class="ts2">To ask learners</dt><dd>Why pick this over a course?</dd></dl></div><div class="jrm"><span class="k">Moment that decides</span><b>Is the sample worth a sign-in?</b><em class="cr med">MEDIUM</em></div></li><li class="jr"><span class="jrim"><img src="../assets/demo-pmt/prep.webp" alt="" width="585" height="1266" loading="lazy" style="aspect-ratio:585/1266"></span><div class="jrb"><h3><i>2</i>Set a goal</h3><dl><dt class="pn">They worry</dt><dd>I do not know my level</dd><dt class="tt2">The tutor</dt><dd>Role, level and date, all optional</dd><dt class="ts2">To ask learners</dt><dd>Goal first, or just start?</dd></dl></div><div class="jrm"><span class="k">Moment that decides</span><b>Skipping the goal means no interview practice</b><em class="cr low">LOW</em></div></li><li class="jr"><span class="jrim"><img src="../assets/demo-pmt/case.webp" alt="" width="585" height="1266" loading="lazy" style="aspect-ratio:585/1266"></span><div class="jrb"><h3><i>3</i>Practise a case</h3><dl><dt class="pn">They worry</dt><dd>Cases feel artificial</dd><dt class="tt2">The tutor</dt><dd>Cases are checked first, and difficulty follows you</dd><dt class="ts2">To ask learners</dt><dd>Does a working PM believe it?</dd></dl></div><div class="jrm"><span class="k">Moment that decides</span><b>Is the simulated customer believable?</b><em class="cr med">MEDIUM</em></div></li><li class="jr"><span class="jrim"><img src="../assets/demo-pmt/fb.webp" alt="" width="585" height="1266" loading="lazy" style="aspect-ratio:585/1266"></span><div class="jrb"><h3><i>4</i>Get feedback</h3><dl><dt class="pn">They worry</dt><dd>Is my score fair?</dd><dt class="tt2">The tutor</dt><dd>Every score quotes your own words</dd><dt class="ts2">To ask learners</dt><dd>Specific enough to act on?</dd></dl></div><div class="jrm"><span class="k">Moment that decides</span><b>The first feedback screen</b><em class="cr med">MEDIUM</em></div></li><li class="jr"><span class="jrim"><img src="../assets/demo-pmt/prog.webp" alt="" width="585" height="1266" loading="lazy" style="aspect-ratio:585/1266"></span><div class="jrb"><h3><i>5</i>Track and return</h3><dl><dt class="pn">They worry</dt><dd>I forget to come back</dd><dt class="tt2">The tutor</dt><dd>Mastery, review dates and history. No streak or reminder yet</dd><dt class="ts2">To ask learners</dt><dd>What brings them back after a week?</dd></dl></div><div class="jrm"><span class="k">Moment that decides</span><b>The second visit</b><em class="cr high">HIGH</em></div></li><li class="jr"><span class="jrim"><img src="../assets/demo-pmt/mockfb.webp" alt="" width="585" height="1266" loading="lazy" style="aspect-ratio:585/1266"></span><div class="jrb"><h3><i>6</i>Interview week</h3><dl><dt class="pn">They worry</dt><dd>Am I ready?</dd><dt class="tt2">The tutor</dt><dd>A countdown plan and mock interviews</dd><dt class="ts2">To ask learners</dt><dd>What tells them they are ready?</dd></dl></div><div class="jrm"><span class="k">Moment that decides</span><b>Nothing tells them they are ready</b><em class="cr high">HIGH</em></div></li></ol>
+    <p class="note">Source: the journey board linked from <a href="https://github.com/tqnhu/pm-tutor/blob/main/docs/README.md" rel="noopener">docs/README.md</a> on GitHub. Worries and risks are assumptions drawn from how the tutor is built. No learner interviews have been done.</p>
+
+    <div class="sec">What a learner needs and where it stands</div>
+    <div class="t">
+      <div class="pbar" role="img" aria-label="Needs: 3 addressed, 3 partly, 1 open"><i class="b-done" style="width:42.86%"></i><i class="b-plan" style="width:42.86%"></i><i class="b-own" style="width:14.28%"></i></div>
+      <div class="legend"><span><i class="b-done"></i>Addressed <b>3</b></span><span><i class="b-plan"></i>Partly <b>3</b></span><span><i class="b-own"></i>Open <b>1</b></span></div>
+    </div>
+    <div class="board">
+      <div class="bcol b-done"><h3>Addressed <span>3</span></h3><p>Handled in the app today</p><ul><li class="rc"><span class="rn">#1</span><span class="rt">Knowing what to practise next</span><span class="pd">A skill map, today's pick and spaced review dates</span></li><li class="rc"><span class="rn">#2</span><span class="rt">Seeing progress</span><span class="pd">Mastery per skill, before and after, and a history</span></li><li class="rc"><span class="rn">#3</span><span class="rt">Practice for an interview date</span><span class="pd">A goal, a countdown plan and mock interviews</span></li></ul></div>
+      <div class="bcol b-plan"><h3>Partly <span>3</span></h3><p>Built, with a known gap</p><ul><li class="rc"><span class="rn">#4</span><span class="rt">Feedback I can trust</span><span class="pd">Quotes are enforced by code, but fairness is unmeasured</span></li><li class="rc"><span class="rn">#5</span><span class="rt">Cases that feel real</span><span class="pd">Each case is verified, but quality is unmeasured</span></li><li class="rc"><span class="rn">#6</span><span class="rt">Staying motivated</span><span class="pd">No streak, level or points are stored yet</span></li></ul></div>
+      <div class="bcol b-own"><h3>Open <span>1</span></h3><p>Not solved yet</p><ul><li class="rc"><span class="rn">#7</span><span class="rt">Cost and privacy of the shared model</span><span class="pd">Free-tier Gemini inputs may be used by Google to improve its products</span></li></ul></div>
+    </div>
+    <p class="note">The needs and their status are my reading of the design doc.</p>
+  </section>
+
+  <!-- Roadmap -->
+  <section role="tabpanel" id="pn-roadmap" aria-labelledby="tb-roadmap" class="panel" hidden>
+    <p>The same 27 items, grouped two ways. The real-model trial comes first, because it decides whether anything after it is worth building. There are no dates, because none were agreed.</p>
+    <div class="t">
+      <div class="pbar" role="img" aria-label="27 items: 13 built, 4 next, 10 later"><i class="b-done" style="width:48.15%"></i><i class="b-own" style="width:14.81%"></i><i class="b-later" style="width:37.04%"></i></div>
+      <div class="legend"><span><i class="b-done"></i>Built <b>13</b></span><span><i class="b-own"></i>Next <b>4</b></span><span><i class="b-later"></i>Later <b>10</b></span></div>
+    </div>
+    <div class="sec">By functionality</div>
+    <div class="fcat"><div class="t"><h3>Practice and cases</h3><p class="note" style="margin:0">What the learner does · 3 of 5 built</p><ul><li><span class="sb2 b">BUILT</span><span>Prioritisation cases</span><small>Written, verified, then graded</small></li><li><span class="sb2 b">BUILT</span><span>Customer interviews</span><small>Simulated customer, up to ten questions</small></li><li><span class="sb2 b">BUILT</span><span>Pausable timer</span><small>Pause, hide or resume</small></li><li><span class="sb2 n">NEXT</span><span>Private notes and hints</span><small>A notes box, and hints that cost points</small></li><li><span class="sb2 l">LATER</span><span>More skill areas</span><small>Metrics, strategy, execution</small></li></ul></div><div class="t"><h3>Interview prep</h3><p class="note" style="margin:0">Interview goal and mock interviews · 2 of 2 built</p><ul><li><span class="sb2 b">BUILT</span><span>Goal and countdown plan</span><small>Role, level, date; interview-only practice in the last 14 days</small></li><li><span class="sb2 b">BUILT</span><span>Mock interviews</span><small>Five questions with follow-ups</small></li></ul></div><div class="t"><h3>Feedback and grading</h3><p class="note" style="margin:0">Scores, comments and answer keys · 2 of 5 built</p><ul><li><span class="sb2 b">BUILT</span><span>Quote-backed grading</span><small>Every score cites your words</small></li><li><span class="sb2 b">BUILT</span><span>58 automated tests</span><small>Run against a scripted model</small></li><li><span class="sb2 n">NEXT</span><span>Judge real-model output</span><small>Read cases, replies and scores; tune prompts and rubrics</small></li><li><span class="sb2 l">LATER</span><span>Objective grading</span><small>Discounts lucky guesses</small></li><li><span class="sb2 l">LATER</span><span>Vertex AI evaluation</span><small>Test the grader and verifier prompts</small></li></ul></div><div class="t"><h3>Progress and motivation</h3><p class="note" style="margin:0">Mastery, reviews and returning · 2 of 5 built</p><ul><li><span class="sb2 b">BUILT</span><span>Mastery and review dates</span><small>12 skills, a fixed rule in code</small></li><li><span class="sb2 b">BUILT</span><span>Progress and History</span><small>Mastery, due reviews, past answers</small></li><li><span class="sb2 n">NEXT</span><span>Streak, level and points</span><small>Stored, then shown</small></li><li><span class="sb2 l">LATER</span><span>Review reminders</span><small>Email or notification, from Cloud Scheduler</small></li><li><span class="sb2 l">LATER</span><span>Looker Studio dashboard</span><small>On the BigQuery events</small></li></ul></div><div class="t"><h3>Learning content</h3><p class="note" style="margin:0">What the tutor can teach from · 0 of 2 built</p><ul><li><span class="sb2 l">LATER</span><span>Course uploads</span><small>Cloud Storage and Vertex AI Search</small></li><li><span class="sb2 l">LATER</span><span>Question bank and exam mode</span><small>Timed sessions, a syllabus-based skill map</small></li></ul></div><div class="t"><h3>Platform and experience</h3><p class="note" style="margin:0">Accounts, deploy and screens · 4 of 8 built</p><ul><li><span class="sb2 b">BUILT</span><span>Google sign-in</span><small>Firebase token checked by the API</small></li><li><span class="sb2 b">BUILT</span><span>Phone web app</span><small>React 18, Butter Hatch style</small></li><li><span class="sb2 b">BUILT</span><span>Cloud Run deploy</span><small>Image and scripts; live</small></li><li><span class="sb2 b">BUILT</span><span>Event copy to BigQuery</span><small>Learner ids hashed</small></li><li><span class="sb2 n">NEXT</span><span>Desktop layout</span><small>A sidebar; six mock-ups done</small></li><li><span class="sb2 l">LATER</span><span>Secret Manager</span><small>API keys out of the code</small></li><li><span class="sb2 l">LATER</span><span>Cloud Tasks or Pub/Sub</span><small>Slow work off the request</small></li><li><span class="sb2 l">LATER</span><span>API Gateway and Cloud Armor</span><small>Rate limits and abuse protection</small></li></ul></div></div>
+    <div class="sec">By technical area</div>
+    <div class="fcat"><div class="t"><h3>Agent and model</h3><p class="note" style="margin:0">Loop, tools, models, prompts · 5 of 7 built</p><ul><li><span class="sb2 b">BUILT</span><span>Prioritisation cases</span><small>Written, verified, then graded</small></li><li><span class="sb2 b">BUILT</span><span>Customer interviews</span><small>Simulated customer, up to ten questions</small></li><li><span class="sb2 b">BUILT</span><span>Goal and countdown plan</span><small>Role, level, date; interview-only practice in the last 14 days</small></li><li><span class="sb2 b">BUILT</span><span>Mock interviews</span><small>Five questions with follow-ups</small></li><li><span class="sb2 b">BUILT</span><span>Quote-backed grading</span><small>Every score cites your words</small></li><li><span class="sb2 l">LATER</span><span>More skill areas</span><small>Metrics, strategy, execution</small></li><li><span class="sb2 l">LATER</span><span>Cloud Tasks or Pub/Sub</span><small>Slow work off the request</small></li></ul></div><div class="t"><h3>Data and storage</h3><p class="note" style="margin:0">Learner state and events · 2 of 5 built</p><ul><li><span class="sb2 b">BUILT</span><span>Mastery and review dates</span><small>12 skills, a fixed rule in code</small></li><li><span class="sb2 b">BUILT</span><span>Event copy to BigQuery</span><small>Learner ids hashed</small></li><li><span class="sb2 n">NEXT</span><span>Streak, level and points</span><small>Stored, then shown</small></li><li><span class="sb2 l">LATER</span><span>Course uploads</span><small>Cloud Storage and Vertex AI Search</small></li><li><span class="sb2 l">LATER</span><span>Question bank and exam mode</span><small>Timed sessions, a syllabus-based skill map</small></li></ul></div><div class="t"><h3>Cloud platform</h3><p class="note" style="margin:0">Where it runs · 1 of 3 built</p><ul><li><span class="sb2 b">BUILT</span><span>Cloud Run deploy</span><small>Image and scripts; live</small></li><li><span class="sb2 l">LATER</span><span>Review reminders</span><small>Email or notification, from Cloud Scheduler</small></li><li><span class="sb2 l">LATER</span><span>Secret Manager</span><small>API keys out of the code</small></li></ul></div><div class="t"><h3>Security and access</h3><p class="note" style="margin:0">Who can see what · 1 of 2 built</p><ul><li><span class="sb2 b">BUILT</span><span>Google sign-in</span><small>Firebase token checked by the API</small></li><li><span class="sb2 l">LATER</span><span>API Gateway and Cloud Armor</span><small>Rate limits and abuse protection</small></li></ul></div><div class="t"><h3>Quality and measurement</h3><p class="note" style="margin:0">How we know it works · 1 of 5 built</p><ul><li><span class="sb2 b">BUILT</span><span>58 automated tests</span><small>Run against a scripted model</small></li><li><span class="sb2 n">NEXT</span><span>Judge real-model output</span><small>Read cases, replies and scores; tune prompts and rubrics</small></li><li><span class="sb2 l">LATER</span><span>Objective grading</span><small>Discounts lucky guesses</small></li><li><span class="sb2 l">LATER</span><span>Vertex AI evaluation</span><small>Test the grader and verifier prompts</small></li><li><span class="sb2 l">LATER</span><span>Looker Studio dashboard</span><small>On the BigQuery events</small></li></ul></div><div class="t"><h3>Frontend</h3><p class="note" style="margin:0">Screens in the browser · 3 of 5 built</p><ul><li><span class="sb2 b">BUILT</span><span>Pausable timer</span><small>Pause, hide or resume</small></li><li><span class="sb2 b">BUILT</span><span>Progress and History</span><small>Mastery, due reviews, past answers</small></li><li><span class="sb2 b">BUILT</span><span>Phone web app</span><small>React 18, Butter Hatch style</small></li><li><span class="sb2 n">NEXT</span><span>Desktop layout</span><small>A sidebar; six mock-ups done</small></li><li><span class="sb2 n">NEXT</span><span>Private notes and hints</span><small>A notes box, and hints that cost points</small></li></ul></div></div>
+    <div class="t tzc" style="margin-top:1rem"><span class="st own">GATE</span><h3>When is the first Next item done?</h3><p>The automated grader lands within 1 point (on a 5-point scale) of my own scores on 20 answers, and after 20 sessions the feedback is useful on real work.</p></div>
+    <p class="note">Source: <a href="https://github.com/tqnhu/pm-tutor/blob/main/README.md" rel="noopener">README.md</a>, <a href="https://github.com/tqnhu/pm-tutor/blob/main/docs/design.md" rel="noopener">docs/design.md</a> and the architecture board linked from <a href="https://github.com/tqnhu/pm-tutor/blob/main/docs/README.md" rel="noopener">docs/README.md</a>. Planned Google Cloud services come from that board; none of them is built.</p>
+  </section>
+
+  <!-- Architecture -->
+  <section role="tabpanel" id="pn-architecture" aria-labelledby="tb-architecture" class="panel" hidden>
+    <p>One container on Google Cloud Run serves the web app and a Python API. The API runs a small agent loop that asks Gemini or Claude on Vertex AI, runs nine tools, and keeps all state in Firestore. A fixed rule in code, not the model, updates what the tutor believes you know.</p>
+
+    <div class="sec">The agent loop</div>
+    <div class="t"><div class="loopw">
+      <svg class="lp" viewBox="0 0 400 310" role="img" aria-label="The agent loop: ask the model, run a tool, read the result, check the rules, then repeat up to 12 steps a turn">
+<defs><marker id="lpa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mut)"/></marker></defs>
+<path class="ar" d="M276 32 Q338 32 338 124"/><path class="ar" d="M338 186 Q338 280 278 280"/><path class="ar" d="M122 280 Q62 280 62 186"/><path class="ar" d="M62 124 Q62 32 124 32"/>
+<rect class="nd nm" x="124" y="6" width="152" height="56" rx="12"/><text class="gl" x="200" y="20">GOOGLE CLOUD AI</text><text class="tt" x="200" y="37">1 · Ask the model</text><text class="ts" x="200" y="53">Gemini or Claude on Vertex AI</text>
+<rect class="nd nt" x="280" y="126" width="116" height="58" rx="12"/><text class="tt" x="338" y="148">2 · Run a tool</text><text class="ts" x="338" y="163">9 tools: 5 code,</text><text class="ts" x="338" y="176">4 ask a model</text>
+<rect class="nd nr" x="124" y="252" width="152" height="56" rx="12"/><text class="tt" x="200" y="274">3 · Read the result</text><text class="ts" x="200" y="291">Added to the next model call</text>
+<rect class="nd ng" x="4" y="126" width="116" height="58" rx="12"/><text class="tt" x="62" y="148">4 · Check rules</text><text class="ts" x="62" y="163">Verify guard,</text><text class="ts" x="62" y="176">12-step cap</text>
+<circle class="cc" cx="200" cy="155" r="50"/><text class="ct" x="200" y="150">Agent loop</text><text class="cs" x="200" y="167">max 12 steps</text><text class="cs" x="200" y="180">per turn</text>
+</svg>
+      <div>
+        <ol class="steps" style="margin:0;padding-left:1.1rem;display:grid;gap:.45rem;font-size:.9rem">
+          <li><b>Ask the model.</b> It sees the learner's message, the tools and the results so far, and picks a tool or gives a final reply.</li>
+          <li><b>Run a tool.</b> Five tools are plain code. Four make their own model call: verify, customer persona, interviewer, grader.</li>
+          <li><b>Read the result.</b> A tool error comes back as a result, so the loop recovers instead of crashing.</li>
+          <li><b>Check the rules.</b> A final reply is blocked while a new case is unverified, and a turn stops after 12 steps with a fallback reply.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="key"><span><i class="kg"></i>Google Cloud AI</span><span><i class="kc"></i>Our code</span><span><i class="ka"></i>Guards</span></div></div>
+
+    <div class="sec">Where it runs</div>
+    <div class="arch a2">
+      <div class="zone dev"><h3>Phone or browser</h3><p class="zs">React 18, TypeScript and Vite</p>
+        <div class="part cd"><b>Phone-width screens</b>Practice, Interview prep, Progress and History, in the Butter Hatch style</div>
+        <div class="part gc"><b>Firebase Authentication<span class="gtag">GOOGLE CLOUD</span></b>Google sign-in, when it is switched on. Otherwise one local learner</div>
+        <div class="part cd"><b>Drafts on the device</b>An unsent answer is kept in the browser</div>
+        <div class="part cd"><b>Theme tokens</b>One file holds every colour and font</div></div>
+      <div class="link l1"><span class="ar">⇄</span><b>HTTPS + login token</b>the API serves only the learner in the token</div>
+      <div class="zone web"><h3>Cloud Run service <span class="gtag">GOOGLE CLOUD</span></h3><p class="zs">One container: web app and FastAPI</p>
+        <div class="parts">
+          <div class="part cd"><b>Agent loop</b>About 100 lines, capped at 12 model steps a turn</div>
+          <div class="part cd"><b>Nine tools</b>Five plain code, four with their own model call</div>
+          <div class="part cd"><b>Learner model</b>A fixed mastery rule, never the model's judgement</div>
+          <div class="part cd"><b>Quote check</b>Scores without a quote from the learner are rejected</div>
+        </div></div>
+      <div class="link l2"><span class="ar">→</span><b>State and events</b>learner, sessions, grades, scenarios</div>
+      <div class="zone sb"><h3>Storage</h3><p class="zs">Three stores, one contract</p>
+        <div class="parts">
+          <div class="part gc"><b>Firestore<span class="gtag">GOOGLE CLOUD</span></b>Learner state on Cloud Run</div>
+          <div class="part gc"><b>BigQuery<span class="gtag">GOOGLE CLOUD</span></b>A copy of tutor events, learner ids hashed</div>
+          <div class="part"><b>Redis (Upstash)</b>For the Vercel demo</div>
+          <div class="part"><b>In memory</b>Local runs and tests</div>
+        </div></div>
+      <div class="link l3"><span class="ar">→</span><b>Model calls</b>text only, one backend at a time</div>
+      <div class="zone out"><h3>Models</h3><p class="zs">Chosen with one setting</p>
+        <div class="parts">
+          <div class="part gc"><b>Gemini API<span class="gtag">GOOGLE AI</span></b>The default, gemini-3.5-flash, with a free-tier key</div>
+          <div class="part gc"><b>Gemini on Vertex AI<span class="gtag">GOOGLE CLOUD</span></b>With the service account, no key</div>
+          <div class="part gc"><b>Claude on Vertex AI<span class="gtag">GOOGLE CLOUD</span></b>Still supported</div>
+          <div class="part"><b>Anthropic API</b>With a key</div>
+        </div></div>
+    </div>
+    <div class="key"><span><i class="kg"></i>Google Cloud service</span><span><i class="kc"></i>Our code</span><span><i class="ka"></i>Rule or guard</span><span><i class="kp"></i>Planned, not built</span></div>
+
+    <div class="sec">Google Cloud services</div>
+    <div class="t"><h3>In use</h3><div class="gcg"><div class="gct ai"><b>Vertex AI</b>Calls Gemini or Claude from the Cloud Run service, with no API key<em>AI</em></div><div class="gct ai"><b>Gemini API</b>The default model, gemini-3.5-flash, with a free-tier key<em>AI</em></div><div class="gct "><b>Cloud Run</b>One container runs the web app and the API. Live now<em>LIVE</em></div><div class="gct "><b>Firestore</b>Learner state, sessions, grades and scenarios</div><div class="gct "><b>Firebase Authentication</b>Google sign-in. The API serves only the learner in the token</div><div class="gct "><b>BigQuery</b>A copy of tutor events, with learner ids hashed</div><div class="gct "><b>Cloud Logging and Trace</b>Automatic on Cloud Run</div></div>
+      <h3 style="margin-top:1rem">Planned, not built</h3>
+      <div class="g" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><div><span class="k">Run it for real</span><div class="gcg" style="grid-template-columns:1fr;margin-top:.35rem"><div class="gct pl"><b>Secret Manager</b>API keys out of the code</div><div class="gct pl"><b>Artifact Registry, Cloud Build</b>Build and deploy the image</div><div class="gct pl"><b>Logging, Trace, Error Reporting</b>See every step and tool call</div></div></div><div><span class="k">Better agent</span><div class="gcg" style="grid-template-columns:1fr;margin-top:.35rem"><div class="gct pl"><b>Cloud Tasks or Pub/Sub</b>Slow work off the request</div><div class="gct pl"><b>Cloud Scheduler</b>Daily spaced-review nudges</div><div class="gct pl"><b>Vector Search</b>Find similar scenarios and answers</div></div></div><div><span class="k">Measure</span><div class="gcg" style="grid-template-columns:1fr;margin-top:.35rem"><div class="gct pl"><b>Looker Studio</b>A free dashboard on BigQuery</div><div class="gct pl"><b>Vertex AI evaluation</b>Test grader and verifier prompts</div><div class="gct pl"><b>Cloud Storage</b>Case studies, rubrics, transcripts</div></div></div><div><span class="k">Later</span><div class="gcg" style="grid-template-columns:1fr;margin-top:.35rem"><div class="gct pl"><b>Memorystore (Redis)</b>Cache session state</div><div class="gct pl"><b>API Gateway, Cloud Armor</b>Rate limits and abuse protection</div><div class="gct pl"><b>Cloud Run Jobs</b>Nightly mastery recomputation</div></div></div></div>
+      <p class="note">The service account behind Cloud Run has only Datastore user, Vertex AI user, and BigQuery data editor and job user, so there are no API keys in the container when it uses Vertex AI.</p></div>
+
+    <div class="sec">A practice case, step by step</div>
+    <div class="t"><div class="flow wk">
+      <div class="n"><b>1 · Write</b><span>The model writes a case with a private answer key</span></div><span class="ar">→</span>
+      <div class="n"><b>2 · Verify</b><span>A second call solves it blind and compares with the key</span></div><span class="ar">→</span>
+      <div class="n"><b>3 · You answer</b><span>You rank the items, or interview the customer first</span></div><span class="ar">→</span>
+      <div class="n"><b>4 · Grade</b><span>Each criterion is scored 1 to 5 with a quote from you</span></div><span class="ar">→</span>
+      <div class="n"><b>5 · Update</b><span>Code applies the mastery rule and sets the next review</span></div>
+    </div>
+    <p class="note">The mastery rule: new mastery = old + a × (score − old), where a is 0.5 for a skill's first three scores and 0.25 afterwards. The model supplies evidence, the code computes the number.</p></div>
+
+    <div class="sec">The nine tools</div>
+    <div class="t"><div class="scroll"><table class="mx"><thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Runs as</th></tr></thead><tbody><tr><th scope="row"><code>get_learner_state</code></th><td>Skills with mastery and next review, misconceptions, summary</td><td><span class="ac all">Code</span></td></tr><tr><th scope="row"><code>pick_next_activity</code></th><td>Chooses the due or weakest skill, case type and difficulty</td><td><span class="ac all">Code</span></td></tr><tr><th scope="row"><code>set_goal</code></th><td>Saves the role and the interview date</td><td><span class="ac all">Code</span></td></tr><tr><th scope="row"><code>create_scenario</code></th><td>Stores a case written by the main model</td><td><span class="ac all">Code</span></td></tr><tr><th scope="row"><code>verify_scenario</code></th><td>Solves the case blind, then compares with the answer key</td><td><span class="ac own">Model</span></td></tr><tr><th scope="row"><code>persona_reply</code></th><td>Answers as the simulated customer, from private facts only</td><td><span class="ac own">Model</span></td></tr><tr><th scope="row"><code>interviewer_reply</code></th><td>Asks the next follow-up in a mock interview</td><td><span class="ac own">Model</span></td></tr><tr><th scope="row"><code>grade_answer</code></th><td>Scores each criterion with an exact quote</td><td><span class="ac own">Model</span></td></tr><tr><th scope="row"><code>update_learner_state</code></th><td>Applies the mastery rule to the graded scores</td><td><span class="ac all">Code</span></td></tr></tbody></table></div></div>
+    <p class="note">Code runs the same way every time. Model calls are kept separate, so writing, verifying, role-playing and grading never share one prompt.</p>
+
+    <div class="sec">Rules the loop follows</div>
+    <div class="t"><div class="chips">
+      <span class="ac all">A case is verified before you see it</span>
+      <span class="ac all">Scores need an exact quote</span>
+      <span class="ac all">12 model steps a turn, then a fallback reply</span>
+      <span class="ac all">A token opens only its own learner</span>
+      <span class="ac all">Tool errors return as results, so the loop recovers</span>
+      <span class="ac all">Interview skills only with a goal</span>
+    </div></div>
+
+    <div class="g">
+      <div class="t s2"><span class="big">7</span><h3>Google Cloud services</h3><p>Vertex AI, Gemini API, Cloud Run, Firestore, Firebase Authentication, BigQuery, Logging and Trace.</p></div>
+      <div class="t s2"><span class="big v">4</span><h3>model backends</h3><p>Gemini, Gemini on Vertex, Claude on Vertex and Anthropic.</p></div>
+      <div class="t s2"><span class="big">58</span><h3>automated tests</h3><p>Run against a scripted model: no cloud, no cost.</p></div>
+    </div>
+    <p>Sources: the architecture board and the <a href="https://github.com/tqnhu/pm-tutor/blob/main/docs/README.md" rel="noopener">documentation index</a> on GitHub, and the Cloud Run section of the README.</p>
+  </section>
+</main>
+
+<footer>
+  <span>Quynh Nhu (Jane) Tran · Technical Product Owner · Antony, Hauts-de-Seine, France</span>
+  <span><a href="mailto:quynh.nhu246@gmail.com">quynh.nhu246@gmail.com</a> · <a href="https://www.linkedin.com/in/tqnhu/" rel="noopener">LinkedIn</a> · <a href="https://github.com/tqnhu" rel="noopener">GitHub</a></span>
+</footer>
+</div>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  var names=['overview','demo','journey','roadmap','architecture'];
+  function show(t,focus){
+    tabs.forEach(function(b){
+      var on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden=!on;
+    });
+    if(focus)t.focus();
+    var n=names[tabs.indexOf(t)];
+    try{history.replaceState(null,'',n==='overview'?location.pathname:'#'+n)}catch(e){}
+  }
+  tabs.forEach(function(b,i){
+    b.addEventListener('click',function(){show(b)});
+    b.addEventListener('keydown',function(e){
+      var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:-1;
+      if(n>=0){n=(n+tabs.length)%tabs.length;show(tabs[n],true);e.preventDefault()}
+    });
+  });
+  var h=(location.hash||'').slice(1),i=names.indexOf(h);
+  show(tabs[i>=0?i:0]);
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-tab]');if(!a)return;var t=document.getElementById('tb-'+a.dataset.tab);if(t){e.preventDefault();t.click();t.scrollIntoView({block:'center'})}});
+})();
+</script>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)};
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+
+/* the twenty screens, in the order a learner meets them */
+var B='../assets/demo-pmt/';
+var NAME={lvland:'The live landing page',lvsample:'The live sample case',case:'A prioritisation case',ans:'Your top three and why',fb:'Feedback with your own words as evidence',disc:'A customer interview',chat:'The conversation so far',prep:'Interview prep',mock:'A mock interview',mockfb:'Mock interview feedback',prog:'Progress',hist:'History'};
+var G=[
+ {id:'s0',t:'Open the app',q:'Practise product management on real cases. Work a case, then get scored on your own words.',s:[
+   ['lvland','The landing page on Google Cloud Run: a short promise, Continue with Google, and how it works in three steps.'],
+   ['lvsample','A sample case you can read without signing in. Feedback needs a Google sign-in, and your answer is kept until you are in.']]},
+ {id:'s1',t:'Practise a case',q:'Six requests, one squad and six weeks: pick three, and say who you will disappoint.',s:[
+   ['case','The case: a 60-person B2B product with six requests and conflicting evidence. A timer runs, and you can pause or hide it.'],
+   ['ans','Pick your top three in order and explain the trade-offs. Your draft is saved on the device.'],
+   ['fb','Each criterion gets a score from 1 to 5 and a quote from your answer, then the answer key is revealed.']]},
+ {id:'s2',t:'Interview a customer',q:'The customer asked for a bigger dashboard. What is really going on?',s:[
+   ['disc','A simulated customer, with private facts only the tutor knows. You get ten questions.'],
+   ['chat','Ask about what happened, not what they want. Then you write a two-sentence summary of the problem.']]},
+ {id:'s3',t:'Prepare for an interview',q:'A role, a date, and five questions with follow-ups.',s:[
+   ['prep','Your goal, the days left and a countdown plan that puts interview skills first as the date nears.'],
+   ['mock','A mock interview: five questions, an interviewer that follows up, and no hints until the end.'],
+   ['mockfb','Scores for answer structure, specifics, product sense and handling follow-ups, each tied to your words.']]},
+ {id:'s4',t:'See where you stand',q:'A skill map that remembers, and a history you can reopen.',s:[
+   ['prog','Mastery per skill, skills due for review and today\'s 10 minutes.'],
+   ['hist','Every graded case and interview, newest first, with its score.']]}
+];
+var SB='',BB='',DK={};
+function dress(scr){}
+function dark(im,key){}
+var gi=0,si=0;
+var host=$('#sPhone');host.innerHTML='<div class="ip"><div class="scr"><img alt="" width="585" height="1266"></div></div>';
+var img=$('img',host);dress($('.scr',host));[].forEach.call(document.querySelectorAll('.fan .scr'),dress);
+function fade(im){if(rm)return;im.classList.remove('sw');void im.offsetWidth;im.classList.add('sw')}
+function renderList(){$('#sList').innerHTML=G.map(function(g,i){return '<button type="button" data-i="'+i+'" aria-current="'+(i===gi)+'"><span class="wh">Stage '+(i+1)+'</span><b>'+esc(g.t)+'</b><em>'+g.s.length+(g.s.length>1?' screens':' screen')+'</em></button>'}).join('')}
+function show(anim){
+  var g=G[gi],s=g.s[si];
+  dark(img,s[0]);img.src=B+s[0]+'.webp';img.alt=NAME[s[0]]+'. '+s[1];if(anim)fade(img);
+  $('#sTitle').textContent=g.t;$('#sQuote').textContent=g.q;
+  $('#sSteps').innerHTML=g.s.map(function(x,i){return '<div class="stp'+(i===si?' on':'')+'"><button type="button" class="sh" data-i="'+i+'" aria-current="'+(i===si)+'"><i>'+(i+1)+'</i><span><b>'+esc(NAME[x[0]])+'</b>'+esc(x[1])+'</span></button></div>'}).join('');
+  renderList();
+  var n=G[gi+1];
+  $('#sNext').innerHTML=(si<g.s.length-1?'<button class="btn" type="button" data-n="scene">Next screen →</button>':'')+(n?'<button class="btn o" type="button" data-n="stage">Next stage: '+esc(n.t)+' →</button>':'');
+}
+function toPhone(){if(window.matchMedia&&matchMedia('(max-width:980px)').matches)$('#sPw').scrollIntoView({block:'center',behavior:rm?'auto':'smooth'})}
+$('#sList').addEventListener('click',function(e){var b=e.target.closest('button');if(b){gi=+b.dataset.i;si=0;show(true)}});
+$('#sSteps').addEventListener('click',function(e){var h=e.target.closest('.sh');if(!h)return;var i=+h.dataset.i;if(i!==si){si=i;show(true)}toPhone()});
+$('#sNext').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.n==='scene'){si++;show(true);toPhone()}else{gi++;si=0;show(true)}});
+
+/* title teaser: three iPhone frames that change like a carousel */
+var FK=['lvland','case','fb','chat','mockfb','prog','prep','mock','hist'],fi=0,ft=null;
+function fshow(k){fi=(k+FK.length)%FK.length;[['fc',0],['fl',-1],['fr',1]].forEach(function(x){var im=$('#'+x[0]),key=FK[(fi+x[1]+FK.length)%FK.length];dark(im,key);im.src=B+key+'.webp';im.alt=x[0]==='fc'?NAME[key]:'';fade(im)})}
+function fstart(){if(rm||ft)return;ft=setInterval(function(){fshow(fi+1)},3500)}
+function fstop(){clearInterval(ft);ft=null}
+var tz=document.querySelector('.teaser');if(tz){tz.addEventListener('mouseenter',fstop);tz.addEventListener('mouseleave',fstart);tz.addEventListener('focusin',fstop);tz.addEventListener('focusout',fstart)}
+function openDemo(){document.getElementById('tb-demo').click();$('#sd').scrollIntoView({block:'start',behavior:rm?'auto':'smooth'})}
+$('#tp').addEventListener('click',openDemo);
+$('#tourbtn').addEventListener('click',function(e){e.preventDefault();openDemo()});
+fshow(0);fstart();show(false);
+})();
+</script>
+<script>
+(function(){
+  var P={
+ a:{n:'Learner on the job',d:'A product manager, or someone becoming one, practising ten minutes between meetings.',s:[['Find it','Hears about the tutor, unsure it beats a PM course',3],['Find it','Reads the landing page and the sample case',4],['Set a goal','Skips the goal and just starts',4],['Practise','Works a prioritisation case',4],['Practise','Interviews the simulated customer',3],['Get feedback','Reads scores that quote their own words',4],['Get feedback','Wonders whether the score is fair',2],['Track and return','Sees mastery move on the Progress tab',4],['Track and return','Forgets to come back, no reminder',2]]},
+ b:{n:'Learner with an interview',d:'Has a target role and a date a few weeks away. Wants answers that hold up under follow-ups.',s:[['Find it','Looks for interview prep and finds the tutor',3],['Find it','Signs in with Google',4],['Set a goal','Enters role, level and interview date',4],['Practise','Sits a mock interview',4],['Get feedback','Reads scores and follow-up comments',3],['Track and return','Checks the countdown plan',4],['Track and return','Loses the habit without a streak or reminder',2],['Interview week','Drills interview skills in the last 14 days',4],['Interview week','Cannot tell whether they are ready',2]]}
+};
+  var order=['a','b'],svg=document.getElementById('jc'),list=document.getElementById('jl'),sub=document.getElementById('pers-sub'),bar=document.getElementById('pers');
+  if(!svg||!list||!bar)return;
+  function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function draw(k){
+    var d=P[k],n=d.s.length,X=function(i){return 110+i*(690/(n-1))},Y=function(v){return 215-(v-1)*42},h='';
+    sub.textContent=d.d;
+    // section bands
+    var groups=[];d.s.forEach(function(x,i){var g=groups[groups.length-1];if(g&&g.n===x[0])g.e=i;else groups.push({n:x[0],s:i,e:i})});
+    groups.forEach(function(g,gi){
+      var x1=gi===0?30:(X(g.s)+X(groups[gi-1].e))/2,x2=gi===groups.length-1?810:(X(g.e)+X(groups[gi+1].s))/2;
+      h+='<rect class="jb'+(gi%2)+'" x="'+x1+'" y="8" width="'+(x2-x1)+'" height="238"/><text class="jt" x="'+(x1+8)+'" y="24">'+esc(g.n.toUpperCase())+'</text>';
+    });
+    for(var v=1;v<=5;v++)h+='<line class="jg" x1="100" x2="810" y1="'+Y(v)+'" y2="'+Y(v)+'"/>';
+    h+='<text class="ja" x="4" y="'+(Y(5)+4)+'">delighted</text><text class="ja" x="4" y="'+(Y(1)+4)+'">frustrated</text>';
+    var pts=d.s.map(function(x,i){return X(i).toFixed(1)+','+Y(x[2])}).join(' ');
+    h+='<polyline class="jl2" points="'+pts+'"/>';
+    d.s.forEach(function(x,i){var c=x[2]<=2?'bad':x[2]>=4?'good':'mid';
+      h+='<circle class="jp '+c+'" cx="'+X(i).toFixed(1)+'" cy="'+Y(x[2])+'" r="13"/><text class="jn" x="'+X(i).toFixed(1)+'" y="'+(Y(x[2])+4)+'">'+(i+1)+'</text>';});
+    svg.innerHTML=h;
+    list.innerHTML=d.s.map(function(x,i){return '<li class="'+(x[2]<=2?'bad':'')+'"><span class="no">'+(i+1)+'</span><span class="tx">'+esc(x[1])+'</span><span class="sc" title="Score '+x[2]+' of 5">'+x[2]+'/5</span></li>'}).join('');
+    [].forEach.call(bar.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});
+  }
+  bar.innerHTML=order.map(function(k){return '<button type="button" data-k="'+k+'" aria-pressed="false">'+esc(P[k].n)+'</button>'}).join('');
+  bar.addEventListener('click',function(e){var b=e.target.closest('button');if(b)draw(b.dataset.k)});
+  draw('a');
+})();
+</script>
+</body>
+</html>

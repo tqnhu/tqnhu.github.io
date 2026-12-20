@@ -330,3 +330,8 @@
 .jrm{border-left:3px solid var(--line);padding-left:.8rem;display:grid;gap:.35rem;justify-items:start}
 .jrm b{font-weight:500;font-size:.92rem;color:var(--fg)}
 @media(max-width:760px){.jr{grid-template-columns:64px 1fr}.jrm{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:.6rem 0 0}}
+.fcat .rk2{font:500 .66rem var(--mono);color:var(--mut)}
+.nx{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.6rem;list-style:none;margin:0;padding:0}
+.nx li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.7rem .85rem;font-size:.84rem;color:var(--mut)}
+.nx li b{display:block;color:var(--fg);font-weight:500;font-size:.92rem;margin:.2rem 0}
+.nx li i{font:600 .68rem var(--mono);font-style:normal;color:var(--amber)}

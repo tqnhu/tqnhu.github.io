@@ -335,3 +335,21 @@
 .nx li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.7rem .85rem;font-size:.84rem;color:var(--mut)}
 .nx li b{display:block;color:var(--fg);font-weight:500;font-size:.92rem;margin:.2rem 0}
 .nx li i{font:600 .68rem var(--mono);font-style:normal;color:var(--amber)}
+#sd .ov{pointer-events:none}
+#sd .ov[hidden]{display:none}
+#sd .tb{position:absolute;border:2px dashed rgba(63,107,76,.95);background:rgba(63,107,76,.13);border-radius:10px;box-sizing:border-box;transition:background .2s,box-shadow .2s}
+#sd .tb i{position:absolute;left:-2px;top:-2px;transform:translate(-30%,-45%);min-width:1.15rem;height:1.15rem;padding:0 .2rem;border-radius:999px;background:var(--acc);color:#fff;font:700 .68rem/1.15rem var(--sans,Raleway,sans-serif);text-align:center;font-style:normal;box-shadow:0 0 0 2px #fff}
+#sd .tb.hl{background:rgba(63,107,76,.34);box-shadow:0 0 0 3px rgba(63,107,76,.35)}
+#sd .taps{margin-top:.2rem}
+#sd .taps .th{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin:.2rem 0 .4rem}
+#sd .taps h4{margin:0;font:600 .72rem/1.2 var(--sans,Raleway,sans-serif);letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+#sd .taps .tg{font:600 .74rem var(--sans,Raleway,sans-serif);color:var(--acc);background:transparent;border:1px solid var(--line);border-radius:999px;padding:.2rem .65rem;cursor:pointer}
+#sd .taps ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.35rem}
+#sd .taps li{display:flex;gap:.55rem;align-items:flex-start;font-size:.88rem;line-height:1.4;color:var(--mut);padding:.3rem .45rem;border-radius:10px}
+#sd .taps li.hl,#sd .taps li:hover{background:#eef4ec}
+#sd .taps li i{flex:none;min-width:1.2rem;height:1.2rem;border-radius:999px;background:var(--acc);color:#fff;font:700 .68rem/1.2rem var(--sans,Raleway,sans-serif);text-align:center;font-style:normal}
+#sd .taps li b{color:var(--fg);font-weight:600}
+#sd .chg{display:flex;flex-wrap:wrap;gap:.35rem .5rem;align-items:center;margin:.6rem 0 0;font-size:.84rem}
+#sd .chg span{font:600 .72rem/1.2 var(--sans,Raleway,sans-serif);letter-spacing:.09em;text-transform:uppercase;color:var(--mut);margin-right:.2rem}
+#sd .chg a{border:1px solid var(--line);border-radius:999px;padding:.18rem .65rem;color:var(--acc);text-decoration:none;background:var(--card,#fff)}
+#sd .chg a:hover,#sd .chg a:focus-visible{border-color:var(--acc);text-decoration:underline}

@@ -339,6 +339,10 @@
 #sd .ov[hidden]{display:none}
 #sd .tb{position:absolute;border:2px dashed rgba(63,107,76,.95);background:rgba(63,107,76,.13);border-radius:10px;box-sizing:border-box;transition:background .2s,box-shadow .2s}
 #sd .tb i{position:absolute;left:-2px;top:-2px;transform:translate(-30%,-45%);min-width:1.15rem;height:1.15rem;padding:0 .2rem;border-radius:999px;background:var(--acc);color:#fff;font:700 .68rem/1.15rem var(--sans,Raleway,sans-serif);text-align:center;font-style:normal;box-shadow:0 0 0 2px #fff}
+#sd .tb.go{pointer-events:auto;cursor:pointer}
+#sd .tb.go:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#sd .taps li[data-go]{cursor:pointer}
+#sd .taps li em{font-style:normal;color:var(--acc);font-weight:600}
 #sd .tb.hl{background:rgba(63,107,76,.34);box-shadow:0 0 0 3px rgba(63,107,76,.35)}
 #sd .taps{margin-top:.2rem}
 #sd .taps .th{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin:.2rem 0 .4rem}

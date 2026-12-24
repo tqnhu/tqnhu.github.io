@@ -349,7 +349,7 @@
 
     <div class="sec">The evaluation harness</div>
     <p>A fixed set of made-up answers and cases goes through the real grader and verifier. The harness counts how often they behave as a useful tutor needs, then prints PASS or FAIL for seven checks. It exists because the scripted model used in the tests cannot tell me whether the real one is any good.</p>
-    <div class="t"><div class="scroll"><div style="min-width:760px" class="hx-run"><svg viewBox="0 0 940 330" role="img" aria-label="The golden set feeds a grading path and a verifier path, both calling the real model. Results are summarised into seven checks and a saved report.">
+    <div class="t"><div class="hx-run hx-rd"><svg viewBox="0 0 940 330" role="img" aria-label="The golden set feeds a grading path and a verifier path, both calling the real model. Results are summarised into seven checks and a saved report.">
         <defs><marker id="hxa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
         <rect class="store" x="10" y="115" width="140" height="70" rx="8"/><text x="80" y="143" text-anchor="middle">Golden set</text><text class="sub" x="80" y="160" text-anchor="middle">golden.json</text><text class="sub" x="80" y="174" text-anchor="middle">made-up content only</text>
         <text class="lane" x="190" y="20">Grading path: 13 answers × repeats</text>
@@ -366,7 +366,21 @@
         <line class="ar2" x1="340" y1="252" x2="378" y2="252" marker-end="url(#hxa)"/><line class="ar2" x1="530" y1="252" x2="568" y2="252" marker-end="url(#hxa)"/>
         <line class="ar2" x1="720" y1="62" x2="758" y2="130" marker-end="url(#hxa)"/><line class="ar2" x1="720" y1="248" x2="758" y2="170" marker-end="url(#hxa)"/>
         <text class="sub" x="455" y="312" text-anchor="middle">every model call is counted by a wrapper: calls, seconds, tokens in and out</text>
-      </svg></div></div>
+      </svg></div>
+      <div class="hx-run hx-rm" role="img" aria-label="Golden set feeds a grading path and a verifier path; both end in seven checks saved to a report.">
+        <div class="hx-b store"><b>Golden set</b><span>golden.json · made-up content only</span></div><i class="hx-dn">↓</i>
+        <div class="hx-lane"><em>Grading path: 13 answers × repeats</em>
+          <div class="hx-b"><b>Verified scenario</b><span>+ strong / weak / off-topic</span></div><i class="hx-dn">↓</i>
+          <div class="hx-b cost"><b>grade_answer</b><span>~2 model calls</span></div><i class="hx-dn">↓</i>
+          <div class="hx-b free"><b>Own checks</b><span>scores 1–5, exact quotes</span></div></div>
+        <div class="hx-lane"><em>Verifier path: 8 cases × repeats</em>
+          <div class="hx-b"><b>Unverified case</b><span>4 sound, 4 flawed</span></div><i class="hx-dn">↓</i>
+          <div class="hx-b cost"><b>verify_scenario</b><span>1–2 model calls</span></div><i class="hx-dn">↓</i>
+          <div class="hx-b free"><b>Right call?</b><span>sound → yes, flawed → no</span></div></div>
+        <i class="hx-dn">↓</i>
+        <div class="hx-b store"><b>7 checks vs thresholds</b><span>PASS or FAIL each · saved to last_report.json</span></div>
+        <p class="note">Every model call is counted: calls, seconds, tokens in and out.</p>
+      </div>
       <div class="hx-key" aria-label="Legend"><span><i class="c"></i>Real model call</span><span><i class="f"></i>Plain code check</span><span><i class="d"></i>Data or result</span></div>
       <p class="note">Each answer and case runs three times (<code>--repeat 3</code>), because the model can answer differently each time. Run it from <code>backend/</code> with <code>python -m evals.run</code>. It needs a Gemini key and makes about 75 calls.</p></div>
 
